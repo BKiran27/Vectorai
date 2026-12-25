@@ -119,9 +119,13 @@ code,pre,.mono{font-family:GeistMono,"JetBrains Mono",monospace}
 @media (max-width:960px){.ws-grid{grid-template-columns:1fr}.ws-side,.ws-right{display:none}}
 
 .nav-right{display:flex;align-items:center;gap:16px}
-.nav-inline{display:flex;align-items:center;gap:22px;font-size:15px;font-weight:500;letter-spacing:-.02em}
-.nav-inline a{text-decoration:none;opacity:.76;transition:opacity .18s}
-.nav-inline a:hover,.nav-inline a[aria-current="page"]{opacity:1}
+.lang-pill{
+  height:36px;padding:0 14px;border-radius:999px;border:1px solid rgb(0 0 0 / 0.12);
+  background:rgb(255 255 255 / 0.72);backdrop-filter:blur(8px);color:var(--ink);
+  font:inherit;font-size:14px;font-weight:500;cursor:pointer;
+}
+.nav[data-tone="dark"] .lang-pill{background:rgb(255 255 255 / 0.12);border-color:rgb(255 255 255 / 0.22);color:#fff}
+.nav-inline{display:none}
 
 .burger{
   position:relative;width:46px;height:32px;padding:0;border:0;background:none;cursor:pointer;
@@ -339,7 +343,7 @@ code,pre,.mono{font-family:GeistMono,"JetBrains Mono",monospace}
 .hm-faq{position:relative;padding-block:clamp(56px,7vw,120px) clamp(110px,14vw,190px);border-top:1px solid var(--line);overflow:hidden}
 .hm-faq::after{
   position:absolute;bottom:0;left:max(40px,calc((100% - 1356px) / 2));width:260px;aspect-ratio:400/280;
-  background:url("../web/landing/vouy-wave.webp") center bottom/contain no-repeat;content:"";pointer-events:none;
+  background:url("../assets/companion-wave.webp") center bottom/contain no-repeat;content:"";pointer-events:none;
 }
 .faq-grid{display:grid;grid-template-columns:1fr 1.75fr;gap:32px 6vw;align-items:start}
 .faq-side h2{margin:0;font-size:clamp(34px,4.2vw,60px);font-weight:680;line-height:1;letter-spacing:-.055em}

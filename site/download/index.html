@@ -3,23 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Download | Vector AI</title>
-  <meta name="description" content="Download and build Vector AI for Windows, macOS, and Linux." />
+  <title>Download | Vector</title>
+  <meta name="description" content="Download and build Vector for Windows, macOS, and Linux." />
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
-  <link rel="stylesheet" href="../styles/vectorai.css?v=2" />
+  <link rel="stylesheet" href="../styles/vectorai.css?v=3" />
 </head>
 <body>
   <header class="nav" data-open="false" data-solid="true" data-tone="light">
     <div class="nav-inner">
-      <a class="mark" href="../" aria-label="Vector AI"><span class="mark-badge"><img src="../assets/logo.svg" alt="" /></span><span>Vector AI</span></a>
+      <a class="mark" href="../" aria-label="Vector"><span class="mark-badge"><img src="../assets/logo.svg" alt="" /></span><span>Vector</span></a>
       <div class="nav-right">
-        <nav class="nav-inline" aria-label="Primary">
-          <a href="../download/" aria-current="page">Download</a>
-          <a href="../docs/">Wiki</a>
-          <a href="../docs/#crew">Crew</a>
-          <a href="../about/">About</a>
-          <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </nav>
         <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-open="false"><span></span><span></span></button>
       </div>
     </div>
@@ -38,7 +31,7 @@
   <main>
     <section class="page-top">
       <div class="wrap">
-        <h1>Download Vector AI</h1>
+        <h1>Download Vector</h1>
         <p>Native desktop app and standalone CLI built with Zig 0.17.1 and Rust + GPUI for Windows, macOS, and Linux.</p>
       </div>
     </section>
@@ -47,7 +40,7 @@
       <div class="dl-panel">
         <div style="font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em">Selected Platform</div>
         <h2 id="os-title" style="margin:10px 0 8px;font-size:34px;letter-spacing:-.04em">Windows</h2>
-        <p id="os-desc" style="margin:0 0 22px;color:var(--body)">Build native Windows desktop (<code>Vectorai.exe</code> + <code>VectoraiSetup.exe</code>) or the standalone Zig CLI.</p>
+        <p id="os-desc" style="margin:0 0 22px;color:var(--body)">Native Windows desktop app (<code>Vectorai.exe</code> + <code>VectoraiSetup.exe</code>) built with Zig 0.17.1, Rust MSVC, Windows 11 SDK, and Inno Setup.</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
           <a class="btn-pill" id="dl-primary" href="https://github.com/BKiran27/Vectorai/releases/latest" target="_blank" rel="noopener noreferrer">Download Installer</a>
           <a class="btn-pill ghost" href="https://github.com/BKiran27/Vectorai/releases" target="_blank" rel="noopener noreferrer">All Releases</a>
@@ -68,15 +61,15 @@ bun run build:windows</pre>
           <span>Windows (x86_64)</span><span class="mono" style="font-size:13px;opacity:.75">VectoraiSetup.exe</span>
         </button>
         <button class="dl-os-btn" type="button" data-os="mac" aria-pressed="false">
-          <span>macOS (Apple Silicon &amp; Intel)</span><span class="mono" style="font-size:13px;opacity:.75">Vectorai.dmg</span>
+          <span>macOS (Apple Silicon &amp; Intel)</span><span class="mono" style="font-size:13px;opacity:.75">VectorAI-macos-arm64.dmg</span>
         </button>
         <button class="dl-os-btn" type="button" data-os="linux" aria-pressed="false">
-          <span>Linux (x86_64 / arm64)</span><span class="mono" style="font-size:13px;opacity:.75">Vectorai.AppImage</span>
+          <span>Linux (x86_64 / arm64)</span><span class="mono" style="font-size:13px;opacity:.75">VectorAI-x86_64.AppImage</span>
         </button>
 
         <div class="dl-panel" style="margin-top:8px">
           <h3 style="margin:0 0 8px;font-size:18px">Standalone Zig CLI</h3>
-          <p style="margin:0;color:var(--body);font-size:15px">Need only the fast terminal coding agent (<code>vouy.exe</code> / <code>vouy</code>)? Compile directly with Zig 0.17.1:</p>
+          <p style="margin:0;color:var(--body);font-size:15px">Need only the fast terminal coding agent? Compile directly with Zig 0.17.1:</p>
           <div class="code-box">
             <button class="copy-btn" type="button" data-copy="zig-cmd">Copy</button>
             <pre id="zig-cmd" style="margin:0">zig build -Doptimize=ReleaseFast</pre>
@@ -94,11 +87,11 @@ bun run build:windows</pre>
         <div class="faq-list">
           <details open>
             <summary><span>What do I need to build on Windows?</span><span class="faq-plus">+</span></summary>
-            <p>Install Zig 0.17.1, Rust stable (`x86_64-pc-windows-msvc`), Bun, Visual Studio 2022 Build Tools (`Desktop development with C++` + Windows 11 SDK including `fxc.exe`), and NSIS. Run `bun run build:windows` from an Administrator PowerShell.</p>
+            <p>Install Zig 0.17.1, Rust stable (<code>x86_64-pc-windows-msvc</code>), Bun, Visual Studio 2022 Build Tools (Desktop development with C++ + Windows 11 SDK including <code>fxc.exe</code>), and NSIS / Inno Setup. Run <code>bun run build:windows</code> from an Administrator PowerShell.</p>
           </details>
           <details>
             <summary><span>How do I run the standalone CLI without Visual Studio?</span><span class="faq-plus">+</span></summary>
-            <p>Zig 0.17.1 ships its own MinGW-w64 libc. Run `zig build -Doptimize=Debug -Dtarget=x86_64-windows-gnu` to produce `zig-out/bin/vouy.exe`.</p>
+            <p>Zig 0.17.1 ships its own MinGW-w64 libc. Run <code>zig build -Doptimize=Debug -Dtarget=x86_64-windows-gnu</code> to compile the native Windows CLI binary.</p>
           </details>
         </div>
       </div>
@@ -108,12 +101,12 @@ bun run build:windows</pre>
   <footer class="footer">
     <div class="foot-wrap">
       <div class="foot-grid">
-        <div><h3>Vector AI</h3><a href="../">Home</a><a href="../download/">Download</a><a href="../docs/">Wiki</a><a href="../about/">About</a><a href="../sponsors/">Sponsors</a><a href="mailto:basavakiran27@gmail.com">basavakiran27@gmail.com</a></div>
+        <div><h3>Vector</h3><a href="../">Home</a><a href="../download/">Download</a><a href="../docs/">Wiki</a><a href="../about/">About</a><a href="../sponsors/">Sponsors</a><a href="mailto:basavakiran27@gmail.com">basavakiran27@gmail.com</a></div>
         <div><h3>Explore</h3><a href="../docs/#models">Models &amp; Providers</a><a href="../docs/#crew">Crew Relay</a><a href="../docs/#glide">Glide &amp; Voice</a></div>
         <div><h3>Developers</h3><a href="../docs/#cli">Command line</a><a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">BKiran27/Vectorai</a><a href="https://github.com/BKiran27" target="_blank" rel="noopener noreferrer">GitHub Profile</a></div>
-        <div class="foot-note"><h3>License</h3><a href="../licenses/">Licenses &amp; Notices</a><p>© 2026 Basavakiran (BKiran27)<br />AGPL-3.0-or-later · Based on Vouy (© 2026 Woozlit)</p></div>
+        <div class="foot-note"><h3>Legal</h3><a href="../licenses/">Licenses &amp; Notices</a><p>© 2026 Basavakiran (BKiran27)<br />Open Source · AGPL-3.0-or-later</p></div>
       </div>
-      <div class="foot-wordmark" aria-label="Vector AI"><span>V</span><span>E</span><span>C</span><span>T</span><span>O</span><span>R</span><span>&nbsp;</span><span>A</span><span>I</span></div>
+      <div class="foot-wordmark" aria-label="Vector"><span>V</span><span>E</span><span>C</span><span>T</span><span>O</span><span>R</span></div>
     </div>
   </footer>
 
@@ -128,7 +121,7 @@ bun run build:windows</pre>
       },
       mac: {
         title: "macOS",
-        desc: "Native Vector AI.app and DMG bundle with Apple Foundation Models, Quick Look preview, and Glide HUD support.",
+        desc: "Native Vector.app and DMG bundle with Apple Foundation Models, Quick Look preview, and Glide HUD support.",
         asset: "VectorAI-macos-arm64.dmg",
         cmd: "git clone https://github.com/BKiran27/Vectorai.git\ncd Vectorai\nbun run build:mac"
       },

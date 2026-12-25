@@ -3,40 +3,46 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vector AI | AI desktop agent for macOS, Windows and Linux</title>
-  <meta name="description" content="Vector AI is an AI desktop agent built by Basavakiran for building apps, launching sites, and getting everyday work done on macOS, Windows, and Linux." />
+  <title>Vector | AI desktop agent for macOS, Windows and Linux</title>
+  <meta name="description" content="Vector is an AI desktop agent built by Basavakiran for building apps, launching sites, and getting everyday work done on macOS, Windows, and Linux." />
   <meta name="author" content="Basavakiran (BKiran27)" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Vector AI" />
-  <meta property="og:title" content="Vector AI | AI desktop agent for macOS, Windows and Linux" />
-  <meta property="og:description" content="Open a folder, say what you want, and watch Vector AI read, edit, test, and show you every diff before you commit." />
+  <meta property="og:site_name" content="Vector" />
+  <meta property="og:title" content="Vector | AI desktop agent for macOS, Windows and Linux" />
+  <meta property="og:description" content="Open a folder, say what you want, and watch Vector read, edit, test, and show you every diff before you commit." />
   <meta property="og:image" content="./og.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
-  <link rel="stylesheet" href="./styles/vectorai.css?v=2" />
+  <link rel="stylesheet" href="./styles/vectorai.css?v=3" />
 </head>
 <body>
   <!-- Splash Loader -->
   <div class="ld" aria-hidden="true">
     <div class="ld-face">
       <span class="ld-badge"><img src="./assets/logo.svg" alt="" /></span>
-      <span>Vector AI</span>
+      <span>Vector</span>
     </div>
   </div>
 
   <header class="nav" data-open="false" data-solid="false" data-tone="light">
     <div class="nav-inner">
-      <a class="mark" href="./" aria-label="Vector AI">
+      <a class="mark" href="./" aria-label="Vector">
         <span class="mark-badge" aria-hidden="true"><img src="./assets/logo.svg" alt="" /></span>
-        <span>Vector AI</span>
+        <span>Vector</span>
       </a>
       <div class="nav-right">
-        <nav class="nav-inline" aria-label="Primary">
-          <a href="./download/">Download</a>
-          <a href="./docs/">Wiki</a>
-          <a href="./docs/#crew">Crew</a>
-          <a href="./about/">About</a>
-          <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </nav>
+        <label for="lang-select" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">Language</label>
+        <select id="lang-select" class="lang-pill" aria-label="Language">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="ja">日本語</option>
+          <option value="zh">简体中文</option>
+          <option value="ar">العربية</option>
+          <option value="pt-BR">Português</option>
+          <option value="ko">한국어</option>
+          <option value="hi">हिन्दी</option>
+        </select>
         <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-open="false">
           <span></span><span></span>
         </button>
@@ -68,38 +74,37 @@
 
         <!-- Beat 0: Hero -->
         <div class="jr-hello">
-          <h1>One calm AI agent for everything you build.</h1>
-          <p>Open a folder, say what you want, and watch Vector AI read, edit, test, and show you every diff before you commit.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+          <h1>One AI agent for everything you build.</h1>
+          <p>Open a folder, say what you want, and watch Vector read, edit, test, and show you what changed.</p>
+          <div>
             <a class="btn-pill" href="./download/">Download</a>
-            <a class="btn-pill ghost" href="./docs/">Wiki</a>
           </div>
         </div>
 
         <!-- Beats 1..6 -->
         <div class="jr-say" data-is="off">
           <h2>Build a website</h2>
-          <p>Edit across files, preview localhost inside the side panel, inspect console logs, and undo any turn in one click.</p>
+          <p>Say what you want. Vector reads your project, edits the files, previews localhost, and shows you every diff.</p>
         </div>
         <div class="jr-say" data-is="off">
           <h2>Tidy the mess</h2>
-          <p>Search large repositories fast, review clean unified diffs before you commit, and restore automatic turn checkpoints.</p>
+          <p>Search large repositories fast, review changes before you commit, and undo any turn in one click.</p>
         </div>
         <div class="jr-say" data-is="off">
           <h2>Write the report</h2>
-          <p>Spreadsheets, CSV, SQLite, Markdown, whiteboards, SVG design tools, and standalone Folios sit right beside your chat.</p>
+          <p>Spreadsheets, CSV, SQLite, Markdown, whiteboards, SVG design tools, and standalone Folios live beside your chat.</p>
         </div>
         <div class="jr-say" data-is="off">
           <h2>Just talk</h2>
-          <p>Trigger Glide from anywhere for instant voice dictation, live spoken replies, or screen-aware help.</p>
+          <p>Speak instead of typing with Glide voice dictation, live spoken replies, and screen-aware help.</p>
         </div>
         <div class="jr-say" data-is="off">
           <h2>Text it from anywhere</h2>
-          <p>Run scheduled background tasks with Tides, or inspect progress and send approvals right from your phone browser.</p>
+          <p>Schedule recurring tasks with Tides, or inspect progress and send approvals from your phone browser.</p>
         </div>
         <div class="jr-say" data-is="off">
           <h2>Bring the whole crew</h2>
-          <p>Hand one goal to Scout, Maker, Critic, Tester, Writer, and Keeper using a fixed-cap baton relay.</p>
+          <p>Scout, Maker, Critic, Tester, Writer, and Keeper pass a compact baton from plan to verified code.</p>
         </div>
 
         <!-- Scattering Display Letters -->
@@ -110,7 +115,6 @@
           <span class="l l4">T</span>
           <span class="l l5">O</span>
           <span class="l l6">R</span>
-          <span class="l l7">AI</span>
         </div>
 
         <!-- 6 Crew Badges on Horizon -->
@@ -123,7 +127,7 @@
           <div class="mate" style="--w:0.40s"><span class="mate-dot" style="background:#14b8a6"></span>Keeper</div>
         </div>
 
-        <img class="jr-buddy" src="./web/landing/vouy-wave.webp" alt="Vector AI desktop companion" width="400" height="280" />
+        <img class="jr-buddy" src="./assets/companion-wave.webp" alt="Vector desktop companion" width="400" height="280" />
         <div class="land-front" aria-hidden="true"></div>
         <div class="jr-out" aria-hidden="true"></div>
       </section>
@@ -134,7 +138,7 @@
       <div class="wrap">
         <div class="ws-head">
           <div>
-            <h2>See inside Vector AI</h2>
+            <h2>See inside Vector</h2>
             <p class="section-lead">Chat, Crew baton handoffs, unified diffs, undo checkpoints, and terminal — side by side.</p>
           </div>
           <div class="ws-tabs" role="tablist" aria-label="Workspace Preview">
@@ -147,7 +151,7 @@
         <div class="ws-frame">
           <div class="ws-top">
             <div class="ws-dots"><span></span><span></span><span></span></div>
-            <span>Vector AI · vectorai / main</span>
+            <span>Vector · vectorai / main</span>
             <span class="mono" style="color:#b5e36b">Review · 2 files</span>
           </div>
           <div class="ws-grid">
@@ -163,16 +167,16 @@
             </div>
 
             <div class="ws-center" id="ws-center">
-              <div style="space-y:12px">
+              <div>
                 <div style="background:#1a1a1d;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14px">
                   Fix the Windows directory permission panic and add unit tests before committing.
                 </div>
                 <div class="ws-code" id="ws-main-code">✓ Read src/core/config/settings_store.zig
 ✓ Edited src/core/config/settings_store.zig (+5/-4)
-✓ Ran zig build test-vouy -Dtarget=x86_64-windows-gnu → passed</div>
+✓ Ran zig build test -Dtarget=x86_64-windows-gnu → passed</div>
               </div>
               <div class="ws-composer">
-                <span>Ask Vector AI to read, edit, test, or review…</span>
+                <span>Ask Vector to read, edit, test, or review…</span>
                 <span class="ws-send">↑</span>
               </div>
             </div>
@@ -192,11 +196,11 @@
     <!-- Scroll-Scrubbed Lime Kinetic Marquee (.rw) -->
     <section class="rw" aria-label="Capabilities">
       <div class="rw-row rw-r1">
-        <span>Open a folder</span><span class="rw-pill">Vector AI</span>
-        <span>Say what you want</span><span class="rw-pill">Zig 0.17.1 + Rust</span>
+        <span>Open a folder</span><span class="rw-pill">Vector</span>
+        <span>Say what you want</span><span class="rw-pill">Zig + Rust</span>
         <span>Review every diff</span><span class="rw-pill">Undo any turn</span>
-        <span>Open a folder</span><span class="rw-pill">Vector AI</span>
-        <span>Say what you want</span><span class="rw-pill">Zig 0.17.1 + Rust</span>
+        <span>Open a folder</span><span class="rw-pill">Vector</span>
+        <span>Say what you want</span><span class="rw-pill">Zig + Rust</span>
       </div>
       <div class="rw-row rw-r2">
         <span>Local models</span><span class="rw-pill">MCP</span>
@@ -217,7 +221,7 @@
 
         <div class="orbit-stage" aria-label="Supported AI Providers">
           <div class="orbit-core">
-            <img src="./web/landing/vouy-still.webp" alt="Vector AI core" />
+            <img src="./assets/companion-still.webp" alt="Vector core" />
           </div>
           <div class="orbit-ring r1">
             <div class="orbit-node" style="transform:rotate(0deg) translate(156px) rotate(0deg)"><img src="./assets/providers/openai.svg" alt="OpenAI" /><span>OpenAI</span></div>
@@ -256,12 +260,12 @@
       <div class="wrap faq-grid">
         <div class="faq-side">
           <h2>Good to know</h2>
-          <p>Answers about architecture, privacy, Crew, and Vector AI.</p>
+          <p>Answers about privacy, models, Crew, and Vector.</p>
         </div>
         <div class="faq-list">
           <details open>
-            <summary><span>Who maintains Vector AI?</span><span class="faq-plus">+</span></summary>
-            <p>Vector AI is maintained by <a href="https://github.com/BKiran27" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Basavakiran (BKiran27)</a> at <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">BKiran27/Vectorai</a>, built upon the open-source <a href="https://github.com/mohameodo/vouy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Vouy</a> project (Copyright © 2026 Woozlit) under AGPL-3.0-or-later.</p>
+            <summary><span>Who builds and maintains Vector?</span><span class="faq-plus">+</span></summary>
+            <p>Vector is maintained by <a href="https://github.com/BKiran27" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Basavakiran (BKiran27)</a> at <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">BKiran27/Vectorai</a> under the open-source AGPL-3.0-or-later license.</p>
           </details>
           <details>
             <summary><span>Where do my files and API keys stay?</span><span class="faq-plus">+</span></summary>
@@ -269,7 +273,7 @@
           </details>
           <details>
             <summary><span>Can I undo changes the agent makes?</span><span class="faq-plus">+</span></summary>
-            <p>Yes. Vector AI tracks turn checkpoints and lets you inspect every changed line inside the Review panel before committing.</p>
+            <p>Yes. Vector tracks turn checkpoints and lets you inspect every changed line inside the Review panel before committing.</p>
           </details>
           <details>
             <summary><span>How do I contact the maintainer?</span><span class="faq-plus">+</span></summary>
@@ -283,8 +287,8 @@
     <section class="fl">
       <div class="fl-words wrap">
         <h2>Ready when you are.</h2>
-        <p>Start building with Vector AI on macOS, Windows, or Linux.</p>
-        <a class="btn-pill" href="./download/">Download Vector AI</a>
+        <p>Start building with Vector on macOS, Windows, or Linux.</p>
+        <a class="btn-pill" href="./download/">Download Vector</a>
       </div>
     </section>
   </main>
@@ -292,18 +296,18 @@
   <footer class="footer">
     <div class="marquee">
       <div class="marquee-track">
-        <a href="./download/">Download Vector AI ↗</a>
-        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vector AI ↗</a>
-        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vector AI ↗</a>
-        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vector AI ↗</a>
-        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vector AI ↗</a>
-        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vector AI ↗</a>
+        <a href="./download/">Download Vector ↗</a>
+        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vector ↗</a>
+        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vector ↗</a>
+        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vector ↗</a>
+        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vector ↗</a>
+        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vector ↗</a>
       </div>
     </div>
     <div class="foot-wrap">
       <div class="foot-grid">
         <div>
-          <h3>Vector AI</h3>
+          <h3>Vector</h3>
           <a href="./">Home</a>
           <a href="./download/">Download</a>
           <a href="./docs/">Wiki</a>
@@ -326,15 +330,14 @@
           <a href="https://github.com/BKiran27/Vectorai/issues" target="_blank" rel="noopener noreferrer">Issues</a>
         </div>
         <div class="foot-note">
-          <h3>Legal &amp; Attribution</h3>
+          <h3>Legal</h3>
           <a href="./licenses/">Licenses &amp; Notices</a>
-          <a href="https://github.com/mohameodo/vouy" target="_blank" rel="noopener noreferrer">Upstream Vouy</a>
-          <p>© 2026 Basavakiran (BKiran27)<br />AGPL-3.0-or-later · Based on Vouy (© 2026 Woozlit)</p>
+          <p>© 2026 Basavakiran (BKiran27)<br />Open Source · AGPL-3.0-or-later</p>
         </div>
       </div>
 
-      <div class="foot-wordmark" aria-label="Vector AI">
-        <span>V</span><span>E</span><span>C</span><span>T</span><span>O</span><span>R</span><span>&nbsp;</span><span>A</span><span>I</span>
+      <div class="foot-wordmark" aria-label="Vector">
+        <span>V</span><span>E</span><span>C</span><span>T</span><span>O</span><span>R</span>
       </div>
     </div>
   </footer>
@@ -344,14 +347,14 @@
   <script>
     const wsViews = {
       chat: {
-        main: "✓ Read src/core/config/settings_store.zig\n✓ Edited src/core/config/settings_store.zig (+5/-4)\n✓ Ran zig build test-vouy -Dtarget=x86_64-windows-gnu → passed",
+        main: "✓ Read src/core/config/settings_store.zig\n✓ Edited src/core/config/settings_store.zig (+5/-4)\n✓ Ran zig build test -Dtarget=x86_64-windows-gnu → passed",
         rTitle: "Review · Unified Diff",
         right: '<span style="color:#fb7185">- if (mode == .writable) {</span>\n<span style="color:#34d399">+ if (builtin.os.tag != .windows and mode == .writable) {</span>\n    durable_home.setPermissions(...)\n}'
       },
       crew: {
-        main: "[Scout] Mapped config store & Windows Io.Dir callers\n[Maker] Patched settings_store.zig + pgso_inflate.zig\n[Critic] Verified zero regressions in POSIX paths\n[Tester] zig build test-vouy → exit 0\n[Keeper] Baton saved to Memory · Final report ready",
+        main: "[Scout] Mapped config store & Windows Io.Dir callers\n[Maker] Patched settings_store.zig + pgso_inflate.zig\n[Critic] Verified zero regressions in POSIX paths\n[Tester] zig build test → exit 0\n[Keeper] Baton saved to Memory · Final report ready",
         rTitle: "Baton Relay · 1,200 char cap",
-        right: 'from: Tester → Keeper\ntrail: test-vouy passed on x86_64-windows-gnu\nproblems: []\nfiles: ["settings_store.zig", "pgso_inflate.zig"]'
+        right: 'from: Tester → Keeper\ntrail: tests passed on x86_64-windows-gnu\nproblems: []\nfiles: ["settings_store.zig", "pgso_inflate.zig"]'
       },
       tools: {
         main: "Active Side Panel Modules:\n• Browser Preview (localhost:5173 + Console capture)\n• Spreadsheet / CSV / XLSX / SQLite / JSONL Viewer\n• Whiteboard & SVG Design Editor\n• Checkpoints & One-Click Undo",
