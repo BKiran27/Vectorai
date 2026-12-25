@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wiki | Vector AI</title>
+  <meta name="description" content="Complete Vector AI documentation covering workspace, Crew multi-agent relay, models, side panel tools, memory, Tides, Glide, and CLI." />
+  <link rel="icon" type="image/png" href="../og.png" />
+  <link rel="stylesheet" href="../styles/vectorai.css" />
+</head>
+<body>
+  <header class="nav" data-open="false" data-solid="true" data-tone="light">
+    <div class="nav-inner">
+      <a class="mark" href="../" aria-label="Vector AI"><span class="mark-badge">V</span><span>Vector AI</span></a>
+      <div class="nav-right">
+        <nav class="nav-inline" aria-label="Primary">
+          <a href="../download/">Download</a>
+          <a href="../docs/" aria-current="page">Wiki</a>
+          <a href="../docs/#crew">Crew</a>
+          <a href="../about/">About</a>
+          <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-open="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu" aria-label="Main" hidden>
+    <a href="../">Home</a>
+    <a href="../download/">Download</a>
+    <a href="../docs/" aria-current="page">Wiki</a>
+    <a href="../docs/#crew">Crew</a>
+    <a href="../about/">About</a>
+    <a href="../sponsors/">Sponsors</a>
+    <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+
+  <main class="wrap docs-shell">
+    <aside class="docs-rail" aria-label="Wiki navigation">
+      <input class="docs-search" id="wiki-filter" type="search" placeholder="Filter wiki topics…" />
+      <a class="btn-pill" href="../download/" style="width:100%;min-height:44px;font-size:14.5px;margin-bottom:14px">Download Vector AI</a>
+
+      <div id="wiki-links">
+        <h4>Start here</h4>
+        <a href="#overview">Architecture Overview</a>
+        <a href="#workspace">Desktop Workspace</a>
+        <h4>Tools &amp; Teamwork</h4>
+        <a href="#crew">Crew Multi-Agent Relay</a>
+        <a href="#sidepanel">Side Panel Tools</a>
+        <a href="#memory">Memory &amp; Checkpoints</a>
+        <a href="#tides">Tides &amp; Remote Server</a>
+        <h4>Models &amp; Voice</h4>
+        <a href="#models">Models &amp; Providers</a>
+        <a href="#glide">Glide &amp; Voice</a>
+        <h4>Command Line</h4>
+        <a href="#cli">CLI &amp; ACP Bridge</a>
+        <a href="#build">Build from Source</a>
+      </div>
+    </aside>
+
+    <article class="docs-main">
+      <h1>Vector AI Wiki</h1>
+      <p class="sub">Everything in the native desktop app and terminal engine: architecture, Crew relay, providers, tools, checkpoints, and build commands.</p>
+
+      <h2 id="overview">Architecture Overview</h2>
+      <p>Vector AI pairs a native <strong>Zig 0.17.1</strong> core engine (<code>src/</code>) with a cross-platform <strong>Rust + GPUI 0.3</strong> desktop application (<code>app/</code>). The desktop process embeds the Zig engine statically via <code>engine_ffi.rs</code> and runs agent turns over ACP JSON-RPC 2.0 so an engine issue never crashes the UI.</p>
+
+      <h2 id="workspace">Desktop Workspace</h2>
+      <ul>
+        <li><strong>Left Sidebar</strong>: New task (<code>⌘N</code>), Search (<code>⌘K</code>), Crew, Tides, Extensions, and collapsible project thread lists.</li>
+        <li><strong>Message Composer</strong>: Auto-expanding input with image/file attachments, <code>@</code> file &amp; teammate mentions, <code>/</code> slash commands, model/effort picker, permission mode selector, live voice waveform, and task queueing.</li>
+        <li><strong>Top Bar</strong>: Panel toggles, Back/Forward history, changed-files Review counter, and conversation Fork.</li>
+      </ul>
+
+      <h2 id="crew">Crew Multi-Agent Relay</h2>
+      <p>Crew coordinates six specialized teammates—<strong>Scout</strong>, <strong>Maker</strong>, <strong>Critic</strong>, <strong>Tester</strong>, <strong>Writer</strong>, and <strong>Keeper</strong>—plus custom teammates you create. A fixed-budget baton passes goal context, last note, trail lines, touched files, and open problems between legs without blowing up token cost, while keeping read-only reviewers safe from unintended edits.</p>
+
+      <h2 id="sidepanel">Side Panel Tools</h2>
+      <p>Inspect everything alongside your chat inside the right side panel: <strong>Review</strong> (unified git diffs &amp; one-click Undo), <strong>Files</strong> (tree &amp; preview), <strong>Browser</strong> (live localhost preview with console error forwarding), <strong>Spreadsheet / CSV / XLSX / SQLite / JSONL</strong>, <strong>Whiteboard</strong>, <strong>SVG Design Editor</strong>, <strong>3D Model Viewer</strong>, and <strong>Folios</strong>.</p>
+
+      <h2 id="memory">Memory &amp; Checkpoints</h2>
+      <p>Vector AI stores persistent global and project-scoped memory in local SQLite, and snapshots modified files before agent turns so you can safely roll back any turn.</p>
+
+      <h2 id="tides">Tides &amp; Remote Server</h2>
+      <p><strong>Tides</strong> schedules recurring background tasks. The optional <strong>Remote Server</strong> exposes a local/tunneled web interface on port <code>7331</code> so you can check status and approve tasks from your phone.</p>
+
+      <h2 id="models">Models &amp; Providers</h2>
+      <p>Connect OpenAI, Anthropic, Google Gemini, DeepSeek, OpenRouter, Groq, Mistral, Qwen, Kimi, GitHub Copilot, or local inference via Ollama and LM Studio. API keys remain on your device.</p>
+
+      <h2 id="glide">Glide &amp; Voice</h2>
+      <p>Glide launches a lightweight floating companion for Instant vs. Thinking queries, Talk Live voice conversations, and optional screen watching.</p>
+
+      <h2 id="cli">CLI &amp; ACP Bridge</h2>
+      <div class="code-box">
+        <pre style="margin:0">vouy                    # Start interactive terminal session
+vouy ask "Fix tests"    # Run single-shot non-interactive prompt
+vouy acp                # Start ACP JSON-RPC 2.0 server
+vouy sessions           # List saved workspace sessions
+vouy models             # List configured provider models</pre>
+      </div>
+
+      <h2 id="build">Build from Source</h2>
+      <div class="code-box">
+        <pre style="margin:0"># Build standalone Zig engine CLI (Windows MinGW libc):
+zig build -Doptimize=Debug -Dtarget=x86_64-windows-gnu
+
+# Build full desktop app + installer (Windows Admin PowerShell):
+bun run build:windows</pre>
+      </div>
+    </article>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <h4>On this page</h4>
+      <a href="#overview">Architecture Overview</a>
+      <a href="#workspace">Desktop Workspace</a>
+      <a href="#crew">Crew Multi-Agent Relay</a>
+      <a href="#sidepanel">Side Panel Tools</a>
+      <a href="#memory">Memory &amp; Checkpoints</a>
+      <a href="#tides">Tides &amp; Remote Server</a>
+      <a href="#models">Models &amp; Providers</a>
+      <a href="#glide">Glide &amp; Voice</a>
+      <a href="#cli">CLI &amp; ACP Bridge</a>
+      <a href="#build">Build from Source</a>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-wrap">
+      <div class="foot-grid">
+        <div><h3>Vector AI</h3><a href="../">Home</a><a href="../download/">Download</a><a href="../docs/">Wiki</a><a href="../about/">About</a><a href="../sponsors/">Sponsors</a></div>
+        <div><h3>Explore</h3><a href="#models">Models &amp; Providers</a><a href="#crew">Crew Relay</a><a href="#glide">Glide &amp; Voice</a></div>
+        <div><h3>Developers</h3><a href="#cli">Command line</a><a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div class="foot-note"><h3>License</h3><a href="../licenses/">Licenses &amp; Notices</a><p>AGPL-3.0-or-later · Based on Vouy (Copyright © 2026 Woozlit)</p></div>
+      </div>
+      <div class="foot-wordmark" aria-label="Vector AI"><span>V</span><span>E</span><span>C</span><span>T</span><span>O</span><span>R</span><span>&nbsp;</span><span>A</span><span>I</span></div>
+    </div>
+  </footer>
+
+  <script src="../scripts/nav.js"></script>
+  <script>
+    const input = document.getElementById("wiki-filter");
+    const links = document.querySelectorAll("#wiki-links a");
+    input?.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      links.forEach((a) => {
+        a.style.display = !q || a.textContent.toLowerCase().includes(q) ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Download | Vector AI</title>
+  <meta name="description" content="Download and build Vector AI for Windows, macOS, and Linux." />
+  <link rel="icon" type="image/png" href="../og.png" />
+  <link rel="stylesheet" href="../styles/vectorai.css" />
+</head>
+<body>
+  <header class="nav" data-open="false" data-solid="true" data-tone="light">
+    <div class="nav-inner">
+      <a class="mark" href="../" aria-label="Vector AI"><span class="mark-badge">V</span><span>Vector AI</span></a>
+      <div class="nav-right">
+        <nav class="nav-inline" aria-label="Primary">
+          <a href="../download/" aria-current="page">Download</a>
+          <a href="../docs/">Wiki</a>
+          <a href="../docs/#crew">Crew</a>
+          <a href="../about/">About</a>
+          <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-open="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu" aria-label="Main" hidden>
+    <a href="../">Home</a>
+    <a href="../download/" aria-current="page">Download</a>
+    <a href="../docs/">Wiki</a>
+    <a href="../docs/#crew">Crew</a>
+    <a href="../about/">About</a>
+    <a href="../sponsors/">Sponsors</a>
+    <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+
+  <main>
+    <section class="page-top">
+      <div class="wrap">
+        <h1>Download Vector AI</h1>
+        <p>Native desktop app and standalone CLI built with Zig 0.17.1 and Rust + GPUI for Windows, macOS, and Linux.</p>
+      </div>
+    </section>
+
+    <section class="wrap dl-grid">
+      <div class="dl-panel">
+        <div style="font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em">Selected Platform</div>
+        <h2 id="os-title" style="margin:10px 0 8px;font-size:34px;letter-spacing:-.04em">Windows</h2>
+        <p id="os-desc" style="margin:0 0 22px;color:var(--body)">Build native Windows desktop (`Vectorai.exe` + `VectoraiSetup.exe`) or the standalone Zig CLI.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn-pill" href="https://github.com/BKiran27/Vectorai/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+          <a class="btn-pill ghost" href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">Source Repo</a>
+        </div>
+
+        <h3 style="margin:28px 0 8px;font-size:17px">Build from Source</h3>
+        <div class="code-box">
+          <button class="copy-btn" type="button" data-copy="build-cmd">Copy</button>
+          <pre id="build-cmd" style="margin:0">git clone https://github.com/BKiran27/Vectorai.git
+cd Vectorai
+bun run build:windows</pre>
+        </div>
+      </div>
+
+      <div class="dl-os-list" role="group" aria-label="Operating System">
+        <button class="dl-os-btn" type="button" data-os="windows" aria-pressed="true">
+          <span>Windows (x86_64)</span><span class="mono" style="font-size:13px;opacity:.75">VectoraiSetup.exe</span>
+        </button>
+        <button class="dl-os-btn" type="button" data-os="mac" aria-pressed="false">
+          <span>macOS (Apple Silicon &amp; Intel)</span><span class="mono" style="font-size:13px;opacity:.75">Vectorai.dmg</span>
+        </button>
+        <button class="dl-os-btn" type="button" data-os="linux" aria-pressed="false">
+          <span>Linux (x86_64 / arm64)</span><span class="mono" style="font-size:13px;opacity:.75">Vectorai.AppImage</span>
+        </button>
+
+        <div class="dl-panel" style="margin-top:8px">
+          <h3 style="margin:0 0 8px;font-size:18px">Standalone Zig CLI</h3>
+          <p style="margin:0;color:var(--body);font-size:15px">Need only the fast terminal coding agent (`vouy.exe` / `vouy`)? Compile directly with Zig 0.17.1:</p>
+          <div class="code-box">
+            <button class="copy-btn" type="button" data-copy="zig-cmd">Copy</button>
+            <pre id="zig-cmd" style="margin:0">zig build -Doptimize=ReleaseFast</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hm-faq">
+      <div class="wrap faq-grid">
+        <div class="faq-side">
+          <h2>Install notes</h2>
+          <p>Prerequisites when building locally from source.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary><span>What do I need to build on Windows?</span><span class="faq-plus">+</span></summary>
+            <p>Install Zig 0.17.1, Rust stable (`x86_64-pc-windows-msvc`), Bun, Visual Studio 2022 Build Tools (`Desktop development with C++` + Windows 11 SDK including `fxc.exe`), and NSIS. Run `bun run build:windows` from an Administrator PowerShell.</p>
+          </details>
+          <details>
+            <summary><span>How do I run the standalone CLI without Visual Studio?</span><span class="faq-plus">+</span></summary>
+            <p>Zig 0.17.1 ships its own MinGW-w64 libc. Run `zig build -Doptimize=Debug -Dtarget=x86_64-windows-gnu` to produce `zig-out/bin/vouy.exe`.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-wrap">
+      <div class="foot-grid">
+        <div><h3>Vector AI</h3><a href="../">Home</a><a href="../download/">Download</a><a href="../docs/">Wiki</a><a href="../about/">About</a><a href="../sponsors/">Sponsors</a></div>
+        <div><h3>Explore</h3><a href="../docs/#models">Models &amp; Providers</a><a href="../docs/#crew">Crew Relay</a><a href="../docs/#glide">Glide &amp; Voice</a></div>
+        <div><h3>Developers</h3><a href="../docs/#cli">Command line</a><a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div class="foot-note"><h3>License</h3><a href="../licenses/">Licenses &amp; Notices</a><p>AGPL-3.0-or-later · Based on Vouy (Copyright © 2026 Woozlit)</p></div>
+      </div>
+      <div class="foot-wordmark" aria-label="Vector AI"><span>V</span><span>E</span><span>C</span><span>T</span><span>O</span><span>R</span><span>&nbsp;</span><span>A</span><span>I</span></div>
+    </div>
+  </footer>
+
+  <script src="../scripts/nav.js"></script>
+  <script>
+    const osData = {
+      windows: {
+        title: "Windows",
+        desc: "Build native Windows desktop (Vectorai.exe + VectoraiSetup.exe) using Zig 0.17.1, Rust MSVC, Windows 11 SDK, and NSIS.",
+        cmd: "git clone https://github.com/BKiran27/Vectorai.git\ncd Vectorai\nbun run build:windows"
+      },
+      mac: {
+        title: "macOS",
+        desc: "Build Vectorai.app and DMG bundle with native Apple Foundation Models, Quick Look preview, and Glide HUD support.",
+        cmd: "git clone https://github.com/BKiran27/Vectorai.git\ncd Vectorai\nbun run build:mac"
+      },
+      linux: {
+        title: "Linux",
+        desc: "Build the GPUI desktop binary and portable AppImage (X11 & Wayland) for x86_64 or arm64.",
+        cmd: "git clone https://github.com/BKiran27/Vectorai.git\ncd Vectorai\nbun run build:linux"
+      }
+    };
+    const btns = document.querySelectorAll(".dl-os-btn");
+    const selectOs = (os) => {
+      const info = osData[os] || osData.windows;
+      document.getElementById("os-title").textContent = info.title;
+      document.getElementById("os-desc").textContent = info.desc;
+      document.getElementById("build-cmd").textContent = info.cmd;
+      btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.os === os)));
+    };
+    btns.forEach((b) => b.addEventListener("click", () => selectOs(b.dataset.os)));
+    const ua = navigator.userAgent.toLowerCase();
+    if (ua.includes("mac")) selectOs("mac");
+    else if (ua.includes("linux")) selectOs("linux");
+  </script>
+</body>
+</html>
