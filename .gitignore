@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Builds
+dist/
+dist-server/
+release/
+*.tsbuildinfo
+
+# Local data & secrets
+.env
+.env.local
+.env.*.local
+*.key
+.vectorai/
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
