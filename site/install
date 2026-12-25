@@ -1,0 +1,107 @@
+#!/bin/sh
+# Vouy standalone CLI installer for macOS and Linux
+# Usage: curl -fsSL https://vo.uy/install | sh
+# Options (after "sh -s --"): --cli (default, CLI only), --app (also install the desktop app)
+set -eu
+
+SITE="${VOUY_SITE:-https://vo.uy}"
+BIN="${VOUY_BIN:-$HOME/.local/bin}"
+MODE="cli"
+
+for a in "$@"; do
+  case "$a" in
+    --cli) MODE="cli" ;;
+    --app) MODE="app" ;;
+    *) printf 'vouy install: unknown option %s\n' "$a" >&2; exit 2 ;;
+  esac
+done
+
+fail() { printf 'vouy install: %s\n' "$*" >&2; exit 1; }
+command -v curl >/dev/null 2>&1 || fail "curl is required"
+command -v tar >/dev/null 2>&1 || fail "tar is required"
+
+case "$(uname -s)" in
+  Darwin) os="macos" ;;
+  Linux) os="linux" ;;
+  *) fail "this script is for macOS and Linux. On Windows run: irm $SITE/install.ps1 | iex" ;;
+esac
+
+case "$(uname -m)" in
+  arm64 | aarch64) arch="aarch64" ;;
+  x86_64 | amd64) arch="x86_64" ;;
+  *) fail "no prebuilt binary for $(uname -m) yet" ;;
+esac
+
+plat="${os}-${arch}"
+
+sha() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$1" | cut -d' ' -f1
+  else
+    shasum -a 256 "$1" | cut -d' ' -f1
+  fi
+}
+
+version="${VOUY_VERSION:-}"
+if [ -z "$version" ]; then
+  version=$(curl -fsSL "$SITE/agents/latest.json" | sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1) || fail "could not reach $SITE/agents/latest.json"
+fi
+[ -n "$version" ] || fail "could not determine latest Vouy version"
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT INT TERM
+
+sums="$tmp/SHA256SUMS"
+curl -fsSL "$SITE/releases/$version/SHA256SUMS" -o "$sums" || fail "could not download checksums for $version"
+
+fetch_verified() {
+  name="$1"
+  printf 'Downloading %s (%s)...\n' "$name" "$version"
+  curl -fSL --progress-bar "$SITE/releases/$version/$name" -o "$tmp/$name" || fail "could not download $name"
+  want=$(awk -v f="$name" '$2 == f || $2 == ("*" f) { print $1; exit }' "$sums")
+  [ -n "$want" ] || fail "no checksum published for $name, so it was not installed"
+  got=$(sha "$tmp/$name")
+  [ "$got" = "$want" ] || fail "checksum mismatch for $name (expected $want, got $got)"
+}
+
+archive="vouy-${plat}.tar.gz"
+fetch_verified "$archive"
+mkdir -p "$tmp/cli" "$BIN"
+tar -xzf "$tmp/$archive" -C "$tmp/cli"
+[ -f "$tmp/cli/vouy" ] || fail "archive did not contain a vouy binary"
+chmod +x "$tmp/cli/vouy"
+mv -f "$tmp/cli/vouy" "$BIN/vouy"
+printf 'Installed vouy CLI %s to %s/vouy\n' "$version" "$BIN"
+
+if [ "$MODE" = "app" ]; then
+  if [ "$os" = "macos" ]; then
+    fetch_verified "Vouy.app.zip"
+    ditto -x -k "$tmp/Vouy.app.zip" "$tmp/app"
+    [ -d "$tmp/app/Vouy.app" ] || fail "archive did not contain Vouy.app"
+    dest="/Applications"
+    [ -w "$dest" ] || dest="$HOME/Applications"
+    mkdir -p "$dest"
+    if pgrep -x Vouy >/dev/null 2>&1; then
+      osascript -e 'quit app "Vouy"' >/dev/null 2>&1 || true
+      sleep 2
+    fi
+    rm -rf "$dest/Vouy.app.new"
+    ditto "$tmp/app/Vouy.app" "$dest/Vouy.app.new"
+    rm -rf "$dest/Vouy.app"
+    mv "$dest/Vouy.app.new" "$dest/Vouy.app"
+    printf 'Installed Vouy desktop app to %s/Vouy.app\n' "$dest"
+  elif [ "$os" = "linux" ]; then
+    fetch_verified "Vouy.AppImage"
+    chmod +x "$tmp/Vouy.AppImage"
+    mv -f "$tmp/Vouy.AppImage" "$BIN/Vouy.AppImage"
+    printf 'Installed Vouy AppImage to %s/Vouy.AppImage\n' "$BIN"
+  fi
+fi
+
+case ":${PATH:-}:" in
+  *":$BIN:"*) ;;
+  *)
+    printf '\nAdd %s to your PATH to run "vouy" from anywhere:\n' "$BIN"
+    printf '  export PATH="%s:$PATH"\n' "$BIN"
+    ;;
+esac

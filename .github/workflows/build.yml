@@ -1,0 +1,230 @@
+name: build
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        type: choice
+        default: all
+        options: [all, windows, macos, linux]
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    if: inputs.platform == 'all' || inputs.platform == 'linux'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - uses: dtolnay/rust-toolchain@stable
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libvulkan-dev libx11-xcb-dev libxcb1-dev libfontconfig1-dev libfreetype6-dev libssl-dev libasound2-dev pkg-config cmake clang libfuse2t64
+      - name: Build
+        working-directory: app
+        run: cargo build --release --locked
+      - name: AppImage
+        run: |
+          set -e
+          D=AppDir
+          mkdir -p $D/usr/bin $D/usr/share/icons/hicolor/512x512/apps
+          cp app/target/release/vouy-app $D/usr/bin/vouy
+          mkdir -p $D/usr/share/doc/vouy
+          cp LICENSE LICENSES/*.txt app/assets/licenses/*.txt $D/usr/share/doc/vouy/
+          node scripts/check-release.mjs "$D"
+          cp app/assets/icon/vouy-full.png $D/vouy.png
+          cp app/assets/icon/vouy-full.png $D/usr/share/icons/hicolor/512x512/apps/vouy.png
+          printf '[Desktop Entry]\nType=Application\nName=Vouy\nExec=vouy\nIcon=vouy\nCategories=Development;\nTerminal=false\nStartupWMClass=uy.vo.app\n' > $D/uy.vo.app.desktop
+          cat > "$D/AppRun" <<'EOF'
+          #!/bin/sh
+          HERE="$(dirname "$(readlink -f "$0")")"
+          exec "$HERE/usr/bin/vouy" --gui "$@"
+          EOF
+          chmod +x $D/AppRun
+          curl -fsSL --retry 3 -o appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool
+          APPIMAGE_EXTRACT_AND_RUN=1 ARCH=x86_64 ./appimagetool $D Vouy-x86_64.AppImage
+      - name: Build CLI
+        run: |
+          for arch in x86_64 aarch64; do
+            zig build -Dtarget=$arch-linux-musl -Doptimize=ReleaseFast --prefix "cli/$arch"
+            tar -czf "vouy-linux-$arch.tar.gz" -C "cli/$arch/bin" vouy
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          if-no-files-found: error
+          name: Vouy-linux
+          path: |
+            Vouy-x86_64.AppImage
+            vouy-linux-x86_64.tar.gz
+            vouy-linux-aarch64.tar.gz
+
+  windows:
+    if: inputs.platform == 'all' || inputs.platform == 'windows'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        working-directory: app
+        run: cargo build --release --locked
+      - name: Check Windows engine
+        shell: python
+        run: |
+          import subprocess
+          exe = r"app/target/release/vouy-app.exe"
+          result = subprocess.run([exe, "--version"], capture_output=True, timeout=20, check=True, creationflags=subprocess.CREATE_NO_WINDOW)
+          assert result.stdout.strip(), "Missing engine version"
+          print(result.stdout.decode(errors="replace"))
+      - name: Check desktop session persistence
+        env:
+          VOUY_TEST_RUNNER: ${{ runner.environment }}
+        run: python scripts/check_desktop_session.py app/target/release/vouy-app.exe
+      - name: Sign binaries
+        shell: pwsh
+        env:
+          WINDOWS_CERT_PFX: ${{ secrets.WINDOWS_CERT_PFX }}
+          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+        run: |
+          if (-not $env:WINDOWS_CERT_PFX) {
+            Write-Host "Skipping Authenticode signing (WINDOWS_CERT_PFX secret not set)"
+            exit 0
+          }
+          $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
+          if (!$signtool) { throw "signtool.exe not found" }
+          $certPath = Join-Path $env:RUNNER_TEMP "vouy-cert.pfx"
+          [IO.File]::WriteAllBytes($certPath, [Convert]::FromBase64String($env:WINDOWS_CERT_PFX))
+          try {
+            $signArgs = @("sign", "/f", $certPath)
+            if ($env:WINDOWS_CERT_PASSWORD) { $signArgs += @("/p", $env:WINDOWS_CERT_PASSWORD) }
+            $signArgs += @("/tr", "http://timestamp.digicert.com", "/td", "sha256", "/fd", "sha256", "app/target/release/vouy-app.exe")
+            & $signtool @signArgs
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally {
+            Remove-Item -Force -ErrorAction SilentlyContinue $certPath
+          }
+      - name: Installer
+        shell: pwsh
+        run: |
+          if (!(Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" app\installer\vouy.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path "app/dist/VouySetup.exe")) { throw "Missing installer" }
+      - name: Sign installer
+        shell: pwsh
+        env:
+          WINDOWS_CERT_PFX: ${{ secrets.WINDOWS_CERT_PFX }}
+          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+        run: |
+          if (-not $env:WINDOWS_CERT_PFX) {
+            Write-Host "Skipping Authenticode signing (WINDOWS_CERT_PFX secret not set)"
+            exit 0
+          }
+          $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
+          if (!$signtool) { throw "signtool.exe not found" }
+          $certPath = Join-Path $env:RUNNER_TEMP "vouy-cert.pfx"
+          [IO.File]::WriteAllBytes($certPath, [Convert]::FromBase64String($env:WINDOWS_CERT_PFX))
+          try {
+            $signArgs = @("sign", "/f", $certPath)
+            if ($env:WINDOWS_CERT_PASSWORD) { $signArgs += @("/p", $env:WINDOWS_CERT_PASSWORD) }
+            $signArgs += @("/tr", "http://timestamp.digicert.com", "/td", "sha256", "/fd", "sha256", "app/dist/VouySetup.exe")
+            & $signtool @signArgs
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally {
+            Remove-Item -Force -ErrorAction SilentlyContinue $certPath
+          }
+      - name: Build CLI
+        shell: pwsh
+        run: |
+          zig build -Doptimize=ReleaseFast
+          Compress-Archive -Path zig-out\bin\vouy.exe -DestinationPath vouy-windows-x86_64.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          if-no-files-found: error
+          name: Vouy-windows
+          path: |
+            app/target/release/vouy-app.exe
+            app/dist/VouySetup.exe
+            vouy-windows-x86_64.zip
+
+  macos:
+    if: inputs.platform == 'all' || inputs.platform == 'macos'
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Import macOS signing certificate
+        env:
+          MACOS_CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+          MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$MACOS_CERT_P12" ]; then
+            echo "Skipping macOS certificate import (MACOS_CERT_P12 secret not set); bundle.sh will fall back to ad-hoc signing"
+            exit 0
+          fi
+          CERT_PATH="$RUNNER_TEMP/vouy-cert.p12"
+          KEYCHAIN="$RUNNER_TEMP/vouy-signing.keychain-db"
+          KEYCHAIN_PASS="$(openssl rand -hex 24)"
+          printf '%s' "$MACOS_CERT_P12" | base64 --decode > "$CERT_PATH"
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN"
+          security import "$CERT_PATH" -P "$MACOS_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASS" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" login.keychain-db
+          rm -f "$CERT_PATH"
+          if [ -n "$MACOS_SIGN_IDENTITY" ]; then
+            echo "MACOS_SIGN_IDENTITY=$MACOS_SIGN_IDENTITY" >> "$GITHUB_ENV"
+          fi
+      - name: Build bundle
+        run: |
+          bash app/bundle.sh
+          codesign --verify --deep --strict app/dist/Vouy.app
+          node scripts/check-release.mjs app/dist/Vouy.app
+      - name: Package DMG
+        run: |
+          set -euo pipefail
+          DMG_SRC="$(mktemp -d)"
+          trap 'rm -rf "$DMG_SRC"' EXIT
+          ditto --norsrc --noextattr --noacl app/dist/Vouy.app "$DMG_SRC/Vouy.app"
+          for attempt in 1 2 3; do
+            rm -f app/dist/Vouy-macos-arm64.dmg
+            if hdiutil create -volname "Vouy" -srcfolder "$DMG_SRC" -ov -format UDZO app/dist/Vouy-macos-arm64.dmg; then
+              exit 0
+            fi
+            echo "hdiutil attempt $attempt failed, retrying in 5s..."
+            sleep 5
+          done
+          exit 1
+      - name: Clean up signing keychain
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/vouy-cert.p12"
+          security delete-keychain "$RUNNER_TEMP/vouy-signing.keychain-db" 2>/dev/null || true
+      - name: Build CLI
+        run: |
+          for arch in aarch64 x86_64; do
+            zig build -Dtarget=$arch-macos -Doptimize=ReleaseFast --prefix "cli/$arch"
+            tar -czf "app/dist/vouy-macos-$arch.tar.gz" -C "cli/$arch/bin" vouy
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          if-no-files-found: error
+          name: Vouy-macos
+          path: |
+            app/dist/Vouy-macos-arm64.dmg
+            app/dist/vouy-macos-aarch64.tar.gz
+            app/dist/vouy-macos-x86_64.tar.gz

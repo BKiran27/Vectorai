@@ -1,21 +1,26 @@
-MIT License
+Vouy
+Copyright © 2026 Woozlit
 
-Copyright (c) 2026 Vectorai Contributors
+Desktop application, command line and engine
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+The GNU Affero General Public License, version 3 or any later version,
+applies to Vouy code distributed under that grant. See the full license
+and notices in LICENSES/AGPL-3.0-or-later.txt. Preserve copyright and
+license notices when sharing copies. Consult sections 4–6 and 13 for
+the terms governing distribution, corresponding source and modified
+versions used over a network.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Separate components
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Third-party software, fonts and artwork retain their own licenses.
+See app/assets/licenses/ and the notices supplied with each dependency.
+No website terms or personal-use restrictions change rights granted
+under those licenses. This notice grants no right to claim endorsement
+by Woozlit.
+
+The software is provided without warranty to the extent permitted by
+the applicable licenses and law. The full license texts govern.
+
+Source and release history
+https://github.com/mohameodo/vouy
+https://github.com/mohameodo/vouy/releases
