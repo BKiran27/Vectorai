@@ -3,41 +3,41 @@
 !endif
 
 Unicode true
-Name "Vouy"
-OutFile "..\dist\VouySetup.exe"
-InstallDir "$LOCALAPPDATA\Programs\Vouy"
+Name "Vectorai"
+OutFile "..\dist\VectoraiSetup.exe"
+InstallDir "$LOCALAPPDATA\Programs\Vectorai"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 Icon "..\assets\icon\vouy.ico"
 UninstallIcon "..\assets\icon\vouy.ico"
-BrandingText "Vouy by Woozlit"
-Caption "Vouy"
+BrandingText "Vectorai (based on Vouy by Woozlit)"
+Caption "Vectorai"
 XPStyle on
 ShowInstDetails nevershow
 AutoCloseWindow true
 
 Page instfiles
 
-Section "Vouy"
+Section "Vectorai"
   SetOutPath "$INSTDIR"
-  File "..\dist\Vouy.exe"
+  File "..\dist\Vectorai.exe"
   SetOutPath "$INSTDIR\Licenses"
   File "..\..\LICENSE"
   File "..\..\LICENSES\*.txt"
   File "..\assets\licenses\*.txt"
   SetOutPath "$INSTDIR"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
-  CreateShortCut "$SMPROGRAMS\Vouy.lnk" "$INSTDIR\Vouy.exe"
-  CreateShortCut "$DESKTOP\Vouy.lnk" "$INSTDIR\Vouy.exe"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Vouy" "DisplayName" "Vouy"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Vouy" "DisplayVersion" "${VERSION}"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Vouy" "Publisher" "Woozlit"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Vouy" "UninstallString" "$INSTDIR\Uninstall.exe"
-  Exec "$INSTDIR\Vouy.exe"
+  CreateShortCut "$SMPROGRAMS\Vectorai.lnk" "$INSTDIR\Vectorai.exe"
+  CreateShortCut "$DESKTOP\Vectorai.lnk" "$INSTDIR\Vectorai.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Vectorai" "DisplayName" "Vectorai"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Vectorai" "DisplayVersion" "${VERSION}"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Vectorai" "Publisher" "Vectorai (based on Vouy by Woozlit)"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Vectorai" "UninstallString" "$INSTDIR\Uninstall.exe"
+  Exec "$INSTDIR\Vectorai.exe"
 SectionEnd
 
 Section "Uninstall"
-  Delete "$INSTDIR\Vouy.exe"
+  Delete "$INSTDIR\Vectorai.exe"
   Delete "$INSTDIR\Licenses\LICENSE"
   Delete "$INSTDIR\Licenses\AGPL-3.0-or-later.txt"
   Delete "$INSTDIR\Licenses\Apache-2.0.txt"
@@ -48,7 +48,7 @@ Section "Uninstall"
   RMDir "$INSTDIR\Licenses"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"
-  Delete "$SMPROGRAMS\Vouy.lnk"
-  Delete "$DESKTOP\Vouy.lnk"
-  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Vouy"
+  Delete "$SMPROGRAMS\Vectorai.lnk"
+  Delete "$DESKTOP\Vectorai.lnk"
+  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Vectorai"
 SectionEnd

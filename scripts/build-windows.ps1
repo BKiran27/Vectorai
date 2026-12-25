@@ -105,7 +105,7 @@ Ensure-Rust
 Ensure-Zig
 $makensis = Ensure-Nsis
 
-Say "Building Vouy for Windows (the first build takes a while)"
+Say "Building Vectorai for Windows (the first build takes a while)"
 Push-Location $App
 try {
     & cargo build --release
@@ -115,7 +115,7 @@ try {
 }
 
 New-Item -ItemType Directory -Force -Path $Dist | Out-Null
-Copy-Item (Join-Path $App "target\release\vouy-app.exe") (Join-Path $Dist "Vouy.exe") -Force
+Copy-Item (Join-Path $App "target\release\vouy-app.exe") (Join-Path $Dist "Vectorai.exe") -Force
 $version = (Select-String -Path (Join-Path $App "Cargo.toml") -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches.Groups[1].Value
 & $makensis -V2 "-DVERSION=$version" (Join-Path $App "installer\vouy.nsi")
 if ($LASTEXITCODE -ne 0) { Fail "The installer could not be made." }
