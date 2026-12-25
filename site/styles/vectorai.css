@@ -326,8 +326,8 @@ code,pre,.mono{font-family:GeistMono,"JetBrains Mono",monospace}
   padding:0 18px;font:inherit;font-size:14px;margin-bottom:14px;
 }
 .docs-rail h4{margin:18px 0 6px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.docs-rail a{display:block;padding:5px 0;font-size:14.5px;text-decoration:none;color:var(--body)}
-.docs-rail a:hover{color:var(--ink);font-weight:600}
+.docs-rail a:not(.btn-pill){display:block;padding:5px 0;font-size:14.5px;text-decoration:none;color:var(--body)}
+.docs-rail a:not(.btn-pill):hover{color:var(--ink);font-weight:600}
 .docs-main h1{margin:0 0 12px;font-size:clamp(38px,4.6vw,64px);font-weight:500;line-height:1;letter-spacing:-.055em}
 .docs-main .sub{margin:0 0 36px;color:var(--muted);font-size:20px;line-height:1.45;max-width:44ch}
 .docs-main h2{margin:52px 0 14px;font-size:clamp(26px,2.8vw,38px);font-weight:600;letter-spacing:-.04em}
