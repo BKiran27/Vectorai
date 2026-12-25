@@ -348,12 +348,12 @@ fn main() {
         use i18n::tr;
         let t = |s: &str| -> gpui::SharedString { tr(s).into() };
         cx.set_menus(vec![
-            Menu { name: "Vouy".into(), items: vec![MenuItem::action(t("About Vouy"), OpenWebsite), MenuItem::separator(), MenuItem::action(t("Settings"), OpenSettings), MenuItem::separator(), MenuItem::action(t("Hide Vouy"), Hide), MenuItem::action(t("Hide Others"), HideOthers), MenuItem::action(t("Show All"), ShowAll), MenuItem::separator(), MenuItem::action(t("Quit Vouy"), Quit)], disabled: false },
+            Menu { name: "Vectorai".into(), items: vec![MenuItem::action("About Vectorai", OpenWebsite), MenuItem::separator(), MenuItem::action(t("Settings"), OpenSettings), MenuItem::separator(), MenuItem::action("Hide Vectorai", Hide), MenuItem::action(t("Hide Others"), HideOthers), MenuItem::action(t("Show All"), ShowAll), MenuItem::separator(), MenuItem::action("Quit Vectorai", Quit)], disabled: false },
             Menu { name: t("File"), items: vec![MenuItem::action(t("New task"), NewThread), MenuItem::action(t("Open folder"), OpenFolder), MenuItem::separator(), MenuItem::action(t("Stop task"), StopTask)], disabled: false },
             Menu { name: t("Edit"), items: vec![MenuItem::action(t("Cut"), ui::text_input::Cut), MenuItem::action(t("Copy"), ui::text_input::Copy), MenuItem::action(t("Paste"), ui::text_input::Paste), MenuItem::action(t("Select all"), ui::text_input::SelectAll)], disabled: false },
             Menu { name: t("View"), items: vec![MenuItem::action(t("Toggle sidebar"), ToggleSidebar), MenuItem::action(t("Toggle side panel"), ToggleRightPanel), MenuItem::action(t("Search"), SearchThreads), MenuItem::action(t("Focus message box"), FocusComposer), MenuItem::action(t("Keyboard shortcuts"), ShowShortcuts)], disabled: false },
             Menu { name: t("Window"), items: vec![MenuItem::action(t("Minimize"), Minimize), MenuItem::action(t("Zoom"), Zoom)], disabled: false },
-            Menu { name: t("Help"), items: vec![MenuItem::action(t("Vouy help"), OpenHelp), MenuItem::action(t("Website"), OpenWebsite)], disabled: false },
+            Menu { name: t("Help"), items: vec![MenuItem::action("Vectorai help", OpenHelp), MenuItem::action(t("Website"), OpenWebsite)], disabled: false },
         ]);
         open_main(cx);
         cx.on_window_closed(|cx, _| {
@@ -389,7 +389,7 @@ fn open_main(cx: &mut App) {
         WindowOptions {
             window_bounds: Some(WindowBounds::Windowed(bounds)),
             titlebar: Some(TitlebarOptions {
-                title: Some("Vouy".into()),
+                title: Some("Vectorai".into()),
                 appears_transparent: true,
                 traffic_light_position: Some(point(px(17.), px(19.))),
             }),
