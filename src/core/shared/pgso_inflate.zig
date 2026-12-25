@@ -306,7 +306,10 @@ test "__pgso_inflate_once is thread-safe under concurrent first callers" {
 }
 
 fn setReadWriteForTest(ptr: [*]u8, len: usize) bool {
-    if (comptime builtin.target.os.tag == .linux) {
+    if (comptime builtin.target.os.tag == .windows or builtin.target.os.tag == .wasi or builtin.target.os.tag == .freestanding) {
+        _ = .{ ptr, len };
+        return true;
+    } else if (comptime builtin.target.os.tag == .linux) {
         const res = std.os.linux.mprotect(ptr, len, .{ .READ = true, .WRITE = true });
         return std.os.linux.errno(res) == .SUCCESS;
     } else {

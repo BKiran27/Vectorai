@@ -1229,8 +1229,8 @@ impl VouyApp {
                 .child(crate::wardrobe::home(36.))
                 .child(
                     self.row(
-                        tr("Vouy on the home screen"),
-                        Some(tr("Show or dress up Vouy above the input")),
+                        "Companion on the home screen".into(),
+                        Some("Show or dress up the companion above the input".into()),
                         div()
                             .flex()
                             .items_center()

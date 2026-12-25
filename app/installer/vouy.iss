@@ -3,14 +3,14 @@
 #endif
 
 [Setup]
-AppName=Vouy
+AppName=Vectorai
 AppVersion={#VERSION}
-AppPublisher=Woozlit
+AppPublisher=Vectorai (based on Vouy by Woozlit)
 VersionInfoVersion={#VERSION}
-VersionInfoCompany=Woozlit
-VersionInfoDescription=Vouy Installer
-DefaultDirName={autopf}\Vouy
-DefaultGroupName=Vouy
+VersionInfoCompany=Vectorai (based on Vouy by Woozlit)
+VersionInfoDescription=Vectorai Installer
+DefaultDirName={autopf}\Vectorai
+DefaultGroupName=Vectorai
 DisableProgramGroupPage=yes
 DisableDirPage=yes
 DisableReadyPage=yes
@@ -18,33 +18,33 @@ DisableWelcomePage=yes
 WizardStyle=modern
 WizardSizePercent=100
 OutputDir=..\dist
-OutputBaseFilename=VouySetup
+OutputBaseFilename=VectoraiSetup
 Compression=lzma2
 SolidCompression=yes
 PrivilegesRequired=lowest
-UninstallDisplayIcon={app}\Vouy.exe
+UninstallDisplayIcon={app}\Vectorai.exe
 CloseApplications=force
 
 [Files]
 Source: "..\..\LICENSE"; DestDir: "{app}\licenses"; Flags: ignoreversion
 Source: "..\..\LICENSES\*.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
 Source: "..\assets\licenses\*.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
-Source: "..\target\release\vouy-app.exe"; DestDir: "{app}"; DestName: "Vouy.exe"; Flags: ignoreversion
+Source: "..\target\release\vouy-app.exe"; DestDir: "{app}"; DestName: "Vectorai.exe"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Vouy"; Filename: "{app}\Vouy.exe"
-Name: "{autodesktop}\Vouy"; Filename: "{app}\Vouy.exe"
+Name: "{autoprograms}\Vectorai"; Filename: "{app}\Vectorai.exe"
+Name: "{autodesktop}\Vectorai"; Filename: "{app}\Vectorai.exe"
 
 [Run]
-Filename: "{app}\Vouy.exe"; Description: "Open Vouy"; Flags: nowait postinstall
+Filename: "{app}\Vectorai.exe"; Description: "Open Vectorai"; Flags: nowait postinstall
 
 ; The background Tides runner, when the person turned it on.
 [Registry]
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Vouy Tides"; Flags: dontcreatekey uninsdeletevalue
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Vectorai Tides"; Flags: dontcreatekey uninsdeletevalue
 
 [UninstallRun]
-Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /F /TN ""Vouy Tides"""; Flags: runhidden; RunOnceId: "VouyTides"
+Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /F /TN ""Vectorai Tides"""; Flags: runhidden; RunOnceId: "VouyTides"
 
 ; Old copies that the updater renamed out of the way.
 [UninstallDelete]
-Type: files; Name: "{app}\Vouy.exe.old-*"
+Type: files; Name: "{app}\Vectorai.exe.old-*"

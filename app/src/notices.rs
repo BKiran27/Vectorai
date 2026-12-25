@@ -120,7 +120,7 @@ fn platform(title: String, body: String, session: String, quiet: bool) {
         }
     }
     let _ = (session, quiet);
-    crate::config::reap(std::process::Command::new("osascript").args(["-e", &format!("display notification \"{body}\" with title \"Vouy\" subtitle \"{title}\"")]).spawn());
+    crate::config::reap(std::process::Command::new("osascript").args(["-e", &format!("display notification \"{body}\" with title \"Vectorai\" subtitle \"{title}\"")]).spawn());
 }
 
 #[cfg(all(unix, not(target_os = "macos")))]
@@ -129,14 +129,14 @@ fn platform(title: String, body: String, session: String, _quiet: bool) {
     let body = escape(&body);
     std::thread::spawn(move || {
         let plain = || {
-            let _ = std::process::Command::new("notify-send").args(["-a", "Vouy", "--", &title, &body]).status();
+            let _ = std::process::Command::new("notify-send").args(["-a", "Vectorai", "--", &title, &body]).status();
         };
         if session.is_empty() {
             return plain();
         }
         // Waits until it is clicked or gone. Older versions cannot, and fail at once.
         let action = format!("--action=default={}", tr("Open"));
-        match std::process::Command::new("notify-send").args(["-a", "Vouy", &action, "--wait", "--", &title, &body]).output() {
+        match std::process::Command::new("notify-send").args(["-a", "Vectorai", &action, "--wait", "--", &title, &body]).output() {
             Ok(out) if out.status.success() => {
                 if String::from_utf8_lossy(&out.stdout).trim() == "default"
                     && !hand_over(&session)
