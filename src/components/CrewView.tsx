@@ -235,7 +235,7 @@ export function CrewView({ workspacePath, providers }: Props) {
               <button
                 onClick={launchRelay}
                 disabled={running || !goal.trim() || selectedKeys.length === 0}
-                className="flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-emerald-400 disabled:opacity-40"
+                className="flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-emerald-400 disabled:opacity-40"
               >
                 <Play className="h-3.5 w-3.5 fill-current" /> Run Crew Relay
               </button>

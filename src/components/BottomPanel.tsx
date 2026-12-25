@@ -209,7 +209,10 @@ function GitTab({ workspacePath }: { workspacePath: string }) {
     }
   };
 
-  if (!status?.isRepo) {
+  if (!status) {
+    return <div className="p-4 text-xs text-zinc-500">Loading Git status…</div>;
+  }
+  if (!status.isRepo) {
     return <div className="p-4 text-xs text-zinc-500">Current workspace is not a Git repository.</div>;
   }
 

@@ -28,7 +28,7 @@ const listeners = new Map<string, Set<Listener>>();
 
 function detectShell(): { cmd: string; args: string[]; label: string } {
   if (process.platform === 'win32') {
-    return { cmd: 'powershell.exe', args: ['-NoLogo', '-NoExit', '-Command', '-'], label: 'PowerShell' };
+    return { cmd: 'powershell.exe', args: ['-NoLogo', '-NoProfile', '-NoExit', '-Command', '-'], label: 'PowerShell' };
   }
   const sh = process.env.SHELL || '/bin/bash';
   return { cmd: sh, args: [], label: sh };
