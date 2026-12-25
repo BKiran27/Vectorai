@@ -1,6 +1,23 @@
 @import "tailwindcss";
 
 :root {
+  --v-canvas: #0a0a0a;
+  --v-sidebar: #101010;
+  --v-composer: #141414;
+  --v-field: #1b1b1b;
+  --v-bubble: #1a1a1a;
+  --v-menu: #181818;
+  --v-line: rgba(255, 255, 255, 0.08);
+  --v-line-strong: rgba(255, 255, 255, 0.16);
+  --v-hover: rgba(255, 255, 255, 0.05);
+  --v-selected: rgba(255, 255, 255, 0.1);
+  --v-text: #f2f2f2;
+  --v-soft: #d4d4d4;
+  --v-muted: #8c8c8c;
+  --v-faint: #5c5c5c;
+  --v-accent: #f2f2f2;
+  --v-on-accent: #0a0a0a;
+  --v-ease: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: dark;
 }
 
@@ -10,7 +27,7 @@ html.light {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #3f3f46 transparent;
+  scrollbar-color: var(--v-line-strong) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -19,26 +36,56 @@ html.light {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: #3f3f46;
+  background: var(--v-line-strong);
   border-radius: 9999px;
 }
 
-html.light *::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-}
-
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, sans-serif;
+  background: var(--v-canvas);
+  color: var(--v-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.011em;
   overflow: hidden;
+  transition: background-color 180ms var(--v-ease), color 180ms var(--v-ease);
 }
 
 code, pre, .font-mono {
   font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
 }
 
+.v-btn {
+  transition: opacity 150ms var(--v-ease), transform 120ms var(--v-ease), background-color 150ms var(--v-ease);
+}
+.v-btn:active {
+  transform: scale(0.97);
+}
+
+.v-surface {
+  background: var(--v-sidebar);
+  border-color: var(--v-line);
+}
+
+.v-card {
+  background: var(--v-composer);
+  border: 1px solid var(--v-line);
+}
+
+.v-pill-btn {
+  background: var(--v-accent);
+  color: var(--v-on-accent);
+  border-radius: 9999px;
+  transition: opacity 150ms var(--v-ease), transform 120ms var(--v-ease);
+}
+.v-pill-btn:hover {
+  opacity: 0.88;
+}
+.v-pill-btn:active {
+  transform: scale(0.97);
+}
+
 .prose-chat p {
   margin-bottom: 0.65rem;
-  line-height: 1.6;
+  line-height: 1.62;
 }
 .prose-chat p:last-child {
   margin-bottom: 0;
@@ -48,24 +95,25 @@ code, pre, .font-mono {
   margin-bottom: 0.65rem;
 }
 .prose-chat li {
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.22rem;
 }
 .prose-chat h1, .prose-chat h2, .prose-chat h3 {
   font-weight: 600;
+  letter-spacing: -0.025em;
   margin-top: 0.9rem;
   margin-bottom: 0.4rem;
 }
-.prose-chat h1 { font-size: 1.25rem; }
-.prose-chat h2 { font-size: 1.1rem; }
+.prose-chat h1 { font-size: 1.22rem; }
+.prose-chat h2 { font-size: 1.08rem; }
 .prose-chat h3 { font-size: 0.98rem; }
 .prose-chat table {
   border-collapse: collapse;
-  margin: 0.6rem 0;
+  margin: 0.65rem 0;
   width: 100%;
   font-size: 0.85rem;
 }
 .prose-chat th, .prose-chat td {
-  border: 1px solid rgba(113, 113, 122, 0.35);
-  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--v-line);
+  padding: 0.4rem 0.65rem;
   text-align: left;
 }

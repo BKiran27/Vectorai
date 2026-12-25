@@ -1,5 +1,6 @@
 export type NavSection = 'home' | 'chat' | 'crew' | 'projects' | 'memory' | 'extensions' | 'settings';
 export type BottomTab = 'terminal' | 'git' | 'preview' | 'logs';
+export type RightPanelTab = 'review' | 'files' | 'browser' | 'tasks';
 
 export interface Provider {
   id: string;

@@ -261,6 +261,41 @@ export function createApp() {
   app.post('/api/conversations/:id/stop', (req, res) => {
     res.json({ ok: abortConversation(String(req.params.id)) });
   });
+  app.post('/api/conversations/:id/fork', (req, res) => {
+    const src = getConversation(String(req.params.id));
+    if (!src) return res.status(404).json({ error: 'Conversation not found' });
+    const forked = createConversation({
+      title: `${src.title} (fork)`,
+      workspacePath: src.workspacePath,
+      providerId: src.providerId,
+      model: src.model,
+      agentId: src.agentId,
+      systemPrompt: src.systemPrompt,
+    });
+    const db = getDb();
+    const msgs = listMessages(src.id);
+    const ins = db.prepare(
+      `INSERT INTO messages (id, conversation_id, role, content, attachments_json, tool_calls_json, steps_json, model, provider_id, tokens_in, tokens_out, error, created_at)
+       VALUES (?, ?, ?, ?, ?, '[]', ?, ?, ?, ?, ?, ?, ?)`,
+    );
+    for (const m of msgs) {
+      ins.run(
+        newId('msg'),
+        forked.id,
+        m.role,
+        m.content,
+        JSON.stringify(m.attachments ?? []),
+        JSON.stringify(m.steps ?? []),
+        m.model,
+        m.providerId,
+        m.tokensIn,
+        m.tokensOut,
+        m.error,
+        m.createdAt,
+      );
+    }
+    res.json(forked);
+  });
   app.get('/api/conversations/:id/export', wrap((req, res) => {
     const format = req.query.format === 'json' ? 'json' : 'md';
     if (format === 'json') {

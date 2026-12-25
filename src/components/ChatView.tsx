@@ -53,7 +53,15 @@ export function ChatView({ conversation, providers, prompts, onRefreshConversati
     setModel(conversation.model || '');
     setError('');
     api<{ messages: Message[] }>(`/api/conversations/${conversation.id}`)
-      .then((d) => setMessages(d.messages))
+      .then((d) => {
+        setMessages(d.messages);
+        const autoKey = `vectorai_autosend_${conversation.id}`;
+        const pending = sessionStorage.getItem(autoKey);
+        if (pending && d.messages.length === 0) {
+          sessionStorage.removeItem(autoKey);
+          setInput(pending);
+        }
+      })
       .catch((e) => setError(e instanceof Error ? e.message : String(e)));
   }, [conversation?.id]);
 
