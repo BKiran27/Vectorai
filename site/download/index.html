@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Download | Vector AI</title>
   <meta name="description" content="Download and build Vector AI for Windows, macOS, and Linux." />
-  <link rel="icon" type="image/png" href="../og.png" />
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
   <link rel="stylesheet" href="../styles/vectorai.css" />
 </head>
 <body>
   <header class="nav" data-open="false" data-solid="true" data-tone="light">
     <div class="nav-inner">
-      <a class="mark" href="../" aria-label="Vector AI"><span class="mark-badge">V</span><span>Vector AI</span></a>
+      <a class="mark" href="../" aria-label="Vector AI"><span class="mark-badge"><img src="../assets/logo.svg" alt="" /></span><span>Vector AI</span></a>
       <div class="nav-right">
         <nav class="nav-inline" aria-label="Primary">
           <a href="../download/" aria-current="page">Download</a>
@@ -49,9 +49,10 @@
         <h2 id="os-title" style="margin:10px 0 8px;font-size:34px;letter-spacing:-.04em">Windows</h2>
         <p id="os-desc" style="margin:0 0 22px;color:var(--body)">Build native Windows desktop (<code>Vectorai.exe</code> + <code>VectoraiSetup.exe</code>) or the standalone Zig CLI.</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
-          <a class="btn-pill" href="https://github.com/BKiran27/Vectorai/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
-          <a class="btn-pill ghost" href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">Source Repo</a>
+          <a class="btn-pill" id="dl-primary" href="https://github.com/BKiran27/Vectorai/releases/latest" target="_blank" rel="noopener noreferrer">Download Installer</a>
+          <a class="btn-pill ghost" href="https://github.com/BKiran27/Vectorai/releases" target="_blank" rel="noopener noreferrer">All Releases</a>
         </div>
+        <p id="dl-release-note" style="margin:12px 0 0;font-size:13.5px;color:var(--muted)">Checking latest GitHub release…</p>
 
         <h3 style="margin:28px 0 8px;font-size:17px">Build from Source</h3>
         <div class="code-box">
@@ -121,32 +122,62 @@ bun run build:windows</pre>
     const osData = {
       windows: {
         title: "Windows",
-        desc: "Build native Windows desktop (Vectorai.exe + VectoraiSetup.exe) using Zig 0.17.1, Rust MSVC, Windows 11 SDK, and NSIS.",
+        desc: "Native Windows desktop app (Vectorai.exe + VectoraiSetup.exe) built with Zig 0.17.1, Rust MSVC, Windows 11 SDK, and Inno Setup.",
+        asset: "VectoraiSetup.exe",
         cmd: "git clone https://github.com/BKiran27/Vectorai.git\ncd Vectorai\nbun run build:windows"
       },
       mac: {
         title: "macOS",
-        desc: "Build Vectorai.app and DMG bundle with native Apple Foundation Models, Quick Look preview, and Glide HUD support.",
+        desc: "Native Vector AI.app and DMG bundle with Apple Foundation Models, Quick Look preview, and Glide HUD support.",
+        asset: "VectorAI-macos-arm64.dmg",
         cmd: "git clone https://github.com/BKiran27/Vectorai.git\ncd Vectorai\nbun run build:mac"
       },
       linux: {
         title: "Linux",
-        desc: "Build the GPUI desktop binary and portable AppImage (X11 & Wayland) for x86_64 or arm64.",
+        desc: "Native GPUI desktop binary and portable AppImage (X11 & Wayland) for x86_64 or arm64.",
+        asset: "VectorAI-x86_64.AppImage",
         cmd: "git clone https://github.com/BKiran27/Vectorai.git\ncd Vectorai\nbun run build:linux"
       }
     };
+    let latestAssets = [];
+    let currentOs = "windows";
     const btns = document.querySelectorAll(".dl-os-btn");
+    const syncDownloadButton = () => {
+      const info = osData[currentOs] || osData.windows;
+      const btn = document.getElementById("dl-primary");
+      const note = document.getElementById("dl-release-note");
+      const match = latestAssets.find((a) => a.name.toLowerCase().includes(info.asset.toLowerCase()));
+      if (match) {
+        btn.href = match.browser_download_url;
+        btn.textContent = `Download ${match.name}`;
+        note.textContent = `Direct installer ready (${(match.size / (1024 * 1024)).toFixed(1)} MB)`;
+      } else {
+        btn.href = "https://github.com/BKiran27/Vectorai/releases/latest";
+        btn.textContent = `Download ${info.asset}`;
+        note.textContent = "Installer is published on GitHub Releases once the Build workflow completes.";
+      }
+    };
     const selectOs = (os) => {
+      currentOs = os;
       const info = osData[os] || osData.windows;
       document.getElementById("os-title").textContent = info.title;
       document.getElementById("os-desc").textContent = info.desc;
       document.getElementById("build-cmd").textContent = info.cmd;
       btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.os === os)));
+      syncDownloadButton();
     };
     btns.forEach((b) => b.addEventListener("click", () => selectOs(b.dataset.os)));
     const ua = navigator.userAgent.toLowerCase();
     if (ua.includes("mac")) selectOs("mac");
     else if (ua.includes("linux")) selectOs("linux");
+    else selectOs("windows");
+    fetch("https://api.github.com/repos/BKiran27/Vectorai/releases/latest")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        if (rel?.assets) latestAssets = rel.assets;
+        syncDownloadButton();
+      })
+      .catch(() => syncDownloadButton());
   </script>
 </body>
 </html>

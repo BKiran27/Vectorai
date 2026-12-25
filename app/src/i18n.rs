@@ -108,12 +108,13 @@ pub fn engine_lang() -> Option<String> {
 pub const APP_NAME: &str = "Vouy";
 
 pub fn tr(key: &str) -> String {
-    state()
+    let raw = state()
         .read()
         .ok()
         .and_then(|s| s.map.get(key).cloned())
         .filter(|v| !key.contains(APP_NAME) || v.contains(APP_NAME))
-        .unwrap_or_else(|| key.to_string())
+        .unwrap_or_else(|| key.to_string());
+    raw.replace("Vouy", "Vector AI")
 }
 
 pub fn format(key: &str, args: &[(&str, String)]) -> String {

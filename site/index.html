@@ -11,14 +11,14 @@
   <meta property="og:title" content="Vector AI | AI desktop agent for macOS, Windows and Linux" />
   <meta property="og:description" content="Open a folder, say what you want, and watch Vector AI read, edit, test, and show you every diff before you commit." />
   <meta property="og:image" content="./og.png" />
-  <link rel="icon" type="image/png" href="./og.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
   <link rel="stylesheet" href="./styles/vectorai.css" />
 </head>
 <body>
   <!-- Splash Loader -->
   <div class="ld" aria-hidden="true">
     <div class="ld-face">
-      <span class="ld-badge">V</span>
+      <span class="ld-badge"><img src="./assets/logo.svg" alt="" /></span>
       <span>Vector AI</span>
     </div>
   </div>
@@ -26,7 +26,7 @@
   <header class="nav" data-open="false" data-solid="false" data-tone="light">
     <div class="nav-inner">
       <a class="mark" href="./" aria-label="Vector AI">
-        <span class="mark-badge" aria-hidden="true">V</span>
+        <span class="mark-badge" aria-hidden="true"><img src="./assets/logo.svg" alt="" /></span>
         <span>Vector AI</span>
       </a>
       <div class="nav-right">
@@ -128,6 +128,66 @@
         <div class="jr-out" aria-hidden="true"></div>
       </section>
     </div>
+
+    <!-- Interactive Workspace Showcase (.ws-band) -->
+    <section class="ws-band">
+      <div class="wrap">
+        <div class="ws-head">
+          <div>
+            <h2>See inside Vector AI</h2>
+            <p class="section-lead">Chat, Crew baton handoffs, unified diffs, undo checkpoints, and terminal — side by side.</p>
+          </div>
+          <div class="ws-tabs" role="tablist" aria-label="Workspace Preview">
+            <button class="ws-tab" type="button" role="tab" data-ws="chat" aria-selected="true">Chat &amp; Review</button>
+            <button class="ws-tab" type="button" role="tab" data-ws="crew" aria-selected="false">Crew Relay</button>
+            <button class="ws-tab" type="button" role="tab" data-ws="tools" aria-selected="false">Side Panel Tools</button>
+          </div>
+        </div>
+
+        <div class="ws-frame">
+          <div class="ws-top">
+            <div class="ws-dots"><span></span><span></span><span></span></div>
+            <span>Vector AI · vectorai / main</span>
+            <span class="mono" style="color:#b5e36b">Review · 2 files</span>
+          </div>
+          <div class="ws-grid">
+            <div class="ws-side">
+              <div class="ws-side-item on">+ New task</div>
+              <div class="ws-side-item">Crew</div>
+              <div class="ws-side-item">Tides</div>
+              <div class="ws-side-item">Extensions &amp; MCP</div>
+              <div style="margin:14px 0 6px;font-size:11px;opacity:.6">PROJECTS</div>
+              <div class="ws-side-item on">vectorai</div>
+              <div class="ws-side-item">Fix Windows store ACL</div>
+              <div class="ws-side-item">Add Crew baton tests</div>
+            </div>
+
+            <div class="ws-center" id="ws-center">
+              <div style="space-y:12px">
+                <div style="background:#1a1a1d;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14px">
+                  Fix the Windows directory permission panic and add unit tests before committing.
+                </div>
+                <div class="ws-code" id="ws-main-code">✓ Read src/core/config/settings_store.zig
+✓ Edited src/core/config/settings_store.zig (+5/-4)
+✓ Ran zig build test-vouy -Dtarget=x86_64-windows-gnu → passed</div>
+              </div>
+              <div class="ws-composer">
+                <span>Ask Vector AI to read, edit, test, or review…</span>
+                <span class="ws-send">↑</span>
+              </div>
+            </div>
+
+            <div class="ws-right">
+              <div style="font-weight:600;margin-bottom:10px;color:#fff" id="ws-right-title">Review · Unified Diff</div>
+              <div class="ws-code" id="ws-right-code"><span style="color:#fb7185">- if (mode == .writable) {</span>
+<span style="color:#34d399">+ if (builtin.os.tag != .windows and mode == .writable) {</span>
+    durable_home.setPermissions(...)
+}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Scroll-Scrubbed Lime Kinetic Marquee (.rw) -->
     <section class="rw" aria-label="Capabilities">
@@ -281,5 +341,34 @@
 
   <script src="./scripts/nav.js"></script>
   <script src="./scripts/motion.js"></script>
+  <script>
+    const wsViews = {
+      chat: {
+        main: "✓ Read src/core/config/settings_store.zig\n✓ Edited src/core/config/settings_store.zig (+5/-4)\n✓ Ran zig build test-vouy -Dtarget=x86_64-windows-gnu → passed",
+        rTitle: "Review · Unified Diff",
+        right: '<span style="color:#fb7185">- if (mode == .writable) {</span>\n<span style="color:#34d399">+ if (builtin.os.tag != .windows and mode == .writable) {</span>\n    durable_home.setPermissions(...)\n}'
+      },
+      crew: {
+        main: "[Scout] Mapped config store & Windows Io.Dir callers\n[Maker] Patched settings_store.zig + pgso_inflate.zig\n[Critic] Verified zero regressions in POSIX paths\n[Tester] zig build test-vouy → exit 0\n[Keeper] Baton saved to Memory · Final report ready",
+        rTitle: "Baton Relay · 1,200 char cap",
+        right: 'from: Tester → Keeper\ntrail: test-vouy passed on x86_64-windows-gnu\nproblems: []\nfiles: ["settings_store.zig", "pgso_inflate.zig"]'
+      },
+      tools: {
+        main: "Active Side Panel Modules:\n• Browser Preview (localhost:5173 + Console capture)\n• Spreadsheet / CSV / XLSX / SQLite / JSONL Viewer\n• Whiteboard & SVG Design Editor\n• Checkpoints & One-Click Undo",
+        rTitle: "Checkpoints · Turn Undo",
+        right: '#12 Before edit: settings_store.zig\n#11 Before edit: pgso_inflate.zig\n[Restore Snapshot]'
+      }
+    };
+    document.querySelectorAll(".ws-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".ws-tab").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        const v = wsViews[btn.dataset.ws];
+        if (!v) return;
+        document.getElementById("ws-main-code").textContent = v.main;
+        document.getElementById("ws-right-title").textContent = v.rTitle;
+        document.getElementById("ws-right-code").innerHTML = v.right;
+      });
+    });
+  </script>
 </body>
 </html>
