@@ -3,17 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vector AI — Native AI Coding Agent for macOS, Windows &amp; Linux</title>
-  <meta name="description" content="Vector AI is a native AI coding agent for building apps, launching sites, and getting everyday work done on macOS, Windows, and Linux." />
+  <title>Vector AI | AI desktop agent for macOS, Windows and Linux</title>
+  <meta name="description" content="Vector AI is an AI desktop agent built by Basavakiran for building apps, launching sites, and getting everyday work done on macOS, Windows, and Linux." />
+  <meta name="author" content="Basavakiran (BKiran27)" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vector AI" />
-  <meta property="og:title" content="Vector AI — Native AI Coding Agent" />
-  <meta property="og:description" content="Open a folder, say what you want, and watch Vector AI read, edit, test, and show you every change before you commit." />
+  <meta property="og:title" content="Vector AI | AI desktop agent for macOS, Windows and Linux" />
+  <meta property="og:description" content="Open a folder, say what you want, and watch Vector AI read, edit, test, and show you every diff before you commit." />
   <meta property="og:image" content="./og.png" />
   <link rel="icon" type="image/png" href="./og.png" />
   <link rel="stylesheet" href="./styles/vectorai.css" />
 </head>
 <body>
+  <!-- Splash Loader -->
+  <div class="ld" aria-hidden="true">
+    <div class="ld-face">
+      <span class="ld-badge">V</span>
+      <span>Vector AI</span>
+    </div>
+  </div>
+
   <header class="nav" data-open="false" data-solid="false" data-tone="light">
     <div class="nav-inner">
       <a class="mark" href="./" aria-label="Vector AI">
@@ -46,156 +55,110 @@
   </nav>
 
   <main>
-    <!-- Sky & Meadow Hero -->
-    <section class="hero-sky">
-      <div class="hero-copy">
-        <h1>One calm desktop agent for everything you build.</h1>
-        <p>Open a folder, say what you want, and watch Vector AI read your project, edit files, run checks, and show you every diff. Built on Zig 0.17.1 and Rust + GPUI.</p>
-        <div class="hero-actions">
-          <a class="btn-pill" href="./download/">Download Vector AI</a>
-          <a class="btn-pill ghost" href="./docs/">Read the Wiki</a>
-        </div>
-      </div>
+    <!-- Scroll-Driven Sky & Meadow Stage -->
+    <div class="scn-track">
+      <section class="jr" data-on="0">
+        <div class="jr-tint jr-t0" data-is="on"></div>
+        <div class="jr-tint jr-t1" data-is="off"></div>
+        <div class="jr-tint jr-t2" data-is="off"></div>
+        <div class="jr-tint jr-t3" data-is="off"></div>
+        <div class="jr-tint jr-t4" data-is="off"></div>
+        <div class="jr-tint jr-t5" data-is="off"></div>
+        <div class="jr-tint jr-t6" data-is="off"></div>
 
-      <div class="hero-stage">
-        <div class="hero-letters" aria-hidden="true">
-          <span class="hero-letter">V</span>
-          <span class="hero-letter">E</span>
-          <span class="hero-letter">C</span>
-          <span class="hero-letter">T</span>
-          <span class="hero-letter">O</span>
-          <span class="hero-letter">R</span>
-          <span class="hero-letter" style="background:#0a0a0a;color:#b5e36b">AI</span>
+        <!-- Beat 0: Hero -->
+        <div class="jr-hello">
+          <h1>One calm AI agent for everything you build.</h1>
+          <p>Open a folder, say what you want, and watch Vector AI read, edit, test, and show you every diff before you commit.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+            <a class="btn-pill" href="./download/">Download</a>
+            <a class="btn-pill ghost" href="./docs/">Wiki</a>
+          </div>
         </div>
-        <img class="hero-buddy" src="./web/landing/vouy-wave.webp" alt="Vector AI desktop companion waving" width="400" height="280" />
-        <div class="meadow" aria-hidden="true"></div>
+
+        <!-- Beats 1..6 -->
+        <div class="jr-say" data-is="off">
+          <h2>Build a website</h2>
+          <p>Edit across files, preview localhost inside the side panel, inspect console logs, and undo any turn in one click.</p>
+        </div>
+        <div class="jr-say" data-is="off">
+          <h2>Tidy the mess</h2>
+          <p>Search large repositories fast, review clean unified diffs before you commit, and restore automatic turn checkpoints.</p>
+        </div>
+        <div class="jr-say" data-is="off">
+          <h2>Write the report</h2>
+          <p>Spreadsheets, CSV, SQLite, Markdown, whiteboards, SVG design tools, and standalone Folios sit right beside your chat.</p>
+        </div>
+        <div class="jr-say" data-is="off">
+          <h2>Just talk</h2>
+          <p>Trigger Glide from anywhere for instant voice dictation, live spoken replies, or screen-aware help.</p>
+        </div>
+        <div class="jr-say" data-is="off">
+          <h2>Text it from anywhere</h2>
+          <p>Run scheduled background tasks with Tides, or inspect progress and send approvals right from your phone browser.</p>
+        </div>
+        <div class="jr-say" data-is="off">
+          <h2>Bring the whole crew</h2>
+          <p>Hand one goal to Scout, Maker, Critic, Tester, Writer, and Keeper using a fixed-cap baton relay.</p>
+        </div>
+
+        <!-- Scattering Display Letters -->
+        <div class="jr-word" aria-hidden="true">
+          <span class="l l1">V</span>
+          <span class="l l2">E</span>
+          <span class="l l3">C</span>
+          <span class="l l4">T</span>
+          <span class="l l5">O</span>
+          <span class="l l6">R</span>
+          <span class="l l7">AI</span>
+        </div>
+
+        <!-- 6 Crew Badges on Horizon -->
+        <div class="jr-crew" data-is="off">
+          <div class="mate" style="--w:0.05s"><span class="mate-dot" style="background:#38bdf8"></span>Scout</div>
+          <div class="mate" style="--w:0.12s"><span class="mate-dot" style="background:#10b981"></span>Maker</div>
+          <div class="mate" style="--w:0.19s"><span class="mate-dot" style="background:#f59e0b"></span>Critic</div>
+          <div class="mate" style="--w:0.26s"><span class="mate-dot" style="background:#a78bfa"></span>Tester</div>
+          <div class="mate" style="--w:0.33s"><span class="mate-dot" style="background:#f472b6"></span>Writer</div>
+          <div class="mate" style="--w:0.40s"><span class="mate-dot" style="background:#14b8a6"></span>Keeper</div>
+        </div>
+
+        <img class="jr-buddy" src="./web/landing/vouy-wave.webp" alt="Vector AI desktop companion" width="400" height="280" />
+        <div class="land-front" aria-hidden="true"></div>
+        <div class="jr-out" aria-hidden="true"></div>
+      </section>
+    </div>
+
+    <!-- Scroll-Scrubbed Lime Kinetic Marquee (.rw) -->
+    <section class="rw" aria-label="Capabilities">
+      <div class="rw-row rw-r1">
+        <span>Open a folder</span><span class="rw-pill">Vector AI</span>
+        <span>Say what you want</span><span class="rw-pill">Zig 0.17.1 + Rust</span>
+        <span>Review every diff</span><span class="rw-pill">Undo any turn</span>
+        <span>Open a folder</span><span class="rw-pill">Vector AI</span>
+        <span>Say what you want</span><span class="rw-pill">Zig 0.17.1 + Rust</span>
+      </div>
+      <div class="rw-row rw-r2">
+        <span>Local models</span><span class="rw-pill">MCP</span>
+        <span>Cloud providers</span><span class="rw-pill">Crew Relay</span>
+        <span>Built-in Terminal</span><span class="rw-pill">AGPL-3.0</span>
+        <span>Local models</span><span class="rw-pill">MCP</span>
+        <span>Cloud providers</span><span class="rw-pill">Crew Relay</span>
       </div>
     </section>
 
-    <!-- 6 Capability Beats -->
-    <section class="beats">
+    <!-- Orbiting AI Providers (.ob) -->
+    <section class="ob">
       <div class="wrap">
-        <h2 class="section-h2">Your files, history, and keys stay on your computer.</h2>
-        <p class="section-lead">Only what a model needs goes to the provider you choose — or to nobody when you run locally with Ollama or LM Studio.</p>
-
-        <div class="beat-grid">
-          <article class="beat-card t0">
-            <div>
-              <span class="beat-tag">01 · Workspace</span>
-              <h3>Build a website</h3>
-            </div>
-            <p>Edit code across multiple files, preview localhost inside the side panel, inspect console errors, and undo any turn in one click.</p>
-          </article>
-          <article class="beat-card t1">
-            <div>
-              <span class="beat-tag">02 · Refactor</span>
-              <h3>Tidy the mess</h3>
-            </div>
-            <p>Search large repositories fast, review clean unified diffs before you commit, and restore automatic turn checkpoints anytime.</p>
-          </article>
-          <article class="beat-card t2">
-            <div>
-              <span class="beat-tag">03 · Folios &amp; Docs</span>
-              <h3>Write the report</h3>
-            </div>
-            <p>Spreadsheets, CSV, SQLite, Markdown, whiteboards, SVG design tools, and standalone Folios live right beside your chat.</p>
-          </article>
-          <article class="beat-card t3">
-            <div>
-              <span class="beat-tag">04 · Glide Mode</span>
-              <h3>Just talk</h3>
-            </div>
-            <p>Trigger Glide from anywhere for instant voice dictation, live spoken responses, or screen-aware assistance.</p>
-          </article>
-          <article class="beat-card t4">
-            <div>
-              <span class="beat-tag">05 · Remote &amp; Tides</span>
-              <h3>Reach it anywhere</h3>
-            </div>
-            <p>Schedule recurring background tasks with Tides, or inspect progress and send approvals remotely from your phone browser.</p>
-          </article>
-          <article class="beat-card t5">
-            <div>
-              <span class="beat-tag">06 · Multi-Agent</span>
-              <h3>Bring the whole crew</h3>
-            </div>
-            <p>Hand one goal to Scout, Maker, Critic, Tester, Writer, and Keeper using a fixed-cap baton relay that never bloats context.</p>
-          </article>
+        <div class="ob-say">
+          <h2>Use the AI you like</h2>
+          <p>Your files, history, and API keys stay on your computer. Connect OpenAI, Anthropic, Gemini, DeepSeek, Groq, Copilot, or run offline with Ollama and LM Studio.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- Crew Band -->
-    <section class="crew-band" id="crew">
-      <div class="wrap">
-        <h2 class="section-h2">Meet the Crew</h2>
-        <p class="section-lead">Six specialized teammates passing a compact structured baton from discovery to verified delivery — plus custom teammates you create.</p>
-        <div class="crew-grid">
-          <div class="crew-card">
-            <div class="crew-dot" style="background:#38bdf8"></div>
-            <h3>Scout</h3>
-            <p>Reads the repo, requirements, and history without touching files.</p>
-          </div>
-          <div class="crew-card">
-            <div class="crew-dot" style="background:#10b981"></div>
-            <h3>Maker</h3>
-            <p>Writes and edits code across files and applies review fixes.</p>
-          </div>
-          <div class="crew-card">
-            <div class="crew-dot" style="background:#f59e0b"></div>
-            <h3>Critic</h3>
-            <p>Audits diffs, architecture, edge cases, and regressions.</p>
-          </div>
-          <div class="crew-card">
-            <div class="crew-dot" style="background:#a78bfa"></div>
-            <h3>Tester</h3>
-            <p>Runs builds and test suites to verify actual behavior.</p>
-          </div>
-          <div class="crew-card">
-            <div class="crew-dot" style="background:#f472b6"></div>
-            <h3>Writer</h3>
-            <p>Updates documentation, guides, and changelogs accurately.</p>
-          </div>
-          <div class="crew-card">
-            <div class="crew-dot" style="background:#14b8a6"></div>
-            <h3>Keeper</h3>
-            <p>Stores lasting decisions in Memory and delivers the final report.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Kinetic Lime Marquee -->
-    <section class="lime-band" aria-hidden="true">
-      <div class="lime-row">
-        <span>Open a folder</span><span class="lime-pill">Vector AI</span>
-        <span>Say what you want</span><span class="lime-pill">Zig + Rust</span>
-        <span>Review every diff</span><span class="lime-pill">Undo any turn</span>
-        <span>Open a folder</span><span class="lime-pill">Vector AI</span>
-        <span>Say what you want</span><span class="lime-pill">Zig + Rust</span>
-        <span>Review every diff</span><span class="lime-pill">Undo any turn</span>
-      </div>
-      <div class="lime-row rev">
-        <span>Local models</span><span class="lime-pill">MCP</span>
-        <span>Cloud providers</span><span class="lime-pill">Crew Relay</span>
-        <span>Built-in Terminal</span><span class="lime-pill">AGPL-3.0</span>
-        <span>Local models</span><span class="lime-pill">MCP</span>
-        <span>Cloud providers</span><span class="lime-pill">Crew Relay</span>
-        <span>Built-in Terminal</span><span class="lime-pill">AGPL-3.0</span>
-      </div>
-    </section>
-
-    <!-- Orbiting Providers -->
-    <section class="orbit-band">
-      <div class="wrap">
-        <h2 class="section-h2">Use the AI you like</h2>
-        <p class="section-lead" style="margin-inline:auto">Connect OpenAI, Anthropic, Google Gemini, DeepSeek, Groq, Mistral, OpenRouter, GitHub Copilot, Kimi, Qwen — or run offline with Ollama and LM Studio.</p>
 
         <div class="orbit-stage" aria-label="Supported AI Providers">
           <div class="orbit-core">
             <img src="./web/landing/vouy-still.webp" alt="Vector AI core" />
           </div>
-          <!-- Inner ring (6) -->
           <div class="orbit-ring r1">
             <div class="orbit-node" style="transform:rotate(0deg) translate(156px) rotate(0deg)"><img src="./assets/providers/openai.svg" alt="OpenAI" /><span>OpenAI</span></div>
             <div class="orbit-node" style="transform:rotate(60deg) translate(156px) rotate(-60deg)"><img src="./assets/providers/claude.svg" alt="Claude" /><span>Anthropic Claude</span></div>
@@ -204,7 +167,6 @@
             <div class="orbit-node" style="transform:rotate(240deg) translate(156px) rotate(-240deg)"><img src="./assets/providers/ollama.svg" alt="Ollama" /><span>Ollama</span></div>
             <div class="orbit-node" style="transform:rotate(300deg) translate(156px) rotate(-300deg)"><img src="./assets/providers/openrouter.svg" alt="OpenRouter" /><span>OpenRouter</span></div>
           </div>
-          <!-- Middle ring (8) -->
           <div class="orbit-ring r2">
             <div class="orbit-node" style="transform:rotate(0deg) translate(244px) rotate(0deg)"><img src="./assets/providers/groq.svg" alt="Groq" /><span>Groq</span></div>
             <div class="orbit-node" style="transform:rotate(45deg) translate(244px) rotate(-45deg)"><img src="./assets/providers/mistral.svg" alt="Mistral" /><span>Mistral</span></div>
@@ -215,7 +177,6 @@
             <div class="orbit-node" style="transform:rotate(270deg) translate(244px) rotate(-270deg)"><img src="./assets/providers/grok.svg" alt="Grok" /><span>xAI Grok</span></div>
             <div class="orbit-node" style="transform:rotate(315deg) translate(244px) rotate(-315deg)"><img src="./assets/providers/cohere.svg" alt="Cohere" /><span>Cohere</span></div>
           </div>
-          <!-- Outer ring (8) -->
           <div class="orbit-ring r3">
             <div class="orbit-node" style="transform:rotate(0deg) translate(326px) rotate(0deg)"><img src="./assets/providers/perplexity.svg" alt="Perplexity" /><span>Perplexity</span></div>
             <div class="orbit-node" style="transform:rotate(45deg) translate(326px) rotate(-45deg)"><img src="./assets/providers/huggingface.svg" alt="Hugging Face" /><span>Hugging Face</span></div>
@@ -230,31 +191,40 @@
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- FAQ + Waving Companion -->
     <section class="hm-faq">
       <div class="wrap faq-grid">
         <div class="faq-side">
           <h2>Good to know</h2>
-          <p>Answers about privacy, models, licensing, and how Vector AI works.</p>
+          <p>Answers about architecture, privacy, Crew, and Vector AI.</p>
         </div>
         <div class="faq-list">
           <details open>
-            <summary><span>How is Vector AI built?</span><span class="faq-plus">+</span></summary>
-            <p>Vector AI pairs a native Zig 0.17.1 core engine (agent runtime, tool execution, session store, ACP server) with a native Rust + GPUI desktop app across macOS, Windows, and Linux.</p>
+            <summary><span>Who maintains Vector AI?</span><span class="faq-plus">+</span></summary>
+            <p>Vector AI is maintained by <a href="https://github.com/BKiran27" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Basavakiran (BKiran27)</a> at <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">BKiran27/Vectorai</a>, built upon the open-source <a href="https://github.com/mohameodo/vouy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Vouy</a> project (Copyright © 2026 Woozlit) under AGPL-3.0-or-later.</p>
           </details>
           <details>
-            <summary><span>Where do my files and API keys live?</span><span class="faq-plus">+</span></summary>
-            <p>Everything stays locally on your computer. Only the context required for a prompt goes to the provider you select, or zero external traffic when using local models like Ollama or LM Studio.</p>
+            <summary><span>Where do my files and API keys stay?</span><span class="faq-plus">+</span></summary>
+            <p>Everything lives locally on your machine. Only what a prompt needs goes to the model provider you pick — or zero external network calls when running Ollama or LM Studio locally.</p>
           </details>
           <details>
             <summary><span>Can I undo changes the agent makes?</span><span class="faq-plus">+</span></summary>
-            <p>Yes. Vector AI captures checkpoints and lets you inspect unified diffs inside the Review side panel before you commit, or revert files back to how they were.</p>
+            <p>Yes. Vector AI tracks turn checkpoints and lets you inspect every changed line inside the Review panel before committing.</p>
           </details>
           <details>
-            <summary><span>What license applies to Vector AI?</span><span class="faq-plus">+</span></summary>
-            <p>Vector AI is built on the open-source <a href="https://github.com/mohameodo/vouy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Vouy</a> codebase (Copyright © 2026 Woozlit) and distributed under the <strong>AGPL-3.0-or-later</strong> license. See <a href="./licenses/" style="text-decoration:underline">Licenses</a>.</p>
+            <summary><span>How do I contact the maintainer?</span><span class="faq-plus">+</span></summary>
+            <p>Email <a href="mailto:basavakiran27@gmail.com" style="text-decoration:underline">basavakiran27@gmail.com</a> or open an issue on <a href="https://github.com/BKiran27/Vectorai/issues" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">GitHub</a>.</p>
           </details>
         </div>
+      </div>
+    </section>
+
+    <!-- Closing Sky Scene (.fl) -->
+    <section class="fl">
+      <div class="fl-words wrap">
+        <h2>Ready when you are.</h2>
+        <p>Start building with Vector AI on macOS, Windows, or Linux.</p>
+        <a class="btn-pill" href="./download/">Download Vector AI</a>
       </div>
     </section>
   </main>
@@ -279,6 +249,7 @@
           <a href="./docs/">Wiki</a>
           <a href="./about/">About</a>
           <a href="./sponsors/">Sponsors</a>
+          <a href="mailto:basavakiran27@gmail.com">basavakiran27@gmail.com</a>
         </div>
         <div>
           <h3>Explore</h3>
@@ -290,15 +261,15 @@
         <div>
           <h3>Developers</h3>
           <a href="./docs/#cli">Command line</a>
-          <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">BKiran27/Vectorai</a>
+          <a href="https://github.com/BKiran27" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
           <a href="https://github.com/BKiran27/Vectorai/issues" target="_blank" rel="noopener noreferrer">Issues</a>
-          <a href="https://github.com/BKiran27/Vectorai/tree/backup/ts-vectorai" target="_blank" rel="noopener noreferrer">TS Prototype Backup</a>
         </div>
         <div class="foot-note">
-          <h3>License &amp; Attribution</h3>
+          <h3>Legal &amp; Attribution</h3>
           <a href="./licenses/">Licenses &amp; Notices</a>
           <a href="https://github.com/mohameodo/vouy" target="_blank" rel="noopener noreferrer">Upstream Vouy</a>
-          <p>AGPL-3.0-or-later · Based on Vouy (Copyright © 2026 Woozlit)</p>
+          <p>© 2026 Basavakiran (BKiran27)<br />AGPL-3.0-or-later · Based on Vouy (© 2026 Woozlit)</p>
         </div>
       </div>
 
@@ -309,5 +280,6 @@
   </footer>
 
   <script src="./scripts/nav.js"></script>
+  <script src="./scripts/motion.js"></script>
 </body>
 </html>
