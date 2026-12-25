@@ -403,7 +403,7 @@ code,pre,.mono{font-family:GeistMono,"JetBrains Mono",monospace}
 .dl-os-btn[aria-pressed="true"]{background:#151515;color:#fff;border-color:#151515}
 .code-box{
   position:relative;margin-top:14px;border-radius:16px;background:#0a0a0a;color:#f2f2f2;
-  padding:18px 20px;font-family:GeistMono,monospace;font-size:13.5px;line-height:1.6;overflow-x:auto;
+  padding:18px 84px 18px 20px;font-family:GeistMono,monospace;font-size:13.5px;line-height:1.6;overflow-x:auto;
 }
 .copy-btn{
   position:absolute;top:12px;right:12px;border:1px solid rgb(255 255 255 / 0.2);border-radius:999px;
