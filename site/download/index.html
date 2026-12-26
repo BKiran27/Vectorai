@@ -6,7 +6,7 @@
   <title>Download Vector — Windows, macOS, Linux &amp; Zig CLI</title>
   <meta name="description" content="Download Vector (Vectorai) native desktop app and standalone Zig CLI for Windows, macOS, and Linux from official GitHub Releases." />
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
-  <link rel="stylesheet" href="../styles/vectorai.css?v=4" />
+  <link rel="stylesheet" href="../styles/vectorai.css?v=5" />
 </head>
 <body>
   <header class="nav" data-solid="true">
@@ -441,6 +441,8 @@
           const p = document.createElement("p");
           p.style.margin = "0";
           p.style.whiteSpace = "pre-line";
+          p.style.overflowWrap = "anywhere";
+          p.style.wordBreak = "break-word";
           p.textContent = bodyText;
           notesBox.appendChild(p);
         } else {
