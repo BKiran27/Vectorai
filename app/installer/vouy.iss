@@ -24,6 +24,7 @@ Compression=lzma2
 SolidCompression=yes
 PrivilegesRequired=lowest
 UninstallDisplayIcon={app}\Vectorai.exe
+ChangesAssociations=yes
 CloseApplications=force
 
 [Files]
@@ -37,6 +38,8 @@ Name: "{autoprograms}\Vectorai"; Filename: "{app}\Vectorai.exe"; IconFilename: "
 Name: "{autodesktop}\Vectorai"; Filename: "{app}\Vectorai.exe"; IconFilename: "{app}\Vectorai.exe"
 
 [Run]
+Filename: "{sys}\ie4uinit.exe"; Parameters: "-ClearIconCache"; Flags: runhidden
+Filename: "{sys}\ie4uinit.exe"; Parameters: "-show"; Flags: runhidden
 Filename: "{app}\Vectorai.exe"; Description: "Open Vectorai"; Flags: nowait postinstall
 
 ; The background Tides runner, when the person turned it on.

@@ -8,7 +8,7 @@
 
 Open a repository, describe what you want to build or fix, and watch Vectorai explore files, edit code, run tests, preview localhost, and show you every diff before you commit.
 
-[Website](https://bkiran27.github.io/Vectorai/) · [Download](https://bkiran27.github.io/Vectorai/download/) · [Documentation](https://bkiran27.github.io/Vectorai/docs/) · [Releases](https://github.com/BKiran27/Vectorai/releases) · [Issues](https://github.com/BKiran27/Vectorai/issues)
+[Website (Cloudflare)](https://vectorai.basavakiran27.workers.dev/) · [Download](https://vectorai.basavakiran27.workers.dev/download/) · [Documentation](https://vectorai.basavakiran27.workers.dev/docs/) · [Releases](https://github.com/BKiran27/Vectorai/releases) · [Issues](https://github.com/BKiran27/Vectorai/issues)
 
 ![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-0a0a0a?style=flat-square)
 ![Core: Zig 0.17.1](https://img.shields.io/badge/Core-Zig%200.17.1-f7a41d?style=flat-square)
@@ -36,7 +36,7 @@ Modern AI coding tools often wrap a browser engine in heavy Electron shells or h
 <div align="center">
   <img src="docs/images/vectorai-download-preview.png" alt="Vectorai official download experience" width="820" />
   <br />
-  <sub>Vectorai web &amp; release distribution experience at <a href="https://bkiran27.github.io/Vectorai/download/">bkiran27.github.io/Vectorai/download/</a></sub>
+  <sub>Vectorai web &amp; release distribution experience at <a href="https://vectorai.basavakiran27.workers.dev/download/">vectorai.basavakiran27.workers.dev/download/</a> (GitHub Pages mirror: <a href="https://bkiran27.github.io/Vectorai/download/">bkiran27.github.io/Vectorai/download/</a>)</sub>
 </div>
 
 ### Desktop Workspace Surfaces
@@ -104,7 +104,7 @@ flowchart LR
 
 ## Installation
 
-Download the latest verified release from the **[Official Vectorai Download Page](https://bkiran27.github.io/Vectorai/download/)** or **[GitHub Releases](https://github.com/BKiran27/Vectorai/releases/latest)**.
+Download the latest verified release from the **[Official Vectorai Download Page](https://vectorai.basavakiran27.workers.dev/download/)** or **[GitHub Releases](https://github.com/BKiran27/Vectorai/releases/latest)**.
 
 ### Windows (`x86_64`)
 
@@ -159,7 +159,7 @@ Vectorai/
 │   ├── assets/           # Vectorai icons, hugeicons, provider SVGs, fonts, locales, licenses
 │   └── installer/        # Windows (Inno Setup / NSIS) and macOS DMG packaging scripts
 ├── scripts/              # Cross-platform build, boundary-check, and release scripts
-├── site/                 # Official Vectorai website & download portal (GitHub Pages)
+├── site/                 # Official Vectorai website & download portal (Cloudflare Workers + GitHub Pages)
 ├── docs/                 # Architecture specs, images, and developer documentation
 ├── AUDIT/                # Design, branding, download, and functional QA reports
 ├── LICENSES/             # AGPL-3.0-or-later full license text
@@ -262,6 +262,6 @@ This project builds upon upstream open-source work (`Copyright © 2026 Woozlit`,
 - **How do I configure an API key?**  
   Open **Settings → Providers** in the desktop app, select a provider, and save your key locally.
 - **How do I download Vectorai?**  
-  Visit [bkiran27.github.io/Vectorai/download/](https://bkiran27.github.io/Vectorai/download/) or [GitHub Releases](https://github.com/BKiran27/Vectorai/releases/latest).
+  Visit [vectorai.basavakiran27.workers.dev/download/](https://vectorai.basavakiran27.workers.dev/download/) or [GitHub Releases](https://github.com/BKiran27/Vectorai/releases/latest).
 - **How can I report a bug or contribute?**  
   Open an issue on [GitHub Issues](https://github.com/BKiran27/Vectorai/issues) or submit a pull request following [CONTRIBUTING.md](CONTRIBUTING.md).
