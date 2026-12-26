@@ -285,6 +285,7 @@ impl VouyApp {
         };
         let facts = [Some(duration(took)), Some(crate::threads::display_name(&r.cwd)).filter(|p| !p.is_empty()), changed].into_iter().flatten().collect::<Vec<_>>().join("  ·  ");
         let again = matches!(r.state, State::Stopped(_)) && r.step.is_some() && c.run.is_none();
+        let del_id = r.id.clone();
         let head = div()
             .flex()
             .items_start()
@@ -297,7 +298,14 @@ impl VouyApp {
                     .child(div().pt(px(6.)).flex().items_center().gap(px(6.)).text_size(px(13.)).child(icon(picture, 15., ink)).child(div().flex_none().font_weight(FontWeight::MEDIUM).text_color(ink).child(word)).child(div().min_w_0().truncate().text_color(t.muted).child(facts))),
             )
             .when(live.is_some(), |d| d.child(button("crew-stop", tr("Stop"), false, cx).on_click(cx.listener(|this, _, _, cx| this.cancel_crew(cx)))))
-            .when(again, |d| d.child(button("crew-again", tr("Try this step again"), true, cx).on_click(cx.listener(|this, _, _, cx| this.retry_leg(cx)))));
+            .when(again, |d| d.child(button("crew-again", tr("Try this step again"), true, cx).on_click(cx.listener(|this, _, _, cx| this.retry_leg(cx)))))
+            .when(live.is_none(), |d| {
+                d.child(
+                    crate::ui::icon_button("crew-task-del", "trash", 16., cx, cx.listener(move |this, _, _, cx| {
+                        this.delete_relay(del_id.clone(), cx);
+                    })),
+                )
+            });
         let goal = r.goal.trim();
         let goal = (goal != r.heading()).then(|| div().mt(px(16.)).px(px(16.)).py(px(12.)).rounded(px(16.)).bg(t.composer).text_size(px(14.)).line_height(px(21.)).text_color(t.soft).child(goal.to_string()));
         let stopped = match &r.state {

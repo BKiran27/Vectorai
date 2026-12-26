@@ -300,6 +300,20 @@ fn relays_are_saved_and_reopened() {
 }
 
 #[test]
+fn relays_can_be_deleted() {
+    let root = temp_root("delete");
+    let r = relay_of(&[Kind::Scout, Kind::Maker]);
+    save_in(&root, &r).unwrap();
+    std::fs::write(root.join(format!("{}.diff", r.id)), "diff --git").unwrap();
+    assert_eq!(load_all_in(&root).len(), 1);
+    delete_in(&root, &r.id).unwrap();
+    assert!(load_all_in(&root).is_empty());
+    assert!(!root.join(format!("{}.diff", r.id)).exists());
+    assert!(delete_in(&root, "../bad").is_err());
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+#[test]
 fn only_one_run_writes_in_a_folder() {
     let root = temp_root("claim");
     std::fs::create_dir_all(root.join("sub")).unwrap();

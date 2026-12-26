@@ -732,6 +732,21 @@ pub fn save_in(dir: &Path, relay: &Relay) -> Result<(), String> {
     write_atomic(&dir.join(format!("{}.json", relay.id)), &relay.to_value().to_string())
 }
 
+pub fn delete_in(dir: &Path, id: &str) -> Result<(), String> {
+    if id.is_empty() || id.contains(['/', '\\']) || id.contains("..") {
+        return Err("Invalid team task id.".into());
+    }
+    for ext in ["json", "diff"] {
+        let p = dir.join(format!("{id}.{ext}"));
+        match std::fs::remove_file(&p) {
+            Ok(()) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => return Err(e.to_string()),
+        }
+    }
+    Ok(())
+}
+
 /// Past relays, newest first. A file that can't be read is skipped, never removed.
 pub fn load_all_in(dir: &Path) -> Vec<Relay> {
     let mut all: Vec<Relay> = std::fs::read_dir(dir)

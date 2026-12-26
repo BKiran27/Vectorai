@@ -296,6 +296,27 @@ impl VouyApp {
         cx.notify();
     }
 
+    /// Deletes a saved team task from disk and removes it from the Crew sidebar.
+    pub(super) fn delete_relay(&mut self, id: String, cx: &mut Context<Self>) {
+        if self.crew.run.as_ref().is_some_and(|r| r.relay.id == id) {
+            self.crew.problem = Some(tr("Stop this team task before deleting it."));
+            cx.notify();
+            return;
+        }
+        if let Err(e) = relay::delete_in(&relay::relays_dir(), &id) {
+            self.crew.problem = Some(e);
+            cx.notify();
+            return;
+        }
+        self.crew.past.retain(|p| p.id != id);
+        if self.crew.view.as_ref().is_some_and(|r| r.id == id) {
+            self.crew.view = None;
+            self.crew.problem = None;
+            self.open_chat(cx);
+        }
+        cx.notify();
+    }
+
     /// Shows a team task: the one with this id, or the one that is running.
     fn open_relay(&mut self, id: String, cx: &mut Context<Self>) {
         self.close_mate_panel(cx);
@@ -671,10 +692,14 @@ impl VouyApp {
             .enumerate()
             .map(|(i, p)| {
                 let id = p.id.clone();
+                let del_id = p.id.clone();
+                let running = c.run.as_ref().is_some_and(|r| r.relay.id == p.id);
                 let on = shown.as_deref() == Some(p.id.as_str());
                 let (picture, word, ink) = state_look(&p.state, &t);
+                let group = SharedString::from(format!("crew-past-row-{i}"));
                 div()
                     .id(("crew-past", i))
+                    .group(group.clone())
                     .px(px(8.))
                     .py(px(6.))
                     .flex()
@@ -692,6 +717,21 @@ impl VouyApp {
                             .child(div().truncate().text_size(px(13.)).line_height(px(18.)).text_color(if on { t.text } else { t.soft }).child(p.title.clone()))
                             .child(div().text_size(px(11.5)).line_height(px(15.)).text_color(t.muted).child(format!("{word}  ·  {}", crate::threads::ago(p.created_ms)))),
                     )
+                    .when(!running, |d| {
+                        d.child(
+                            div()
+                                .flex_none()
+                                .invisible()
+                                .group_hover(group, |s| s.visible())
+                                .child(
+                                    crate::ui::icon_button(("crew-past-del", i), "trash", 14., cx, cx.listener(move |this, _, _, cx| {
+                                        cx.stop_propagation();
+                                        this.delete_relay(del_id.clone(), cx);
+                                    }))
+                                    .size(px(24.)),
+                                ),
+                        )
+                    })
                     .on_click(cx.listener(move |this, _, _, cx| this.open_relay(id.clone(), cx)))
                     .into_any_element()
             })
