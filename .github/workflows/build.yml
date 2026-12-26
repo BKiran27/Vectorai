@@ -137,11 +137,15 @@ jobs:
           set -euo pipefail
           rm -rf app/target .zig-cache
           DMG_SRC="$(mktemp -d)"
-          trap 'rm -rf "$DMG_SRC"' EXIT
-          ditto --norsrc --noextattr --noacl app/dist/Vouy.app "$DMG_SRC/Vector AI.app"
+          DMG_RW="$(mktemp -u).dmg"
+          trap 'rm -rf "$DMG_SRC" "$DMG_RW"' EXIT
+          ditto --norsrc --noextattr --noacl app/dist/Vouy.app "$DMG_SRC/Vectorai.app"
+          SRC_MB="$(du -sm "$DMG_SRC" | awk '{print $1}')"
+          DMG_MB="$((SRC_MB + 150))"
           for attempt in 1 2 3; do
-            rm -f app/dist/VectorAI-macos-arm64.dmg
-            if hdiutil create -volname "Vector AI" -srcfolder "$DMG_SRC" -ov -format UDZO app/dist/VectorAI-macos-arm64.dmg; then
+            rm -f "$DMG_RW" app/dist/VectorAI-macos-arm64.dmg
+            if hdiutil create -volname "Vectorai" -srcfolder "$DMG_SRC" -size "${DMG_MB}m" -fs HFS+ -ov -format UDRW "$DMG_RW" && \
+               hdiutil convert "$DMG_RW" -format UDZO -imagekey zlib-level=9 -ov -o app/dist/VectorAI-macos-arm64.dmg; then
               exit 0
             fi
             echo "hdiutil attempt $attempt failed, retrying in 5s..."
