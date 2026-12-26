@@ -135,6 +135,7 @@ jobs:
       - name: Package DMG
         run: |
           set -euo pipefail
+          rm -rf app/target .zig-cache
           DMG_SRC="$(mktemp -d)"
           trap 'rm -rf "$DMG_SRC"' EXIT
           ditto --norsrc --noextattr --noacl app/dist/Vouy.app "$DMG_SRC/Vector AI.app"
