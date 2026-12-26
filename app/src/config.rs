@@ -339,7 +339,7 @@ pub fn print_provider_key(name: &str) -> i32 {
             0
         }
         None => {
-            eprintln!("No key saved for {name}. Add one in Vouy, Settings, Providers.");
+            eprintln!("No key saved for {name}. Add one in Vectorai, Settings, Providers.");
             1
         }
     }
@@ -596,7 +596,7 @@ pub fn add_provider(name: &str, base_url: &str, protocol: &str, model: &str, nee
     let saved = obj(&mut s, "providers");
     // The engine turns away the whole settings file above this many.
     if saved.len() >= 32 && !saved.contains_key(name) {
-        return Err("Vouy keeps up to 32 providers. Remove one first.".into());
+        return Err("Vectorai keeps up to 32 providers. Remove one first.".into());
     }
     saved.insert(name.into(), entry);
     if !model.is_empty() {
@@ -1459,7 +1459,7 @@ pub fn keep_awake() -> Option<Awake> {
     #[cfg(target_os = "macos")]
     return std::process::Command::new("caffeinate").args(["-i", "-w", &std::process::id().to_string()]).spawn().ok();
     #[cfg(all(unix, not(target_os = "macos")))]
-    return std::process::Command::new("systemd-inhibit").args(["--what=idle:sleep", "--why=Vouy task running", "sh", "-c", "while kill -0 $1 2>/dev/null; do sleep 2; done", "sh", &std::process::id().to_string()]).spawn().ok();
+    return std::process::Command::new("systemd-inhibit").args(["--what=idle:sleep", "--why=Vectorai task running", "sh", "-c", "while kill -0 $1 2>/dev/null; do sleep 2; done", "sh", &std::process::id().to_string()]).spawn().ok();
     #[cfg(windows)]
     return Awake::set(Awake::CONTINUOUS | Awake::SYSTEM_REQUIRED).then_some(Awake);
 }

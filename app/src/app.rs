@@ -1317,7 +1317,7 @@ impl VouyApp {
         }
         prompt.extend(crate::commands::directives(&text).into_iter().map(|d| json!({"type": "text", "text": d})));
         if text.to_lowercase().contains("tide") && ["schedule", "create", "set up", "every"].iter().any(|w|text.to_lowercase().contains(w)) {
-            prompt.push(json!({"type":"text","text":"Use the native `tides` tool (actions: list, create, run, pause, resume, delete, set_access) to manage recurring Vouy Tides."}));
+            prompt.push(json!({"type":"text","text":"Use the native `tides` tool (actions: list, create, run, pause, resume, delete, set_access) to manage recurring Vectorai Tides."}));
         }
         if !text.is_empty() {
             prompt.push(json!({"type": "text", "text": text}));
@@ -1526,13 +1526,13 @@ impl VouyApp {
                         });
                         if !crate::config::email_to().is_empty() {
                             std::thread::spawn(move || {
-                                let _ = crate::config::email_all("Vouy", &mail_text);
+                                let _ = crate::config::email_all("Vectorai", &mail_text);
                             });
                         }
                     } else if !crate::config::email_to().is_empty() {
                         let text = crate::config::human_status(&title, ok);
                         std::thread::spawn(move || {
-                            let _ = crate::config::email_all("Vouy", &text);
+                            let _ = crate::config::email_all("Vectorai", &text);
                         });
                     }
                 }
@@ -3187,7 +3187,7 @@ impl VouyApp {
                         .detach();
                 } else if method == "libvouy/tool_call" && params["name"].as_str() == Some("email_send") {
                     let engine = s.engine.clone();
-                    let subject = params["input"]["subject"].as_str().unwrap_or("Vouy").to_string();
+                    let subject = params["input"]["subject"].as_str().unwrap_or("Vectorai").to_string();
                     let body = params["input"]["message"].as_str().unwrap_or("").to_string();
                     cx.background_executor()
                         .spawn(async move {

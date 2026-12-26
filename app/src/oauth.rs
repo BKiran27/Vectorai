@@ -108,7 +108,7 @@ pub fn parse_callback(request: &str, state: &str) -> Callback {
 
 fn page(ok: bool) -> String {
     let msg = if ok { "You are signed in. You can close this tab." } else { "Sign-in did not finish. You can close this tab." };
-    let body = format!("<!doctype html><meta charset=utf-8><title>Vouy</title><body style=\"font:600 18px system-ui;display:grid;place-items:center;height:100vh;margin:0;background:#101112;color:#eee\"><p>{msg}</p>");
+    let body = format!("<!doctype html><meta charset=utf-8><title>Vectorai</title><body style=\"font:600 18px system-ui;display:grid;place-items:center;height:100vh;margin:0;background:#101112;color:#eee\"><p>{msg}</p>");
     format!("HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len())
 }
 

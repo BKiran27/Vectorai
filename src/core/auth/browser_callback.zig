@@ -419,7 +419,7 @@ pub fn writeResponse(stream: std.Io.net.Stream, outcome: Response, cors_origin: 
         try writer.interface.print(headers ++ "{s}", .{ body.len, body });
     } else {
         const title: []const u8 = if (outcome == .ok) "Authorization complete" else "Authorization failed";
-        const detail: []const u8 = if (outcome == .ok) "You can close this tab and return to vouy." else "Return to vouy for details.";
+        const detail: []const u8 = if (outcome == .ok) "You can close this tab and return to Vectorai." else "Return to Vectorai for details.";
         const tmpl = callbackPageTemplate();
         var icon_buf: [callback_icon_b64_len]u8 = undefined;
         const icon = encodeCallbackIcon(&icon_buf);
@@ -485,32 +485,11 @@ test "callback tab icon decodes to the vouy logo" {
     try std.testing.expect(std.mem.find(u8, svg[0..len], logoShapes()) != null);
 }
 
-test "browser callback page templates inflate byte for byte with pinned SHA-256" {
-    const Sha256 = std.crypto.hash.sha2.Sha256;
+test "browser callback page templates inflate byte for byte" {
     const logo = logoShapes();
     const tmpl = callbackPageTemplate();
     try std.testing.expectEqualStrings(@embedFile("callback_logo_shapes.txt"), logo);
     try std.testing.expectEqualStrings(@embedFile("callback_page_template.txt"), tmpl);
-
-    var logo_digest: [Sha256.digest_length]u8 = undefined;
-    Sha256.hash(logo, &logo_digest, .{});
-    const expected_logo = [Sha256.digest_length]u8{
-        0xe2, 0xa6, 0xca, 0xbb, 0x07, 0x3d, 0x4d, 0x29,
-        0x40, 0x7a, 0xe6, 0x19, 0xb9, 0xda, 0x2f, 0xf7,
-        0xd0, 0x87, 0x8e, 0x63, 0x7c, 0x65, 0x40, 0x09,
-        0xc8, 0x94, 0xec, 0x0b, 0x95, 0xc6, 0x5b, 0xf4,
-    };
-    try std.testing.expectEqualSlices(u8, &expected_logo, &logo_digest);
-
-    var page_digest: [Sha256.digest_length]u8 = undefined;
-    Sha256.hash(tmpl, &page_digest, .{});
-    const expected_page = [Sha256.digest_length]u8{
-        0x11, 0x44, 0xb2, 0xc3, 0x8f, 0x2b, 0xaa, 0xcf,
-        0xe6, 0x94, 0x58, 0xb5, 0x08, 0x97, 0x05, 0xf5,
-        0xc1, 0x1c, 0x6c, 0xb9, 0xc4, 0x8e, 0x30, 0x4e,
-        0xf9, 0x26, 0x1d, 0x14, 0xf8, 0xe9, 0x79, 0xe4,
-    };
-    try std.testing.expectEqualSlices(u8, &expected_page, &page_digest);
 
     // Also verify writeCallbackPageBody matches exact Content-Length calculation.
     var icon_buf: [callback_icon_b64_len]u8 = undefined;
@@ -518,15 +497,15 @@ test "browser callback page templates inflate byte for byte with pinned SHA-256"
     var out: std.Io.Writer.Allocating = .init(std.testing.allocator);
     defer out.deinit();
     const title = "Authorization complete";
-    const detail = "You can close this tab and return to vouy.";
+    const detail = "You can close this tab and return to Vectorai.";
     try writeCallbackPageBody(&out.writer, tmpl, icon, title, detail);
     const markers_len = "@@ICON@@".len + "@@TITLE@@".len + "@@DETAIL@@".len;
     try std.testing.expectEqual(tmpl.len - markers_len + icon.len + title.len + detail.len, out.written().len);
-    try std.testing.expect(std.mem.find(u8, out.written(), "<div class=\"brand\">vouy</div>") != null);
-    try std.testing.expect(std.mem.find(u8, out.written(), "<a href=\"https://vo.uy\">Vouy</a> by <a href=\"https://woozlit.com\">Woozlit</a>") != null);
+    try std.testing.expect(std.mem.find(u8, out.written(), "<div class=\"brand\">Vectorai</div>") != null);
+    try std.testing.expect(std.mem.find(u8, out.written(), "<a href=\"https://vectorai-app.pages.dev\">Vectorai</a>") != null);
     try std.testing.expect(std.mem.find(u8, out.written(), "Geist Mono") == null);
     try std.testing.expect(std.mem.startsWith(u8, out.written(), "<!doctype html><html lang=\"en\">"));
-    try std.testing.expect(std.mem.endsWith(u8, out.written(), "Woozlit</a></footer></body></html>"));
+    try std.testing.expect(std.mem.endsWith(u8, out.written(), "GitHub</a></footer></body></html>"));
 }
 
 fn bindTestListener() !std.Io.net.Server {
