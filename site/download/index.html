@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Download Vectorai — Windows, macOS &amp; Linux</title>
-  <meta name="description" content="Download Vectorai native desktop app for Windows, macOS, and Linux from official GitHub Releases." />
+  <meta name="description" content="Download Vectorai desktop app and CLI for Windows, macOS, and Linux from official GitHub Releases." />
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
-  <link rel="stylesheet" href="../styles/vectorai.css?v=6" />
+  <link rel="stylesheet" href="../styles/vectorai.css?v=7" />
 </head>
 <body>
   <header class="nav" data-open="false" data-solid="true" data-tone="light">
@@ -27,152 +27,118 @@
     <a href="../">Home</a>
     <a href="./" aria-current="page">Download</a>
     <a href="../docs/">Wiki</a>
-    <a href="../#crew">Crew</a>
+    <a href="../docs/#crew">Crew</a>
     <a href="../about/">About</a>
     <a href="../sponsors/">Sponsors</a>
     <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
 
-  <main class="wrap">
-    <section class="page-top">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px">
-        <img src="../assets/logo.svg" alt="Vectorai logo" width="44" height="44" style="border-radius:12px" />
-        <span class="dl-pill" id="hero-version"><span class="dl-dot" aria-hidden="true"></span><span>Checking latest release...</span></span>
-        <span class="dl-pill" id="hero-detected">Detecting OS...</span>
-      </div>
-      <h1>Get Vectorai</h1>
-      <p>Native AI coding workspace for Windows, macOS, and Linux. Desktop app and CLI in one download.</p>
-      <div class="dl-hero-row">
-        <a class="btn-pill" id="hero-cta" href="https://github.com/BKiran27/Vectorai/releases/latest">Download Vectorai</a>
-        <a class="btn-pill ghost" href="../docs/">Wiki</a>
-        <a class="btn-pill ghost" href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </section>
+  <main>
+    <div class="wrap">
+      <section class="page-top">
+        <h1>Get Vectorai</h1>
+        <p id="dl-sub">Checking latest release · Desktop and CLI in one download.</p>
+      </section>
 
-    <section class="dl-grid" aria-label="Platform downloads">
-      <div class="dl-panel">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
-          <p style="margin:0;font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">Selected Platform</p>
-          <span class="dl-pill" id="dl-status-pill">Checking Releases...</span>
-        </div>
-        <h2 id="os-title" style="margin:0 0 8px;font-size:clamp(30px,3.2vw,42px);letter-spacing:-.04em">Windows</h2>
-        <p id="os-desc" style="margin:0 0 20px;color:var(--body)">Installer and portable executable for 64-bit Windows 10 and Windows 11.</p>
-
-        <div style="display:flex;flex-wrap:wrap;gap:10px">
-          <a class="btn-pill" id="dl-primary" href="https://github.com/BKiran27/Vectorai/releases/latest">Download VectoraiSetup.exe</a>
-          <a class="btn-pill ghost" id="dl-secondary" href="https://github.com/BKiran27/Vectorai/releases" hidden>Portable / CLI</a>
-          <a class="btn-pill ghost" href="https://github.com/BKiran27/Vectorai/releases" target="_blank" rel="noopener noreferrer">All Releases</a>
-        </div>
-        <p id="dl-release-note" style="margin:12px 0 0;font-size:13.5px;color:var(--muted)">Loading release metadata from GitHub...</p>
-
-        <div class="dl-meta">
-          <div class="dl-meta-item"><span>Architecture</span><strong id="meta-arch">x86_64 (64-bit)</strong></div>
-          <div class="dl-meta-item"><span>Package</span><strong id="meta-pkg">Inno Setup (.exe)</strong></div>
-          <div class="dl-meta-item"><span>License</span><strong>AGPL-3.0-or-later</strong></div>
+      <section class="dl-grid" aria-label="Platform downloads">
+        <div class="dl-best">
+          <div class="dl-best-ico" id="os-ico" aria-hidden="true"></div>
+          <h2 id="os-title">Windows</h2>
+          <p class="dl-how" id="os-how">x86_64 · Run VectoraiSetup.exe and follow the installer prompts.</p>
+          <a class="btn-split" id="dl-primary" href="https://github.com/BKiran27/Vectorai/releases/latest">
+            <span class="btn-split-main" id="dl-primary-text">Download for Windows</span>
+            <span class="btn-split-ico" aria-hidden="true">↓</span>
+          </a>
+          <p id="dl-release-note" style="margin:14px 0 0;font-size:13.5px;color:var(--muted)">Loading release metadata from GitHub...</p>
+          <div class="dl-utils" id="dl-extra-links">
+            <a id="dl-secondary" href="https://github.com/BKiran27/Vectorai/releases" hidden>Portable .exe ↓</a>
+            <a href="https://github.com/BKiran27/Vectorai/releases" target="_blank" rel="noopener noreferrer">All Releases ↗</a>
+          </div>
         </div>
 
-        <h3 style="margin:24px 0 4px;font-size:16px;letter-spacing:-.02em">Quick Install</h3>
-        <ol class="dl-steps" id="os-steps"></ol>
-      </div>
-
-      <div style="display:grid;gap:14px;align-content:start;min-width:0">
-        <div class="dl-os-list" role="group" aria-label="Operating System">
-          <div class="dl-os-row">
-            <button class="dl-os-btn" type="button" data-os="windows" aria-pressed="true">
-              <span class="dl-os-left">
-                <span class="dl-os-ico" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.2L21 2.8V11.5H11.5V4.2ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.2L11.5 19.8V12.5Z"/></svg>
-                </span>
-                <span>Windows</span>
+        <div class="dl-list">
+          <div class="dl-os-row" data-os-row="macos" data-active="false">
+            <button class="dl-os-pick" type="button" data-os="macos" aria-pressed="false">
+              <span class="dl-os-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16.36 12.76c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.26-.13-2.48.75-3.12.75-.65 0-1.63-.73-2.69-.71-1.38.02-2.66.81-3.37 2.04-1.45 2.5-.37 6.2 1.03 8.23.69.99 1.5 2.1 2.57 2.06 1.04-.04 1.43-.67 2.68-.67 1.25 0 1.6.67 2.69.65 1.11-.02 1.81-1 2.49-2 .79-1.15 1.11-2.27 1.13-2.33-.02-.01-2.17-.83-2.19-3.31zM14.31 6.72c.57-.69.95-1.65.85-2.61-.82.03-1.82.55-2.4 1.23-.52.6-.98 1.58-.86 2.52.92.07 1.84-.46 2.41-1.14z"/></svg>
               </span>
-              <span class="dl-os-arch">x86_64</span>
+              <span>
+                <span class="dl-os-name">macOS</span>
+                <span class="dl-os-arch">Apple silicon</span>
+              </span>
+            </button>
+            <a class="dl-os-direct" id="direct-macos" href="https://github.com/BKiran27/Vectorai/releases/latest">Pending on CI</a>
+          </div>
+
+          <div class="dl-os-row" data-os-row="windows" data-active="true">
+            <button class="dl-os-pick" type="button" data-os="windows" aria-pressed="true">
+              <span class="dl-os-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.2L21 2.8V11.5H11.5V4.2ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.2L11.5 19.8V12.5Z"/></svg>
+              </span>
+              <span>
+                <span class="dl-os-name">Windows</span>
+                <span class="dl-os-arch">x86_64</span>
+              </span>
             </button>
             <a class="dl-os-direct" id="direct-windows" href="https://github.com/BKiran27/Vectorai/releases/latest">VectoraiSetup.exe ↓</a>
           </div>
 
-          <div class="dl-os-row">
-            <button class="dl-os-btn" type="button" data-os="macos" aria-pressed="false">
-              <span class="dl-os-left">
-                <span class="dl-os-ico" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.36 12.76c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.26-.13-2.48.75-3.12.75-.65 0-1.63-.73-2.69-.71-1.38.02-2.66.81-3.37 2.04-1.45 2.5-.37 6.2 1.03 8.23.69.99 1.5 2.1 2.57 2.06 1.04-.04 1.43-.67 2.68-.67 1.25 0 1.6.67 2.69.65 1.11-.02 1.81-1 2.49-2 .79-1.15 1.11-2.27 1.13-2.33-.02-.01-2.17-.83-2.19-3.31zM14.31 6.72c.57-.69.95-1.65.85-2.61-.82.03-1.82.55-2.4 1.23-.52.6-.98 1.58-.86 2.52.92.07 1.84-.46 2.41-1.14z"/></svg>
-                </span>
-                <span>macOS</span>
+          <div class="dl-os-row" data-os-row="linux" data-active="false">
+            <button class="dl-os-pick" type="button" data-os="linux" aria-pressed="false">
+              <span class="dl-os-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 10h.01M15 10h.01M9 15c1.5 1 4.5 1 6 0"/></svg>
               </span>
-              <span class="dl-os-arch">arm64 / x64</span>
-            </button>
-            <a class="dl-os-direct" id="direct-macos" href="https://github.com/BKiran27/Vectorai/releases/latest">Checking...</a>
-          </div>
-
-          <div class="dl-os-row">
-            <button class="dl-os-btn" type="button" data-os="linux" aria-pressed="false">
-              <span class="dl-os-left">
-                <span class="dl-os-ico" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 10h.01M15 10h.01M9 15c1.5 1 4.5 1 6 0"/></svg>
-                </span>
-                <span>Linux</span>
+              <span>
+                <span class="dl-os-name">Linux</span>
+                <span class="dl-os-arch">x86-64</span>
               </span>
-              <span class="dl-os-arch">x86_64 / arm64</span>
             </button>
             <a class="dl-os-direct" id="direct-linux" href="https://github.com/BKiran27/Vectorai/releases/latest">AppImage ↓</a>
           </div>
-        </div>
 
-        <details class="dl-adv">
-          <summary><span>Advanced: Build from source &amp; standalone CLI</span><span class="faq-plus">+</span></summary>
-          <p style="margin:12px 0 0;color:var(--body);font-size:14.5px">Build the selected platform locally or compile the standalone Zig 0.17.1 CLI:</p>
-          <div class="code-box">
-            <button class="copy-btn" type="button" data-copy="build-cmd">Copy</button>
-            <pre id="build-cmd"></pre>
+          <details class="dl-adv">
+            <summary><span>Build from source &amp; standalone CLI</span><span class="faq-plus">+</span></summary>
+            <div class="code-box">
+              <button class="copy-btn" type="button" data-copy="build-cmd">Copy</button>
+              <pre id="build-cmd"></pre>
+            </div>
+            <div class="code-box">
+              <button class="copy-btn" type="button" data-copy="cli-cmd">Copy</button>
+              <pre id="cli-cmd">zig build -Doptimize=ReleaseFast</pre>
+            </div>
+          </details>
+
+          <div class="dl-utils">
+            <a href="https://github.com/BKiran27/Vectorai/releases" target="_blank" rel="noopener noreferrer">Release archives ↓</a>
+            <a href="../docs/#cli">CLI guide ↗</a>
           </div>
-          <div class="code-box">
-            <button class="copy-btn" type="button" data-copy="cli-cmd">Copy</button>
-            <pre id="cli-cmd">zig build -Doptimize=ReleaseFast</pre>
-          </div>
-          <p style="margin:10px 0 0;font-size:13.5px;color:var(--muted)">See the <a href="../docs/#build" style="text-decoration:underline;font-weight:600">Wiki build guide</a> for Windows/macOS/Linux toolchain prerequisites.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="dl-cards" aria-label="Release notes and requirements">
-      <article class="dl-card mist">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-          <h3 style="margin:0">What's New in <span id="rel-tag">Latest Release</span></h3>
-          <span id="rel-date" style="font-size:13px;color:var(--muted)">Loading...</span>
         </div>
-        <div id="rel-notes" style="margin-top:12px;color:var(--body);font-size:15px;line-height:1.6">
-          Fetching release notes from GitHub Releases...
-        </div>
-      </article>
+      </section>
+    </div>
 
-      <article class="dl-card">
-        <h3>System Requirements &amp; Troubleshooting</h3>
-        <ul style="margin:10px 0 0;padding-left:20px;display:grid;gap:8px">
-          <li><strong>Windows:</strong> Windows 10/11 (64-bit), 4 GB RAM+. If SmartScreen prompts on an unsigned build, click <em>More info → Run anyway</em>.</li>
-          <li><strong>macOS:</strong> macOS 13+ (Apple Silicon). If Gatekeeper blocks first launch, run <code>xattr -cr "/Applications/Vectorai.app"</code>.</li>
-          <li><strong>Linux:</strong> 64-bit X11/Wayland with <code>libfuse2</code> for AppImage (or run <code>--appimage-extract</code>).</li>
-        </ul>
-      </article>
-    </section>
-
-    <section class="hm-faq" style="padding-bottom:clamp(56px,7vw,96px)" aria-label="Download questions">
-      <div class="faq-grid">
+    <section class="dl-faq-band" aria-label="Common questions">
+      <div class="wrap faq-grid">
         <div class="faq-side">
           <h2>Common questions</h2>
-          <p>Everything needed to install and start using Vectorai.</p>
-          <a class="btn-pill" href="../docs/" style="margin-top:18px">Read the wiki →</a>
+          <div style="margin-top:22px">
+            <a class="btn-split" href="../docs/">
+              <span class="btn-split-main">Read the wiki</span>
+              <span class="btn-split-ico" aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
-        <div class="faq-list">
+        <div class="dl-faq-cards">
           <details open>
-            <summary><span>Do I need a separate CLI download?</span><span class="faq-plus">+</span></summary>
-            <p>The desktop installer bundles the full runtime. Standalone CLI archives for Windows and Linux are also attached to every release.</p>
+            <summary><span>Do I need a separate CLI download?</span><span class="dl-faq-box">+</span></summary>
+            <p>The desktop installer includes the full runtime. Standalone CLI archives for Windows and Linux are also attached to GitHub Releases.</p>
           </details>
           <details>
-            <summary><span>Where do I connect an AI provider after installing?</span><span class="faq-plus">+</span></summary>
-            <p>Open <strong>Settings → Providers</strong> in Vectorai to add OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, Groq, or connect a local Ollama / LM Studio server.</p>
+            <summary><span>How do I verify release availability?</span><span class="dl-faq-box">+</span></summary>
+            <p>This page queries GitHub Releases directly for <code>BKiran27/Vectorai</code>. Only published platform artifacts show a direct download link; pending builds link to All Releases.</p>
           </details>
           <details>
-            <summary><span>What if a platform installer is marked pending?</span><span class="faq-plus">+</span></summary>
-            <p>Vectorai only links verified artifacts attached to GitHub Releases. If a platform build is pending on CI, check <strong>All Releases</strong> or expand <strong>Build from source</strong> above.</p>
+            <summary><span>Where do I start after installing?</span><span class="dl-faq-box">+</span></summary>
+            <p>Open <strong>Settings → Providers</strong> to connect a cloud AI account or a local Ollama / LM Studio model. Choose a project folder and describe what you want Vectorai to do.</p>
           </details>
         </div>
       </div>
@@ -182,8 +148,8 @@
   <footer class="footer">
     <div class="marquee" aria-label="Download Vectorai">
       <div class="marquee-track">
-        <a href="./">Download Vectorai ↗</a><a href="./">Download Vectorai ↗</a><a href="./">Download Vectorai ↗</a><a href="./">Download Vectorai ↗</a>
-        <a href="./" aria-hidden="true">Download Vectorai ↗</a><a href="./" aria-hidden="true">Download Vectorai ↗</a><a href="./" aria-hidden="true">Download Vectorai ↗</a><a href="./" aria-hidden="true">Download Vectorai ↗</a>
+        <a href="./">Download Vectorai ↗</a><a href="./" tabindex="-1" aria-hidden="true">Download Vectorai ↗</a><a href="./" tabindex="-1" aria-hidden="true">Download Vectorai ↗</a><a href="./" tabindex="-1" aria-hidden="true">Download Vectorai ↗</a>
+        <a href="./" tabindex="-1" aria-hidden="true">Download Vectorai ↗</a><a href="./" tabindex="-1" aria-hidden="true">Download Vectorai ↗</a>
       </div>
     </div>
     <div class="foot-wrap">
@@ -199,9 +165,9 @@
         </div>
         <div>
           <h3>Explore</h3>
-          <a href="../#models">Models</a>
-          <a href="../#crew">Crew</a>
-          <a href="../#workspace">Workspace</a>
+          <a href="../docs/#models">Models</a>
+          <a href="../docs/#crew">Crew</a>
+          <a href="../docs/#glide">Glide</a>
         </div>
         <div>
           <h3>Developers</h3>
@@ -221,53 +187,38 @@
 
   <script src="../scripts/nav.js"></script>
   <script>
+    const OS_ICONS = {
+      windows: '<svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.2L21 2.8V11.5H11.5V4.2ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.2L11.5 19.8V12.5Z"/></svg>',
+      macos: '<svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor"><path d="M16.36 12.76c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.26-.13-2.48.75-3.12.75-.65 0-1.63-.73-2.69-.71-1.38.02-2.66.81-3.37 2.04-1.45 2.5-.37 6.2 1.03 8.23.69.99 1.5 2.1 2.57 2.06 1.04-.04 1.43-.67 2.68-.67 1.25 0 1.6.67 2.69.65 1.11-.02 1.81-1 2.49-2 .79-1.15 1.11-2.27 1.13-2.33-.02-.01-2.17-.83-2.19-3.31zM14.31 6.72c.57-.69.95-1.65.85-2.61-.82.03-1.82.55-2.4 1.23-.52.6-.98 1.58-.86 2.52.92.07 1.84-.46 2.41-1.14z"/></svg>',
+      linux: '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 10h.01M15 10h.01M9 15c1.5 1 4.5 1 6 0"/></svg>'
+    };
+
     const OS_DATA = {
       windows: {
         title: "Windows",
-        desc: "Installer and portable executable for 64-bit Windows 10 and Windows 11.",
-        cta: "Download VectoraiSetup.exe",
+        how: "x86_64 · Run VectoraiSetup.exe and follow the installer prompts.",
+        cta: "Download for Windows",
         asset: "VectoraiSetup.exe",
         secondaryAsset: "Vectorai.exe",
         secondaryLabel: "Portable Vectorai.exe",
-        arch: "x86_64 (64-bit)",
-        pkg: "Inno Setup (.exe)",
-        steps: [
-          "Download VectoraiSetup.exe (or portable Vectorai.exe).",
-          "Run the installer and follow the setup prompts.",
-          "Launch Vectorai and open Settings → Providers."
-        ],
         build: "git clone https://github.com/BKiran27/Vectorai.git\ncd Vectorai\nbun run build:windows"
       },
       macos: {
         title: "macOS",
-        desc: "Native macOS app bundle with Apple Foundation Models, Quick Look preview, and Glide HUD.",
-        cta: "Download VectorAI-macos-arm64.dmg",
+        how: "Apple silicon · Open the disk image and drag Vectorai into Applications.",
+        cta: "Download for macOS",
         asset: "VectorAI-macos-arm64.dmg",
         secondaryAsset: "vectorai-macos-aarch64.tar.gz",
         secondaryLabel: "CLI tarball (arm64)",
-        arch: "Apple Silicon (arm64)",
-        pkg: "Disk Image (.dmg)",
-        steps: [
-          "Download VectorAI-macos-arm64.dmg once available on Releases.",
-          "Open the disk image and drag Vectorai into Applications.",
-          "Launch Vectorai and open Settings → Providers."
-        ],
         build: "git clone https://github.com/BKiran27/Vectorai.git\ncd Vectorai\nbash app/bundle.sh"
       },
       linux: {
         title: "Linux",
-        desc: "Portable AppImage (X11 & Wayland) for x86_64, plus x86_64 and arm64 CLI archives.",
-        cta: "Download VectorAI-x86_64.AppImage",
+        how: "x86-64 · Make the AppImage executable with chmod +x, then run it.",
+        cta: "Download for Linux",
         asset: "VectorAI-x86_64.AppImage",
         secondaryAsset: "vectorai-linux-x86_64.tar.gz",
         secondaryLabel: "CLI tarball (x86_64)",
-        arch: "x86_64 / aarch64",
-        pkg: "AppImage & .tar.gz",
-        steps: [
-          "Download VectorAI-x86_64.AppImage.",
-          "Make it executable: chmod +x VectorAI-x86_64.AppImage",
-          "Run ./VectorAI-x86_64.AppImage and open Settings → Providers."
-        ],
         build: "git clone https://github.com/BKiran27/Vectorai.git\ncd Vectorai\nbun run build:linux"
       }
     };
@@ -295,8 +246,7 @@
         const found = releaseAssets[info.asset];
         if (found) {
           el.href = found.browser_download_url;
-          el.textContent = info.asset.replace("VectorAI-x86_64.", "") + " (" + formatMB(found.size) + ") ↓";
-          el.removeAttribute("aria-disabled");
+          el.textContent = info.asset.replace("VectorAI-x86_64.", "") + " ↓";
         } else if (apiLoaded) {
           el.href = "https://github.com/BKiran27/Vectorai/releases";
           el.textContent = "Pending on CI";
@@ -307,50 +257,28 @@
     function selectOS(os) {
       currentOS = os;
       const info = OS_DATA[os];
+      document.getElementById("os-ico").innerHTML = OS_ICONS[os];
       document.getElementById("os-title").textContent = info.title;
-      document.getElementById("os-desc").textContent = info.desc;
-      document.getElementById("meta-arch").textContent = info.arch;
-      document.getElementById("meta-pkg").textContent = info.pkg;
+      document.getElementById("os-how").textContent = info.how;
       document.getElementById("build-cmd").textContent = info.build;
 
-      const stepsEl = document.getElementById("os-steps");
-      stepsEl.innerHTML = "";
-      info.steps.forEach((step) => {
-        const li = document.createElement("li");
-        li.textContent = step;
-        stepsEl.appendChild(li);
-      });
-
       const cta = document.getElementById("dl-primary");
-      const heroCta = document.getElementById("hero-cta");
+      const ctaText = document.getElementById("dl-primary-text");
       const sec = document.getElementById("dl-secondary");
       const note = document.getElementById("dl-release-note");
-      const pill = document.getElementById("dl-status-pill");
 
       const found = releaseAssets[info.asset];
       if (found) {
         cta.href = found.browser_download_url;
-        cta.textContent = info.cta;
-        heroCta.href = found.browser_download_url;
-        heroCta.textContent = info.cta + " (" + formatMB(found.size) + ")";
-        pill.className = "dl-pill ok";
-        pill.textContent = "Ready · " + formatMB(found.size);
-        note.textContent = "Verified download from release " + (releaseTag || "latest") + " (" + formatMB(found.size) + ").";
+        ctaText.textContent = info.cta;
+        note.textContent = "Verified release " + (releaseTag || "latest") + " · " + info.asset + " (" + formatMB(found.size) + ")";
       } else if (apiLoaded) {
         cta.href = "https://github.com/BKiran27/Vectorai/releases/latest";
-        cta.textContent = "View Releases";
-        heroCta.href = "https://github.com/BKiran27/Vectorai/releases/latest";
-        heroCta.textContent = "View " + info.title + " Release Status";
-        pill.className = "dl-pill warn";
-        pill.textContent = "Build pending on CI";
-        note.textContent = info.asset + " is not attached to " + (releaseTag || "the latest release") + " yet. Expand Build from source below or check All Releases.";
+        ctaText.textContent = "View Releases";
+        note.textContent = info.asset + " is pending on CI for " + (releaseTag || "this release") + ".";
       } else {
         cta.href = "https://github.com/BKiran27/Vectorai/releases/latest";
-        cta.textContent = info.cta;
-        heroCta.href = "https://github.com/BKiran27/Vectorai/releases/latest";
-        heroCta.textContent = info.cta;
-        pill.className = "dl-pill";
-        pill.textContent = "GitHub Releases";
+        ctaText.textContent = info.cta;
         note.textContent = "Checking GitHub Releases...";
       }
 
@@ -358,64 +286,39 @@
       if (secFound) {
         sec.hidden = false;
         sec.href = secFound.browser_download_url;
-        sec.textContent = info.secondaryLabel + " (" + formatMB(secFound.size) + ")";
+        sec.textContent = info.secondaryLabel + " (" + formatMB(secFound.size) + ") ↓";
       } else {
         sec.hidden = true;
       }
 
-      document.querySelectorAll(".dl-os-btn").forEach((btn) => {
+      document.querySelectorAll(".dl-os-row").forEach((row) => {
+        row.dataset.active = row.dataset.osRow === os ? "true" : "false";
+      });
+      document.querySelectorAll(".dl-os-pick").forEach((btn) => {
         btn.setAttribute("aria-pressed", btn.dataset.os === os ? "true" : "false");
       });
     }
 
-    document.querySelectorAll(".dl-os-btn").forEach((btn) => {
+    document.querySelectorAll(".dl-os-pick").forEach((btn) => {
       btn.addEventListener("click", () => selectOS(btn.dataset.os));
     });
 
-    document.getElementById("hero-detected").textContent = "Detected: " + OS_DATA[currentOS].title;
     selectOS(currentOS);
 
-    fetch("https://api.github.com/repos/BKiran27/Vectorai/releases?per_page=5")
+    fetch("https://api.github.com/repos/BKiran27/Vectorai/releases/latest")
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("GitHub API " + r.status))))
-      .then((releases) => {
+      .then((latest) => {
         apiLoaded = true;
-        if (!Array.isArray(releases) || releases.length === 0) throw new Error("No releases");
-        const latest = releases[0];
         releaseTag = latest.tag_name || "";
         releaseAssets = {};
         (latest.assets || []).forEach((a) => { releaseAssets[a.name] = a; });
-
-        document.getElementById("hero-version").innerHTML = '<span class="dl-dot" aria-hidden="true"></span><span>Version ' + releaseTag + ' · Desktop &amp; CLI</span>';
-        document.getElementById("rel-tag").textContent = releaseTag;
-        document.getElementById("rel-date").textContent = latest.published_at ? new Date(latest.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "";
-
-        const notesBox = document.getElementById("rel-notes");
-        notesBox.textContent = "";
-        const bodyText = (latest.body || "").trim();
-        const p = document.createElement("p");
-        p.style.margin = "0";
-        p.style.whiteSpace = "pre-line";
-        p.style.overflowWrap = "anywhere";
-        p.style.wordBreak = "break-word";
-        p.textContent = bodyText || "Includes native GPUI desktop builds and Zig 0.17.1 CLI binaries for supported platforms.";
-        notesBox.appendChild(p);
-
-        const assetSummary = document.createElement("p");
-        assetSummary.style.margin = "12px 0 0";
-        assetSummary.style.fontSize = "13.5px";
-        assetSummary.style.color = "var(--muted)";
-        assetSummary.style.overflowWrap = "anywhere";
-        assetSummary.textContent = "Published assets: " + Object.keys(releaseAssets).join(", ");
-        notesBox.appendChild(assetSummary);
-
+        document.getElementById("dl-sub").textContent = "Version " + releaseTag + " · Desktop and CLI in one download.";
         updateDirectLinks();
         selectOS(currentOS);
       })
       .catch(() => {
-        document.getElementById("hero-version").innerHTML = '<span class="dl-dot" aria-hidden="true"></span><span>Official GitHub Releases</span>';
-        document.getElementById("rel-date").textContent = "GitHub API unavailable";
-        document.getElementById("rel-notes").textContent = "Live release metadata could not be loaded (offline or rate-limited). Use All Releases to browse artifacts directly on GitHub.";
-        document.getElementById("dl-release-note").textContent = "GitHub API unavailable — click All Releases to pick your installer directly.";
+        document.getElementById("dl-sub").textContent = "Official GitHub Releases · Desktop and CLI in one download.";
+        document.getElementById("dl-release-note").textContent = "GitHub API unavailable — open All Releases to download directly.";
       });
   </script>
 </body>

@@ -4,15 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Vectorai | AI desktop agent for macOS, Windows and Linux</title>
-  <meta name="description" content="Vectorai is an open-source AI desktop coding agent built by Basavakiran for building apps, shipping websites, and automating engineering workflows." />
+  <meta name="description" content="Vectorai lives on your computer and does the work you would rather not. Open-source AI desktop agent for macOS, Windows, and Linux." />
   <meta name="author" content="Basavakiran (BKiran27)" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vectorai" />
   <meta property="og:title" content="Vectorai | AI desktop agent for macOS, Windows and Linux" />
-  <meta property="og:description" content="Open a folder, say what you want, and watch Vectorai read, edit, test, and show you every diff before you commit." />
+  <meta property="og:description" content="Vectorai lives on your computer and does the work you would rather not." />
   <meta property="og:image" content="./og.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
-  <link rel="stylesheet" href="./styles/vectorai.css?v=6" />
+  <link rel="stylesheet" href="./styles/vectorai.css?v=7" />
 </head>
 <body>
   <!-- Splash Loader -->
@@ -61,9 +61,10 @@
   </nav>
 
   <main>
-    <!-- Scroll-Driven Sky & Meadow Stage -->
+    <!-- Scroll-Driven Sky & Meadow Stage (1:1 vo.uy .scn.jr) -->
     <div class="scn-track">
       <section class="jr" data-on="0">
+        <div class="jr-air" aria-hidden="true"></div>
         <div class="jr-tint jr-t0" data-is="on"></div>
         <div class="jr-tint jr-t1" data-is="off"></div>
         <div class="jr-tint jr-t2" data-is="off"></div>
@@ -71,51 +72,52 @@
         <div class="jr-tint jr-t4" data-is="off"></div>
         <div class="jr-tint jr-t5" data-is="off"></div>
         <div class="jr-tint jr-t6" data-is="off"></div>
+        <div class="jr-tint jr-t7" data-is="off"></div>
+        <div class="jr-tint jr-t8" data-is="off"></div>
 
         <!-- Beat 0: Hero -->
         <div class="jr-hello">
-          <h1>One AI agent for everything you build.</h1>
-          <p>Open a folder, say what you want, and watch Vectorai read, edit, test, and show you what changed.</p>
-          <div class="jr-actions">
-            <a class="btn-pill" href="./download/">Download Vectorai</a>
-            <a class="btn-pill ghost" href="#workspace">Explore Features</a>
-          </div>
+          <h1>Vectorai lives on your computer and does the work you would rather not.</h1>
+          <a class="btn-pill" href="./download/">Download Vectorai</a>
         </div>
 
-        <!-- Beats 1..6 -->
+        <!-- Beats 1..8 -->
         <div class="jr-say" data-is="off">
           <h2>Build a website</h2>
-          <p>Say what you want. Vectorai reads your project, edits the files, previews localhost, and shows you every diff.</p>
+          <p>Describe it in a sentence. Watch it open in your browser.</p>
         </div>
         <div class="jr-say" data-is="off">
           <h2>Tidy the mess</h2>
-          <p>Search large repositories fast, review changes before you commit, and undo any turn in one click.</p>
+          <p>Point it at a folder. It can rename, sort and find what you lost.</p>
+        </div>
+        <div class="jr-say" data-is="off">
+          <h2>Fix the bug</h2>
+          <p>Paste the error. Vectorai looks for the cause and shows you every change.</p>
         </div>
         <div class="jr-say" data-is="off">
           <h2>Write the report</h2>
-          <p>Spreadsheets, CSV, SQLite, Markdown, whiteboards, SVG design tools, and standalone Folios live beside your chat.</p>
+          <p>Turn rough notes into a clean document.</p>
         </div>
         <div class="jr-say" data-is="off">
           <h2>Just talk</h2>
-          <p>Speak instead of typing with Glide voice dictation, live spoken replies, and screen-aware help.</p>
+          <p>Say what you need out loud and keep your hands free.</p>
+        </div>
+        <div class="jr-say" data-is="off">
+          <h2>Every morning at seven</h2>
+          <p>Pick a time. The job runs without you.</p>
         </div>
         <div class="jr-say" data-is="off">
           <h2>Text it from anywhere</h2>
-          <p>Schedule recurring tasks with Tides, or inspect progress and send approvals from your phone browser.</p>
+          <p>Send a message from your phone browser and your computer gets to work.</p>
         </div>
         <div class="jr-say" data-is="off">
           <h2>Bring the whole crew</h2>
-          <p>Scout, Maker, Critic, Tester, Writer, and Keeper pass a compact baton from plan to verified code.</p>
+          <p>Six helpers share the big jobs and check each other’s work.</p>
         </div>
 
-        <!-- Hero Desktop Preview Card -->
-        <div class="jr-hero-preview" aria-hidden="true">
-          <div class="jr-hero-preview-top">
-            <span>Vectorai Desktop · Zig 0.17.1 + Rust GPUI</span>
-            <span style="color:#b5e36b">Ready</span>
-          </div>
-          <div class="jr-hero-preview-cmd">&gt; "Audit auth middleware, add unit tests, and verify diff"
-✓ Scout mapped 4 files · Maker patched auth.zig · Tester passed (14/14)</div>
+        <!-- Central Vectorai Emblem -->
+        <div class="jr-emblem" aria-hidden="true">
+          <img src="./assets/logo.svg" alt="" />
         </div>
 
         <!-- Scattering Display Letters -->
@@ -140,95 +142,34 @@
           <div class="mate" style="--w:0.40s"><span class="mate-dot" style="background:#14b8a6"></span>Keeper</div>
         </div>
 
+        <div class="land-back" aria-hidden="true"></div>
         <div class="land-front" aria-hidden="true"></div>
         <div class="jr-out" aria-hidden="true"></div>
       </section>
     </div>
 
-    <!-- Interactive Workspace Showcase (.ws-band) -->
-    <section class="ws-band" id="workspace">
-      <div class="wrap">
-        <div class="ws-head">
-          <div>
-            <h2>See inside Vectorai</h2>
-            <p class="section-lead">Chat, Crew baton handoffs, unified diffs, undo checkpoints, and terminal — side by side.</p>
-          </div>
-          <div class="ws-tabs" role="tablist" aria-label="Workspace Preview">
-            <button class="ws-tab" type="button" role="tab" data-ws="chat" aria-selected="true">Chat &amp; Review</button>
-            <button class="ws-tab" type="button" role="tab" data-ws="crew" aria-selected="false">Crew Relay</button>
-            <button class="ws-tab" type="button" role="tab" data-ws="tools" aria-selected="false">Side Panel Tools</button>
-          </div>
-        </div>
-
-        <div class="ws-frame">
-          <div class="ws-top">
-            <div class="ws-dots"><span></span><span></span><span></span></div>
-            <span>Vectorai · vectorai / main</span>
-            <span class="mono" style="color:#b5e36b">Review · 2 files</span>
-          </div>
-          <div class="ws-grid">
-            <div class="ws-side">
-              <div class="ws-side-item on">+ New task</div>
-              <div class="ws-side-item">Crew</div>
-              <div class="ws-side-item">Tides</div>
-              <div class="ws-side-item">Extensions &amp; MCP</div>
-              <div style="margin:14px 0 6px;font-size:11px;opacity:.6">PROJECTS</div>
-              <div class="ws-side-item on">vectorai</div>
-              <div class="ws-side-item">Fix Windows store ACL</div>
-              <div class="ws-side-item">Add Crew baton tests</div>
-            </div>
-
-            <div class="ws-center" id="ws-center">
-              <div>
-                <div style="background:#1a1a1d;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14px">
-                  Fix the Windows directory permission panic and add unit tests before committing.
-                </div>
-                <div class="ws-code" id="ws-main-code">✓ Read src/core/config/settings_store.zig
-✓ Edited src/core/config/settings_store.zig (+5/-4)
-✓ Ran zig build test-vouy -Dtarget=x86_64-windows-gnu → passed</div>
-              </div>
-              <div class="ws-composer">
-                <span>Ask Vectorai to read, edit, test, or review…</span>
-                <span class="ws-send">↑</span>
-              </div>
-            </div>
-
-            <div class="ws-right">
-              <div style="font-weight:600;margin-bottom:10px;color:#fff" id="ws-right-title">Review · Unified Diff</div>
-              <div class="ws-code" id="ws-right-code"><span style="color:#fb7185">- if (mode == .writable) {</span>
-<span style="color:#34d399">+ if (builtin.os.tag != .windows and mode == .writable) {</span>
-    durable_home.setPermissions(...)
-}</div>
-            </div>
-          </div>
-        </div>
+    <!-- 4-Row Acid-Lime Kinetic Marquee (.rw, 1:1 vo.uy) -->
+    <section class="rw" id="crew" aria-label="Life and work">
+      <div class="rw-row" data-big="true">
+        <span>You live.</span><span>You live.</span><span>You live.</span><span>You live.</span>
+      </div>
+      <div class="rw-row">
+        <span>A proper nap</span><span>A slow walk</span><span>An early night</span><span>A long lunch</span><span>A proper nap</span>
+      </div>
+      <div class="rw-row" data-big="true">
+        <span>Vectorai works.</span><span>Vectorai works.</span><span>Vectorai works.</span><span>Vectorai works.</span>
+      </div>
+      <div class="rw-row">
+        <span>Write the report</span><span>Tidy the mess</span><span>Fix the bug</span><span>Build a website</span><span>Write the report</span>
       </div>
     </section>
 
-    <!-- Scroll-Scrubbed Lime Kinetic Marquee (.rw) -->
-    <section class="rw" id="crew" aria-label="Capabilities">
-      <div class="rw-row rw-r1">
-        <span>Open a folder</span><span class="rw-pill">Vectorai</span>
-        <span>Say what you want</span><span class="rw-pill">Zig + Rust</span>
-        <span>Review every diff</span><span class="rw-pill">Undo any turn</span>
-        <span>Open a folder</span><span class="rw-pill">Vectorai</span>
-        <span>Say what you want</span><span class="rw-pill">Zig + Rust</span>
-      </div>
-      <div class="rw-row rw-r2">
-        <span>Local models</span><span class="rw-pill">MCP</span>
-        <span>Cloud providers</span><span class="rw-pill">Crew Relay</span>
-        <span>Built-in Terminal</span><span class="rw-pill">AGPL-3.0</span>
-        <span>Local models</span><span class="rw-pill">MCP</span>
-        <span>Cloud providers</span><span class="rw-pill">Crew Relay</span>
-      </div>
-    </section>
-
-    <!-- Orbiting AI Providers (.ob) -->
+    <!-- Orbiting AI Providers (.ob, 1:1 vo.uy) -->
     <section class="ob" id="models">
       <div class="wrap">
         <div class="ob-say">
           <h2>Use the AI you like</h2>
-          <p>Your files, history, and API keys stay on your computer. Connect OpenAI, Anthropic, Gemini, DeepSeek, Groq, Copilot, or run offline with Ollama and LM Studio.</p>
+          <p>Bring an account you already have, or run one on your own machine.</p>
         </div>
 
         <div class="orbit-stage" aria-label="Supported AI Providers">
@@ -267,42 +208,48 @@
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- Homepage FAQ (.hm-faq, 1:1 vo.uy) -->
     <section class="hm-faq">
       <div class="wrap faq-grid">
         <div class="faq-side">
           <h2>Good to know</h2>
-          <p>Answers about privacy, models, Crew, and Vectorai.</p>
         </div>
         <div class="faq-list">
           <details open>
-            <summary><span>Who builds and maintains Vectorai?</span><span class="faq-plus">+</span></summary>
-            <p>Vectorai is maintained by <a href="https://github.com/BKiran27" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Basavakiran (BKiran27)</a> at <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">BKiran27/Vectorai</a> under the open-source AGPL-3.0-or-later license.</p>
+            <summary><span>What is Vectorai?</span><span class="faq-plus">+</span></summary>
+            <p>A helper on your computer. You ask in plain words and it works in your apps and files.</p>
           </details>
           <details>
-            <summary><span>Where do my files and API keys stay?</span><span class="faq-plus">+</span></summary>
-            <p>Everything lives locally on your machine. Only what a prompt needs goes to the model provider you pick — or zero external network calls when running Ollama or LM Studio locally.</p>
+            <summary><span>Do I need to know how to code?</span><span class="faq-plus">+</span></summary>
+            <p>No. Ask the way you would ask a friend. If you do code, it works in your projects too.</p>
           </details>
           <details>
-            <summary><span>Can I undo changes the agent makes?</span><span class="faq-plus">+</span></summary>
-            <p>Yes. Vectorai tracks turn checkpoints and lets you inspect every changed line inside the Review panel before committing.</p>
+            <summary><span>Is my work private?</span><span class="faq-plus">+</span></summary>
+            <p>Your files stay on your computer. If you connect an online AI, it receives your request and the parts of your files it needs.</p>
           </details>
           <details>
-            <summary><span>How do I contact the maintainer?</span><span class="faq-plus">+</span></summary>
-            <p>Email <a href="mailto:basavakiran27@gmail.com" style="text-decoration:underline">basavakiran27@gmail.com</a> or open an issue on <a href="https://github.com/BKiran27/Vectorai/issues" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">GitHub</a>.</p>
+            <summary><span>What does it cost to run?</span><span class="faq-plus">+</span></summary>
+            <p>That depends on the AI you connect. One that runs on your own computer has no usage fee.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Closing Sky Scene (.fl) -->
-    <section class="fl">
-      <div class="fl-words wrap">
-        <h2>Ready when you are.</h2>
-        <p>Start building with Vectorai on macOS, Windows, or Linux.</p>
-        <a class="btn-pill" href="./download/">Download Vectorai</a>
-      </div>
-    </section>
+    <!-- Closing Scroll-Driven Flight & CTA (.fl-track + .fl, 1:1 vo.uy) -->
+    <div class="fl-track">
+      <section class="fl">
+        <div class="fl-phrase" data-is="on"><span>Say it</span></div>
+        <div class="fl-phrase" data-is="off"><span>Leave it</span></div>
+        <div class="fl-phrase" data-is="off"><span>Live a little</span></div>
+        <div class="fl-phrase" data-is="off"><span>It is done</span></div>
+        <div class="fl-end" data-is="off">
+          <h2>Enjoy the view.</h2>
+          <p>Start building with Vectorai on macOS, Windows, or Linux.</p>
+          <a class="btn-pill" href="./download/">Download Vectorai</a>
+        </div>
+        <div class="fl-fade" aria-hidden="true"></div>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">
@@ -329,16 +276,14 @@
         </div>
         <div>
           <h3>Explore</h3>
-          <a href="./docs/#models">Models &amp; Providers</a>
-          <a href="./docs/#crew">Crew Relay</a>
-          <a href="./docs/#glide">Glide &amp; Voice</a>
-          <a href="./docs/#tides">Tides &amp; Remote</a>
+          <a href="./docs/#models">Models</a>
+          <a href="./docs/#crew">Crew</a>
+          <a href="./docs/#glide">Glide</a>
         </div>
         <div>
           <h3>Developers</h3>
           <a href="./docs/#cli">Command line</a>
-          <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">BKiran27/Vectorai</a>
-          <a href="https://github.com/BKiran27" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+          <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/BKiran27/Vectorai/issues" target="_blank" rel="noopener noreferrer">Issues</a>
         </div>
         <div class="foot-note">
@@ -356,34 +301,5 @@
 
   <script src="./scripts/nav.js"></script>
   <script src="./scripts/motion.js"></script>
-  <script>
-    const wsViews = {
-      chat: {
-        main: "✓ Read src/core/config/settings_store.zig\n✓ Edited src/core/config/settings_store.zig (+5/-4)\n✓ Ran zig build test-vouy -Dtarget=x86_64-windows-gnu → passed",
-        rTitle: "Review · Unified Diff",
-        right: '<span style="color:#fb7185">- if (mode == .writable) {</span>\n<span style="color:#34d399">+ if (builtin.os.tag != .windows and mode == .writable) {</span>\n    durable_home.setPermissions(...)\n}'
-      },
-      crew: {
-        main: "[Scout] Mapped config store & Windows Io.Dir callers\n[Maker] Patched settings_store.zig + pgso_inflate.zig\n[Critic] Verified zero regressions in POSIX paths\n[Tester] zig build test-vouy → exit 0\n[Keeper] Baton saved to Memory · Final report ready",
-        rTitle: "Baton Relay · 1,200 char cap",
-        right: 'from: Tester → Keeper\ntrail: tests passed on x86_64-windows-gnu\nproblems: []\nfiles: ["settings_store.zig", "pgso_inflate.zig"]'
-      },
-      tools: {
-        main: "Active Side Panel Modules:\n• Browser Preview (localhost:5173 + Console capture)\n• Spreadsheet / CSV / XLSX / SQLite / JSONL Viewer\n• Whiteboard & SVG Design Editor\n• Checkpoints & One-Click Undo",
-        rTitle: "Checkpoints · Turn Undo",
-        right: '#12 Before edit: settings_store.zig\n#11 Before edit: pgso_inflate.zig\n[Restore Snapshot]'
-      }
-    };
-    document.querySelectorAll(".ws-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".ws-tab").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
-        const v = wsViews[btn.dataset.ws];
-        if (!v) return;
-        document.getElementById("ws-main-code").textContent = v.main;
-        document.getElementById("ws-right-title").textContent = v.rTitle;
-        document.getElementById("ws-right-code").innerHTML = v.right;
-      });
-    });
-  </script>
 </body>
 </html>
