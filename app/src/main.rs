@@ -395,7 +395,7 @@ fn open_main(cx: &mut App) {
             }),
             window_min_size: Some(size(px(820.), px(540.))),
             window_decorations: if cfg!(target_os = "linux") { Some(gpui::WindowDecorations::Client) } else { None },
-            app_id: Some("uy.vo.app".into()),
+            app_id: Some("dev.vectorai.app".into()),
             window_background: theme::window_background(),
             ..Default::default()
         },

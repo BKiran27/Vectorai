@@ -39,14 +39,19 @@ jobs:
         run: |
           set -e
           D=AppDir
-          mkdir -p $D/usr/bin $D/usr/share/icons/hicolor/512x512/apps
+          mkdir -p $D/usr/bin
           cp app/target/release/vouy-app $D/usr/bin/vectorai
           mkdir -p $D/usr/share/doc/vectorai
           cp LICENSE LICENSES/*.txt app/assets/licenses/*.txt $D/usr/share/doc/vectorai/
           node scripts/check-release.mjs "$D"
-          cp app/assets/icon/vouy-full.png $D/vectorai.png
-          cp app/assets/icon/vouy-full.png $D/usr/share/icons/hicolor/512x512/apps/vectorai.png
-          printf '[Desktop Entry]\nType=Application\nName=Vector AI\nExec=vectorai\nIcon=vectorai\nCategories=Development;\nTerminal=false\nStartupWMClass=dev.vectorai.app\n' > $D/dev.vectorai.app.desktop
+          for s in 16 32 48 128 256 512; do
+            mkdir -p "$D/usr/share/icons/hicolor/${s}x${s}/apps"
+            cp "assets/branding/linux/vectorai-${s}.png" "$D/usr/share/icons/hicolor/${s}x${s}/apps/vectorai.png"
+          done
+          cp assets/branding/linux/vectorai-512.png $D/vectorai.png
+          cp assets/branding/linux/vectorai-512.png $D/.DirIcon
+          cp assets/branding/linux/dev.vectorai.app.desktop $D/dev.vectorai.app.desktop
+          python3 scripts/validate-branding.py --linux-appdir "$D"
           cat > "$D/AppRun" <<'EOF'
           #!/bin/sh
           HERE="$(dirname "$(readlink -f "$0")")"
@@ -104,6 +109,8 @@ jobs:
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" app\installer\vouy.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (!(Test-Path "app/dist/VectoraiSetup.exe")) { throw "Missing installer app/dist/VectoraiSetup.exe" }
+          python scripts/validate-branding.py --windows-exe app/dist/Vectorai.exe --windows-installer app/dist/VectoraiSetup.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Build CLI
         shell: pwsh
         run: |
@@ -130,8 +137,9 @@ jobs:
       - name: Build bundle
         run: |
           bash app/bundle.sh
-          codesign --verify --deep --strict app/dist/Vouy.app
-          node scripts/check-release.mjs app/dist/Vouy.app
+          codesign --verify --deep --strict app/dist/Vectorai.app
+          node scripts/check-release.mjs app/dist/Vectorai.app
+          python3 scripts/validate-branding.py --macos-app app/dist/Vectorai.app
       - name: Package DMG
         run: |
           set -euo pipefail
@@ -139,7 +147,8 @@ jobs:
           DMG_SRC="$(mktemp -d)"
           DMG_RW="$(mktemp -u).dmg"
           trap 'rm -rf "$DMG_SRC" "$DMG_RW"' EXIT
-          ditto --norsrc --noextattr --noacl app/dist/Vouy.app "$DMG_SRC/Vectorai.app"
+          ditto --norsrc --noextattr --noacl app/dist/Vectorai.app "$DMG_SRC/Vectorai.app"
+          ln -s /Applications "$DMG_SRC/Applications"
           SRC_MB="$(du -sm "$DMG_SRC" | awk '{print $1}')"
           DMG_MB="$((SRC_MB + 150))"
           for attempt in 1 2 3; do

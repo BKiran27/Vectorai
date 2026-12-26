@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Vectorai
+Comment=Native AI desktop development environment
+Exec=vectorai
+Icon=vectorai
+Categories=Development;
+Terminal=false
+StartupWMClass=dev.vectorai.app

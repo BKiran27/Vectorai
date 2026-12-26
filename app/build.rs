@@ -58,14 +58,18 @@ fn main() {
             #[cfg(windows)]
             {
                 println!("cargo:rerun-if-changed=windows_acl.c");
+                println!("cargo:rerun-if-changed=assets/icon/vouy.ico");
+                println!("cargo:rerun-if-changed=../assets/branding/windows/vectorai.ico");
                 cc::Build::new().file("windows_acl.c").compile("vouy_acl");
                 let mut res = winresource::WindowsResource::new();
-                res.set_icon(&manifest.join("assets/icon/vouy.ico").display().to_string());
+                let brand_ico = root.join("assets/branding/windows/vectorai.ico");
+                let ico_path = if brand_ico.exists() { brand_ico } else { manifest.join("assets/icon/vouy.ico") };
+                res.set_icon(&ico_path.display().to_string());
                 res.set("ProductName", "Vectorai");
                 res.set("FileDescription", "Vectorai");
                 res.set("CompanyName", "Vectorai (based on Vouy by Woozlit)");
                 if let Err(e) = res.compile() {
-                    println!("cargo:warning=could not embed the Windows icon: {e}");
+                    panic!("could not embed the Windows icon from {}: {e}", ico_path.display());
                 }
             }
             for lib in ["ws2_32", "advapi32", "kernel32", "ntdll", "userenv", "crypt32", "bcrypt", "ole32", "shell32", "user32", "gdi32", "oleaut32", "dwmapi", "shcore"] {

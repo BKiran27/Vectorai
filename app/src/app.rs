@@ -599,7 +599,7 @@ impl VouyApp {
             nav_back: vec![],
             nav_fwd: vec![],
             nav_lock: false,
-            engine_error: crate::crash::unseen().map(|_| crate::i18n::tr("Vouy quit unexpectedly last time. The report is in Settings, About.")),
+            engine_error: crate::crash::unseen().map(|_| crate::i18n::tr("Vectorai quit unexpectedly last time. The report is in Settings, About.")),
             err_timer: None,
             awake: None,
             scroll,

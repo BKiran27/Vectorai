@@ -19,6 +19,7 @@ WizardStyle=modern
 WizardSizePercent=100
 OutputDir=..\dist
 OutputBaseFilename=VectoraiSetup
+SetupIconFile=..\..\assets\branding\windows\vectorai.ico
 Compression=lzma2
 SolidCompression=yes
 PrivilegesRequired=lowest
@@ -32,8 +33,8 @@ Source: "..\assets\licenses\*.txt"; DestDir: "{app}\licenses"; Flags: ignorevers
 Source: "..\target\release\vouy-app.exe"; DestDir: "{app}"; DestName: "Vectorai.exe"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Vectorai"; Filename: "{app}\Vectorai.exe"
-Name: "{autodesktop}\Vectorai"; Filename: "{app}\Vectorai.exe"
+Name: "{autoprograms}\Vectorai"; Filename: "{app}\Vectorai.exe"; IconFilename: "{app}\Vectorai.exe"
+Name: "{autodesktop}\Vectorai"; Filename: "{app}\Vectorai.exe"; IconFilename: "{app}\Vectorai.exe"
 
 [Run]
 Filename: "{app}\Vectorai.exe"; Description: "Open Vectorai"; Flags: nowait postinstall
