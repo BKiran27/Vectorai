@@ -466,7 +466,7 @@ impl AttentionState {
             .gap(px(10.))
             .pb(px(56.))
             .child(
-                crate::sprite::sprite("attn-vouy", "vouy-idle", 150.).still(),
+                crate::ui::logo(88.),
             )
             .child(
                 div()
@@ -918,7 +918,7 @@ impl AttentionState {
                 .justify_center()
                 .gap(px(10.))
                 .pb(px(56.))
-                .child(crate::sprite::sprite("attn-vouy", "vouy-idle", 150.).still())
+                .child(crate::ui::logo(88.))
                 .child(
                     div()
                         .text_size(px(14.5))

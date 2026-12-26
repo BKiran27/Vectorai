@@ -513,17 +513,17 @@ impl VouyApp {
         let (sx, sw) = (w * 0.79, w * 0.38);
         let stage = match step {
             CONNECT if staged => {
-                let s = (sw * 1.12).min(h * 0.68);
-                Some(standing("ob-buddy", if connected { "vouy-happy" } else { "vouy-idle" }, sx, ground, s, false).into_any_element())
+                let s = (sw * 0.42).clamp(96., 144.);
+                Some(div().absolute().left(px(sx - s / 2.)).top(px(ground - s - 20.)).child(crate::ui::logo(s)).into_any_element())
             }
             LOOK if staged => {
                 let (mw, mh) = (sw * 0.92, (h * 0.40).min(sw * 0.72));
-                let s = mh * 0.86;
+                let s = 56.;
                 Some(
                     div()
                         .absolute()
                         .inset_0()
-                        .child(standing("ob-buddy", "vouy-idle", sx, ground - mh + s * 0.14, s, false))
+                        .child(div().absolute().left(px(sx - s / 2.)).top(px(ground - mh - s - 12.)).child(crate::ui::logo(s)))
                         .child(div().absolute().left(px(sx - mw / 2.)).top(px(ground - mh)).child(self.preview_card(mw, mh, cx)))
                         .into_any_element(),
                 )
@@ -610,16 +610,11 @@ impl VouyApp {
         let ground = h * GROUND;
         let mut cast = div().absolute().inset_0();
         if done {
-            // The whole crew came along.
-            let s = (w * 0.24).min(h * 0.40);
-            for (i, who) in ["scout", "writer", "tester", "maker", "critic", "keeper"].into_iter().enumerate() {
-                let x = [0.10, 0.90, 0.215, 0.785, 0.33, 0.67][i];
-                cast = cast.child(standing(format!("ob-end-{who}"), format!("{who}-idle"), w * x, ground - h * [0.03, 0.03, 0.015, 0.015, 0., 0.][i], s * [0.88, 0.88, 0.94, 0.94, 1., 1.][i], true));
-            }
-            cast = cast.child(standing("ob-vouy", "vouy-happy", w / 2., ground + h * 0.03, (h * 0.56).min(w * 0.36), false));
+            let s = 112.;
+            cast = cast.child(div().absolute().left(px((w - s) / 2.)).top(px(ground - s - 24.)).child(crate::ui::logo(s)));
         } else {
-            let s = (h * 0.70).min(w * 0.50);
-            cast = cast.child(div().absolute().left(px((w - s) / 2.)).top(px(h * 0.90 - s * FEET)).child(sprite("ob-vouy", "vouy-wave", s).once_then("vouy-idle")));
+            let s = (h * 0.22).clamp(96., 136.);
+            cast = cast.child(div().absolute().left(px((w - s) / 2.)).top(px(h * 0.52)).child(crate::ui::logo(s)));
         }
         let backdrop = self.render_dither_backdrop(w, h, (px(0.), px(0.)), cx);
         let page = Theme::get(cx).canvas.alpha(1.);

@@ -15,13 +15,23 @@ pub fn icon(name: &str, size: f32, color: Hsla) -> Svg {
     svg().path(SharedString::from(format!("icons/{name}.svg"))).size(px(size)).flex_none().text_color(color)
 }
 
-pub fn wordmark(height: f32, color: Hsla) -> Svg {
-    svg().path("icons/wordmark.svg").w(px(height * 394. / 104.)).h(px(height)).flex_none().text_color(color)
+pub fn logo(size: f32) -> gpui::Img {
+    gpui::img("icon/vouy-full.png").size(px(size)).flex_none().rounded(px(size * 0.25))
 }
 
-/// The in-app Vouy logo. The blue tile is only for the system app icon.
-pub fn mark(width: f32, color: Hsla) -> Svg {
-    svg().path("icons/mark.svg").w(px(width)).h(px(width * 42. / 80.)).flex_none().text_color(color)
+pub fn wordmark(height: f32, color: Hsla) -> gpui::Div {
+    div()
+        .text_size(px(height))
+        .font_weight(FontWeight::BOLD)
+        .line_height(px(height * 1.15))
+        .text_color(color)
+        .flex_none()
+        .child("Vectorai")
+}
+
+/// The official Vectorai logo (matching site/assets/logo.svg).
+pub fn mark(width: f32, _color: Hsla) -> gpui::Img {
+    logo(width)
 }
 
 pub fn spinner(id: impl Into<ElementId>, size: f32, color: Hsla) -> impl IntoElement {

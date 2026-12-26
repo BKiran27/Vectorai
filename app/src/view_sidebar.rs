@@ -701,8 +701,9 @@ impl VouyApp {
                     .items_center()
                     .px(px(10.))
                     .map(crate::ui::window_drag)
-                    .when(cfg!(windows), |d| d.child(crate::ui::mark(28., t.text).ml(px(4.))))
-                    .when(cfg!(target_os = "linux"), |d| d.child(div().pl(px(6.)).child(crate::ui::wordmark(13., t.text))))
+                    .when(cfg!(windows) || cfg!(target_os = "linux"), |d| {
+                        d.child(crate::ui::logo(24.).ml(px(4.))).child(crate::ui::wordmark(14., t.text).ml(px(8.)))
+                    })
                     .child(div().flex_1().h_full().map(crate::ui::titlebar_space))
                     .child(self.nav_arrows(cx))
                     .when(self.crew.open, |d| {

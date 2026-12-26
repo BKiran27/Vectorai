@@ -1226,7 +1226,7 @@ impl VouyApp {
                 .flex()
                 .items_center()
                 .gap(px(10.))
-                .child(crate::wardrobe::home(36.))
+                .child(crate::ui::logo(32.))
                 .child(
                     self.row(
                         "Companion on the home screen",
@@ -2242,15 +2242,15 @@ impl VouyApp {
                 .flex_col()
                 .items_center()
                 .gap(px(18.))
-                .child(crate::ui::mark(112., t.text))
-                .child(crate::ui::wordmark(34., t.text))
-                .child(div().text_size(px(13.5)).text_color(t.muted).child(crate::tf!("by {company}", company = "Woozlit")))
+                .child(crate::ui::logo(88.))
+                .child(crate::ui::wordmark(28., t.text))
+                .child(div().text_size(px(13.5)).text_color(t.muted).child(crate::tf!("by {company}", company = "Basavakiran (BKiran27)")))
                 .child(div().text_size(px(12.)).text_color(t.faint).child(crate::tf!("Version {version}", version = env!("CARGO_PKG_VERSION"))))
                 .into_any_element(),
             div().h(px(28.)).into_any_element(),
             self.group("Updates", vec![self.update_row(cx), {
                 let on = crate::update::auto();
-                self.row(tr("Check for updates when Vouy opens"), Some(tr("Vouy asks vo.uy/agents for the newest version. Nothing about you is sent.")), toggle("auto-update", on, cx).on_click(cx.listener(move |_, _, _, cx| {
+                self.row(tr("Check for updates when Vectorai opens"), Some(tr("Vectorai checks GitHub Releases for the newest version. Nothing about you is sent.")), toggle("auto-update", on, cx).on_click(cx.listener(move |_, _, _, cx| {
                     let _ = crate::db::set_pref("auto_update", serde_json::json!(!on));
                     cx.notify();
                 })).into_any_element(), cx).into_any_element()

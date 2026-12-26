@@ -128,7 +128,7 @@ impl VouyApp {
                         .flex_col()
                         .items_center()
                         .gap(px(10.))
-                        .when(!short && crate::wardrobe::home_shown(), |d| d.child(crate::wardrobe::home(250.)))
+                        .when(!short, |d| d.child(crate::ui::logo(88.).mb(px(8.))))
                         .child(div().text_center().text_size(px(44.)).line_height(px(56.)).child(greeting_type(tr("What shall we make?"), t.text)))
                         .child(
                             div().pt(px(18.)).w_full().flex().gap(px(10.)).children([
@@ -206,7 +206,7 @@ impl VouyApp {
                     .child(div().flex().items_end().px(px(if short {0.} else {12.})).gap(px(12.))
                         .when(show_title, |d| d.child(hero))
                         .when(!show_title, |d| d.child(spacer()))
-                        .when(!short && crate::wardrobe::home_shown(), |d| d.child(crate::wardrobe::home(150.).ml(px(-40.)).mr(px(-14.)).mb(px(-38.)))))
+                        .when(!short, |d| d.child(crate::ui::logo(56.).ml(px(4.)).mb(px(4.)))))
                     .child(self.render_composer(cx))
                     .when(!suggestions.is_empty(), |d| {
                         d.child(div().flex().flex_col().gap(px(2.)).px(px(4.))
