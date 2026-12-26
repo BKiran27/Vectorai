@@ -114,7 +114,7 @@ pub fn tr(key: &str) -> String {
         .and_then(|s| s.map.get(key).cloned())
         .filter(|v| !key.contains(APP_NAME) || v.contains(APP_NAME))
         .unwrap_or_else(|| key.to_string());
-    raw.replace("Vouy", "Vector AI")
+    raw.replace("Vouy", "Vectorai")
 }
 
 pub fn format(key: &str, args: &[(&str, String)]) -> String {

@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>About | Vector</title>
-  <meta name="description" content="About Vector — an open-source AI desktop coding agent maintained by Basavakiran (BKiran27)." />
+  <title>About | Vectorai</title>
+  <meta name="description" content="About Vectorai — an open-source AI desktop coding agent maintained by Basavakiran (BKiran27)." />
   <meta name="author" content="Basavakiran (BKiran27)" />
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
-  <link rel="stylesheet" href="../styles/vectorai.css?v=3" />
+  <link rel="stylesheet" href="../styles/vectorai.css?v=6" />
   <style>
-    .ab-band{display:block;width:100%;height:auto;aspect-ratio:3;border-radius:clamp(12px,2vw,32px);object-fit:cover}
-    .ab-row{display:grid;grid-template-columns:1fr 1.05fr;gap:28px 6vw;padding-top:clamp(56px,8vw,120px)}
-    .ab-row h2,.ab-wall h2{margin:0;font-size:clamp(34px,4.4vw,68px);font-weight:660;line-height:1;letter-spacing:-.055em}
+    .ab-hero-card{border-radius:clamp(16px,2.4vw,30px);background:#0a0a0a;color:#fff;padding:clamp(28px,4.5vw,60px);display:grid;grid-template-columns:auto 1fr;gap:24px 36px;align-items:center}
+    .ab-hero-card h2{margin:0;font-size:clamp(26px,3.2vw,44px);font-weight:660;letter-spacing:-.045em;line-height:1.05}
+    .ab-hero-card p{margin:10px 0 0;color:#b4b4b8;max-width:52ch;font-size:clamp(15.5px,1.4vw,18.5px)}
+    .ab-row{display:grid;grid-template-columns:1fr 1.05fr;gap:28px 6vw;padding-top:clamp(56px,8vw,110px)}
+    .ab-row h2,.ab-crew h2{margin:0;font-size:clamp(34px,4.4vw,68px);font-weight:660;line-height:1;letter-spacing:-.055em}
     .ab-text p{margin:0 0 18px;max-width:46ch;color:var(--body);font-size:clamp(17px,1.4vw,22px);line-height:1.45;letter-spacing:-.025em}
     .ab-text p.big{color:#0a0a0a;font-size:clamp(26px,2.5vw,40px);font-weight:600;line-height:1.1;letter-spacing:-.045em}
     .ab-list{display:grid;gap:8px}
@@ -19,22 +21,18 @@
     a.ab-tile:hover{background:#dfe3ff}
     .ab-tile b{display:block;font-size:clamp(19px,1.7vw,24px);font-weight:620;letter-spacing:-.04em}
     .ab-tile span span{display:block;margin-top:4px;color:var(--muted);font-size:15px}
-    .ab-wall{padding-block:clamp(64px,8vw,130px);overflow-x:clip}
-    .ab-posters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
-    .ab-posters button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:18px;overflow:hidden}
-    .ab-posters img{display:block;width:100%;height:auto;aspect-ratio:.8;transition:transform .45s var(--out)}
-    .ab-posters button:hover img{transform:scale(1.035)}
-    .ab-view{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgb(8 9 13 / .94);cursor:zoom-out}
-    .ab-view[open]{display:grid;place-items:center}
-    .ab-view img{max-width:92vw;max-height:88dvh;border-radius:22px}
-    .ab-view button{position:absolute;top:18px;right:18px;height:42px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#0a0a0a;font-weight:600;cursor:pointer}
-    @media (max-width:740px){.ab-row{grid-template-columns:1fr}.ab-posters{grid-template-columns:1fr 1fr}}
+    .ab-crew{padding-block:clamp(64px,8vw,110px)}
+    .ab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+    .ab-card{border-radius:22px;background:var(--mist);padding:22px}
+    .ab-card b{display:block;font-size:19px;letter-spacing:-.03em}
+    .ab-card p{margin:8px 0 0;color:var(--body);font-size:15px;line-height:1.5}
+    @media (max-width:740px){.ab-hero-card,.ab-row,.ab-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
   <header class="nav" data-open="false" data-solid="true" data-tone="light">
     <div class="nav-inner">
-      <a class="mark" href="../" aria-label="Vector"><span class="mark-badge"><img src="../assets/logo.svg" alt="" /></span><span>Vector</span></a>
+      <a class="mark" href="../" aria-label="Vectorai"><span class="mark-badge"><img src="../assets/logo.svg" alt="" /></span><span>Vectorai</span></a>
       <div class="nav-right">
         <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-open="false"><span></span><span></span></button>
       </div>
@@ -54,19 +52,25 @@
   <main>
     <section class="page-top">
       <div class="wrap">
-        <h1>About Vector</h1>
-        <p>Vector is an open-source AI desktop agent for building apps, launching sites, and getting everyday engineering work done on macOS, Windows, and Linux.</p>
+        <h1>About Vectorai</h1>
+        <p>Vectorai is an open-source AI desktop agent for building apps, launching sites, and getting everyday engineering work done on macOS, Windows, and Linux.</p>
       </div>
     </section>
 
     <section class="wrap">
-      <img class="ab-band" src="../web/about/band.webp" alt="Vector companion moods" width="2000" height="667" />
+      <div class="ab-hero-card">
+        <img src="../assets/logo.svg" alt="Vectorai logo" width="84" height="84" style="border-radius:20px" />
+        <div>
+          <h2>Native Zig core + Rust GPUI desktop workspace.</h2>
+          <p>Built for speed, transparency, and full local control — inspect every diff, roll back any turn, and run with cloud or local AI models.</p>
+        </div>
+      </div>
 
       <div class="ab-row">
         <h2>Our mission</h2>
         <div class="ab-text">
           <p class="big">Give developers their time back.</p>
-          <p>Every project comes with small jobs and deep debugging loops that eat the day. Tell Vector what you need and it does the work on your computer, then shows you what changed.</p>
+          <p>Every project comes with small jobs and deep debugging loops that eat the day. Tell Vectorai what you need and it does the work on your computer, then shows you what changed.</p>
           <p>You choose the model it runs on and what it is allowed to touch.</p>
         </div>
       </div>
@@ -74,7 +78,7 @@
       <div class="ab-row">
         <h2>The team</h2>
         <div class="ab-list">
-          <a class="ab-tile" href="https://github.com/BKiran27" target="_blank" rel="noopener noreferrer"><span><b>Basavakiran (BKiran27)</b><span>Creator &amp; Maintainer of Vector</span></span></a>
+          <a class="ab-tile" href="https://github.com/BKiran27" target="_blank" rel="noopener noreferrer"><span><b>Basavakiran (BKiran27)</b><span>Creator &amp; Maintainer of Vectorai</span></span></a>
           <a class="ab-tile" href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer"><span><b>BKiran27 / Vectorai</b><span>Source code, releases, and issue tracker on GitHub</span></span></a>
           <a class="ab-tile" href="../licenses/"><span><b>Open Source Licenses</b><span>AGPL-3.0-or-later and third-party font/icon notices</span></span></a>
         </div>
@@ -89,52 +93,33 @@
       </div>
     </section>
 
-    <section class="ab-wall">
+    <section class="ab-crew">
       <div class="wrap">
-        <h2>Posters</h2>
-        <div class="ab-posters">
-          <button type="button" data-full="../web/about/morning-large.webp"><img src="../web/about/morning.webp" alt="Good morning poster" loading="lazy" /></button>
-          <button type="button" data-full="../web/about/has-your-back-large.webp"><img src="../web/about/has-your-back.webp" alt="It has your back poster" loading="lazy" /></button>
-          <button type="button" data-full="../web/about/too-easy-large.webp"><img src="../web/about/too-easy.webp" alt="Too easy poster" loading="lazy" /></button>
-          <button type="button" data-full="../web/about/big-week-large.webp"><img src="../web/about/big-week.webp" alt="Big week poster" loading="lazy" /></button>
-          <button type="button" data-full="../web/about/on-it-large.webp"><img src="../web/about/on-it.webp" alt="On it poster" loading="lazy" /></button>
-          <button type="button" data-full="../web/about/in-the-zone-large.webp"><img src="../web/about/in-the-zone.webp" alt="In the zone poster" loading="lazy" /></button>
-          <button type="button" data-full="../web/about/hello-you-large.webp"><img src="../web/about/hello-you.webp" alt="Hello poster" loading="lazy" /></button>
-          <button type="button" data-full="../web/about/sleep-in-large.webp"><img src="../web/about/sleep-in.webp" alt="Sleep in poster" loading="lazy" /></button>
+        <h2>Meet the Crew</h2>
+        <div class="ab-grid">
+          <div class="ab-card"><b>Scout</b><p>Maps repository files, requirements, and existing architecture before changes begin.</p></div>
+          <div class="ab-card"><b>Maker</b><p>Implements features and edits code cleanly across files with checkpoint tracking.</p></div>
+          <div class="ab-card"><b>Critic</b><p>Reviews diffs, security boundaries, and architecture quality as a read-only reviewer.</p></div>
+          <div class="ab-card"><b>Tester</b><p>Runs builds and test suites to verify behavior and catch regressions.</p></div>
+          <div class="ab-card"><b>Writer</b><p>Produces clear documentation, summaries, and implementation notes.</p></div>
+          <div class="ab-card"><b>Keeper</b><p>Coordinates baton handoffs, tracks progress, and persists project memory.</p></div>
         </div>
       </div>
     </section>
-
-    <dialog class="ab-view" id="poster-dialog">
-      <button type="button" id="poster-close">Close</button>
-      <img id="poster-img" src="" alt="Poster preview" />
-    </dialog>
   </main>
 
   <footer class="footer">
     <div class="foot-wrap">
       <div class="foot-grid">
-        <div><h3>Vector</h3><a href="../">Home</a><a href="../download/">Download</a><a href="../docs/">Wiki</a><a href="../about/">About</a><a href="../sponsors/">Sponsors</a><a href="mailto:basavakiran27@gmail.com">basavakiran27@gmail.com</a></div>
+        <div><h3>Vectorai</h3><a href="../">Home</a><a href="../download/">Download</a><a href="../docs/">Wiki</a><a href="../about/">About</a><a href="../sponsors/">Sponsors</a><a href="mailto:basavakiran27@gmail.com">basavakiran27@gmail.com</a></div>
         <div><h3>Explore</h3><a href="../docs/#models">Models &amp; Providers</a><a href="../docs/#crew">Crew Relay</a><a href="../docs/#glide">Glide &amp; Voice</a></div>
         <div><h3>Developers</h3><a href="../docs/#cli">Command line</a><a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">BKiran27/Vectorai</a><a href="https://github.com/BKiran27" target="_blank" rel="noopener noreferrer">GitHub Profile</a></div>
         <div class="foot-note"><h3>Legal</h3><a href="../licenses/">Licenses &amp; Notices</a><p>© 2026 Basavakiran (BKiran27)<br />Open Source · AGPL-3.0-or-later</p></div>
       </div>
-      <div class="foot-wordmark" aria-label="Vector"><span>V</span><span>E</span><span>C</span><span>T</span><span>O</span><span>R</span></div>
+      <div class="foot-wordmark" aria-label="Vectorai"><span>V</span><span>E</span><span>C</span><span>T</span><span>O</span><span>R</span><span>A</span><span>I</span></div>
     </div>
   </footer>
 
   <script src="../scripts/nav.js"></script>
-  <script>
-    const dlg = document.getElementById("poster-dialog");
-    const dlgImg = document.getElementById("poster-img");
-    document.querySelectorAll(".ab-posters button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        dlgImg.src = btn.dataset.full;
-        dlg.showModal();
-      });
-    });
-    document.getElementById("poster-close")?.addEventListener("click", () => dlg.close());
-    dlg?.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-  </script>
 </body>
 </html>

@@ -3,34 +3,34 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vector | AI desktop agent for macOS, Windows and Linux</title>
-  <meta name="description" content="Vector is an AI desktop agent built by Basavakiran for building apps, launching sites, and getting everyday work done on macOS, Windows, and Linux." />
+  <title>Vectorai | AI desktop agent for macOS, Windows and Linux</title>
+  <meta name="description" content="Vectorai is an open-source AI desktop coding agent built by Basavakiran for building apps, shipping websites, and automating engineering workflows." />
   <meta name="author" content="Basavakiran (BKiran27)" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Vector" />
-  <meta property="og:title" content="Vector | AI desktop agent for macOS, Windows and Linux" />
-  <meta property="og:description" content="Open a folder, say what you want, and watch Vector read, edit, test, and show you every diff before you commit." />
+  <meta property="og:site_name" content="Vectorai" />
+  <meta property="og:title" content="Vectorai | AI desktop agent for macOS, Windows and Linux" />
+  <meta property="og:description" content="Open a folder, say what you want, and watch Vectorai read, edit, test, and show you every diff before you commit." />
   <meta property="og:image" content="./og.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
-  <link rel="stylesheet" href="./styles/vectorai.css?v=3" />
+  <link rel="stylesheet" href="./styles/vectorai.css?v=6" />
 </head>
 <body>
   <!-- Splash Loader -->
   <div class="ld" aria-hidden="true">
     <div class="ld-face">
       <span class="ld-badge"><img src="./assets/logo.svg" alt="" /></span>
-      <span>Vector</span>
+      <span>Vectorai</span>
     </div>
   </div>
 
   <header class="nav" data-open="false" data-solid="false" data-tone="light">
     <div class="nav-inner">
-      <a class="mark" href="./" aria-label="Vector">
+      <a class="mark" href="./" aria-label="Vectorai">
         <span class="mark-badge" aria-hidden="true"><img src="./assets/logo.svg" alt="" /></span>
-        <span>Vector</span>
+        <span>Vectorai</span>
       </a>
       <div class="nav-right">
-        <label for="lang-select" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">Language</label>
+        <label for="lang-select" style="position:absolute;width:1px;height:1px;overflow:hidden">Language</label>
         <select id="lang-select" class="lang-pill" aria-label="Language">
           <option value="en">English</option>
           <option value="es">Español</option>
@@ -75,16 +75,17 @@
         <!-- Beat 0: Hero -->
         <div class="jr-hello">
           <h1>One AI agent for everything you build.</h1>
-          <p>Open a folder, say what you want, and watch Vector read, edit, test, and show you what changed.</p>
-          <div>
-            <a class="btn-pill" href="./download/">Download</a>
+          <p>Open a folder, say what you want, and watch Vectorai read, edit, test, and show you what changed.</p>
+          <div class="jr-actions">
+            <a class="btn-pill" href="./download/">Download Vectorai</a>
+            <a class="btn-pill ghost" href="#workspace">Explore Features</a>
           </div>
         </div>
 
         <!-- Beats 1..6 -->
         <div class="jr-say" data-is="off">
           <h2>Build a website</h2>
-          <p>Say what you want. Vector reads your project, edits the files, previews localhost, and shows you every diff.</p>
+          <p>Say what you want. Vectorai reads your project, edits the files, previews localhost, and shows you every diff.</p>
         </div>
         <div class="jr-say" data-is="off">
           <h2>Tidy the mess</h2>
@@ -107,6 +108,16 @@
           <p>Scout, Maker, Critic, Tester, Writer, and Keeper pass a compact baton from plan to verified code.</p>
         </div>
 
+        <!-- Hero Desktop Preview Card -->
+        <div class="jr-hero-preview" aria-hidden="true">
+          <div class="jr-hero-preview-top">
+            <span>Vectorai Desktop · Zig 0.17.1 + Rust GPUI</span>
+            <span style="color:#b5e36b">Ready</span>
+          </div>
+          <div class="jr-hero-preview-cmd">&gt; "Audit auth middleware, add unit tests, and verify diff"
+✓ Scout mapped 4 files · Maker patched auth.zig · Tester passed (14/14)</div>
+        </div>
+
         <!-- Scattering Display Letters -->
         <div class="jr-word" aria-hidden="true">
           <span class="l l1">V</span>
@@ -115,6 +126,8 @@
           <span class="l l4">T</span>
           <span class="l l5">O</span>
           <span class="l l6">R</span>
+          <span class="l l7">A</span>
+          <span class="l l8">I</span>
         </div>
 
         <!-- 6 Crew Badges on Horizon -->
@@ -127,18 +140,17 @@
           <div class="mate" style="--w:0.40s"><span class="mate-dot" style="background:#14b8a6"></span>Keeper</div>
         </div>
 
-        <img class="jr-buddy" src="./assets/companion-wave.webp" alt="Vector desktop companion" width="400" height="280" />
         <div class="land-front" aria-hidden="true"></div>
         <div class="jr-out" aria-hidden="true"></div>
       </section>
     </div>
 
     <!-- Interactive Workspace Showcase (.ws-band) -->
-    <section class="ws-band">
+    <section class="ws-band" id="workspace">
       <div class="wrap">
         <div class="ws-head">
           <div>
-            <h2>See inside Vector</h2>
+            <h2>See inside Vectorai</h2>
             <p class="section-lead">Chat, Crew baton handoffs, unified diffs, undo checkpoints, and terminal — side by side.</p>
           </div>
           <div class="ws-tabs" role="tablist" aria-label="Workspace Preview">
@@ -151,7 +163,7 @@
         <div class="ws-frame">
           <div class="ws-top">
             <div class="ws-dots"><span></span><span></span><span></span></div>
-            <span>Vector · vectorai / main</span>
+            <span>Vectorai · vectorai / main</span>
             <span class="mono" style="color:#b5e36b">Review · 2 files</span>
           </div>
           <div class="ws-grid">
@@ -173,10 +185,10 @@
                 </div>
                 <div class="ws-code" id="ws-main-code">✓ Read src/core/config/settings_store.zig
 ✓ Edited src/core/config/settings_store.zig (+5/-4)
-✓ Ran zig build test -Dtarget=x86_64-windows-gnu → passed</div>
+✓ Ran zig build test-vouy -Dtarget=x86_64-windows-gnu → passed</div>
               </div>
               <div class="ws-composer">
-                <span>Ask Vector to read, edit, test, or review…</span>
+                <span>Ask Vectorai to read, edit, test, or review…</span>
                 <span class="ws-send">↑</span>
               </div>
             </div>
@@ -194,12 +206,12 @@
     </section>
 
     <!-- Scroll-Scrubbed Lime Kinetic Marquee (.rw) -->
-    <section class="rw" aria-label="Capabilities">
+    <section class="rw" id="crew" aria-label="Capabilities">
       <div class="rw-row rw-r1">
-        <span>Open a folder</span><span class="rw-pill">Vector</span>
+        <span>Open a folder</span><span class="rw-pill">Vectorai</span>
         <span>Say what you want</span><span class="rw-pill">Zig + Rust</span>
         <span>Review every diff</span><span class="rw-pill">Undo any turn</span>
-        <span>Open a folder</span><span class="rw-pill">Vector</span>
+        <span>Open a folder</span><span class="rw-pill">Vectorai</span>
         <span>Say what you want</span><span class="rw-pill">Zig + Rust</span>
       </div>
       <div class="rw-row rw-r2">
@@ -212,7 +224,7 @@
     </section>
 
     <!-- Orbiting AI Providers (.ob) -->
-    <section class="ob">
+    <section class="ob" id="models">
       <div class="wrap">
         <div class="ob-say">
           <h2>Use the AI you like</h2>
@@ -221,51 +233,51 @@
 
         <div class="orbit-stage" aria-label="Supported AI Providers">
           <div class="orbit-core">
-            <img src="./assets/companion-still.webp" alt="Vector core" />
+            <img src="./assets/logo.svg" alt="Vectorai logo" />
           </div>
           <div class="orbit-ring r1">
-            <div class="orbit-node" style="transform:rotate(0deg) translate(156px) rotate(0deg)"><img src="./assets/providers/openai.svg" alt="OpenAI" /><span>OpenAI</span></div>
-            <div class="orbit-node" style="transform:rotate(60deg) translate(156px) rotate(-60deg)"><img src="./assets/providers/claude.svg" alt="Claude" /><span>Anthropic Claude</span></div>
-            <div class="orbit-node" style="transform:rotate(120deg) translate(156px) rotate(-120deg)"><img src="./assets/providers/gemini.svg" alt="Gemini" /><span>Google Gemini</span></div>
-            <div class="orbit-node" style="transform:rotate(180deg) translate(156px) rotate(-180deg)"><img src="./assets/providers/deepseek.svg" alt="DeepSeek" /><span>DeepSeek</span></div>
-            <div class="orbit-node" style="transform:rotate(240deg) translate(156px) rotate(-240deg)"><img src="./assets/providers/ollama.svg" alt="Ollama" /><span>Ollama</span></div>
-            <div class="orbit-node" style="transform:rotate(300deg) translate(156px) rotate(-300deg)"><img src="./assets/providers/openrouter.svg" alt="OpenRouter" /><span>OpenRouter</span></div>
+            <div class="orbit-node" style="--deg:0deg"><img src="./assets/providers/openai.svg" alt="OpenAI" /><span>OpenAI</span></div>
+            <div class="orbit-node" style="--deg:60deg"><img src="./assets/providers/claude.svg" alt="Claude" /><span>Anthropic Claude</span></div>
+            <div class="orbit-node" style="--deg:120deg"><img src="./assets/providers/gemini.svg" alt="Gemini" /><span>Google Gemini</span></div>
+            <div class="orbit-node" style="--deg:180deg"><img src="./assets/providers/deepseek.svg" alt="DeepSeek" /><span>DeepSeek</span></div>
+            <div class="orbit-node" style="--deg:240deg"><img src="./assets/providers/ollama.svg" alt="Ollama" /><span>Ollama</span></div>
+            <div class="orbit-node" style="--deg:300deg"><img src="./assets/providers/openrouter.svg" alt="OpenRouter" /><span>OpenRouter</span></div>
           </div>
           <div class="orbit-ring r2">
-            <div class="orbit-node" style="transform:rotate(0deg) translate(244px) rotate(0deg)"><img src="./assets/providers/groq.svg" alt="Groq" /><span>Groq</span></div>
-            <div class="orbit-node" style="transform:rotate(45deg) translate(244px) rotate(-45deg)"><img src="./assets/providers/mistral.svg" alt="Mistral" /><span>Mistral</span></div>
-            <div class="orbit-node" style="transform:rotate(90deg) translate(244px) rotate(-90deg)"><img src="./assets/providers/qwen.svg" alt="Qwen" /><span>Qwen</span></div>
-            <div class="orbit-node" style="transform:rotate(135deg) translate(244px) rotate(-135deg)"><img src="./assets/providers/kimi.svg" alt="Kimi" /><span>Kimi</span></div>
-            <div class="orbit-node" style="transform:rotate(180deg) translate(244px) rotate(-180deg)"><img src="./assets/providers/githubcopilot.svg" alt="GitHub Copilot" /><span>GitHub Copilot</span></div>
-            <div class="orbit-node" style="transform:rotate(225deg) translate(244px) rotate(-225deg)"><img src="./assets/providers/lmstudio.svg" alt="LM Studio" /><span>LM Studio</span></div>
-            <div class="orbit-node" style="transform:rotate(270deg) translate(244px) rotate(-270deg)"><img src="./assets/providers/grok.svg" alt="Grok" /><span>xAI Grok</span></div>
-            <div class="orbit-node" style="transform:rotate(315deg) translate(244px) rotate(-315deg)"><img src="./assets/providers/cohere.svg" alt="Cohere" /><span>Cohere</span></div>
+            <div class="orbit-node" style="--deg:0deg"><img src="./assets/providers/groq.svg" alt="Groq" /><span>Groq</span></div>
+            <div class="orbit-node" style="--deg:45deg"><img src="./assets/providers/mistral.svg" alt="Mistral" /><span>Mistral</span></div>
+            <div class="orbit-node" style="--deg:90deg"><img src="./assets/providers/qwen.svg" alt="Qwen" /><span>Qwen</span></div>
+            <div class="orbit-node" style="--deg:135deg"><img src="./assets/providers/kimi.svg" alt="Kimi" /><span>Kimi</span></div>
+            <div class="orbit-node" style="--deg:180deg"><img src="./assets/providers/githubcopilot.svg" alt="GitHub Copilot" /><span>GitHub Copilot</span></div>
+            <div class="orbit-node" style="--deg:225deg"><img src="./assets/providers/lmstudio.svg" alt="LM Studio" /><span>LM Studio</span></div>
+            <div class="orbit-node" style="--deg:270deg"><img src="./assets/providers/grok.svg" alt="Grok" /><span>xAI Grok</span></div>
+            <div class="orbit-node" style="--deg:315deg"><img src="./assets/providers/cohere.svg" alt="Cohere" /><span>Cohere</span></div>
           </div>
           <div class="orbit-ring r3">
-            <div class="orbit-node" style="transform:rotate(0deg) translate(326px) rotate(0deg)"><img src="./assets/providers/perplexity.svg" alt="Perplexity" /><span>Perplexity</span></div>
-            <div class="orbit-node" style="transform:rotate(45deg) translate(326px) rotate(-45deg)"><img src="./assets/providers/huggingface.svg" alt="Hugging Face" /><span>Hugging Face</span></div>
-            <div class="orbit-node" style="transform:rotate(90deg) translate(326px) rotate(-90deg)"><img src="./assets/providers/together.svg" alt="Together" /><span>Together AI</span></div>
-            <div class="orbit-node" style="transform:rotate(135deg) translate(326px) rotate(-135deg)"><img src="./assets/providers/fireworks.svg" alt="Fireworks" /><span>Fireworks</span></div>
-            <div class="orbit-node" style="transform:rotate(180deg) translate(326px) rotate(-180deg)"><img src="./assets/providers/cerebras.svg" alt="Cerebras" /><span>Cerebras</span></div>
-            <div class="orbit-node" style="transform:rotate(225deg) translate(326px) rotate(-225deg)"><img src="./assets/providers/bedrock.svg" alt="Bedrock" /><span>AWS Bedrock</span></div>
-            <div class="orbit-node" style="transform:rotate(270deg) translate(326px) rotate(-270deg)"><img src="./assets/providers/cloudflare.svg" alt="Cloudflare" /><span>Cloudflare</span></div>
-            <div class="orbit-node" style="transform:rotate(315deg) translate(326px) rotate(-315deg)"><img src="./assets/providers/nvidia.svg" alt="NVIDIA" /><span>NVIDIA NIM</span></div>
+            <div class="orbit-node" style="--deg:0deg"><img src="./assets/providers/perplexity.svg" alt="Perplexity" /><span>Perplexity</span></div>
+            <div class="orbit-node" style="--deg:45deg"><img src="./assets/providers/huggingface.svg" alt="Hugging Face" /><span>Hugging Face</span></div>
+            <div class="orbit-node" style="--deg:90deg"><img src="./assets/providers/together.svg" alt="Together" /><span>Together AI</span></div>
+            <div class="orbit-node" style="--deg:135deg"><img src="./assets/providers/fireworks.svg" alt="Fireworks" /><span>Fireworks</span></div>
+            <div class="orbit-node" style="--deg:180deg"><img src="./assets/providers/cerebras.svg" alt="Cerebras" /><span>Cerebras</span></div>
+            <div class="orbit-node" style="--deg:225deg"><img src="./assets/providers/bedrock.svg" alt="Bedrock" /><span>AWS Bedrock</span></div>
+            <div class="orbit-node" style="--deg:270deg"><img src="./assets/providers/cloudflare.svg" alt="Cloudflare" /><span>Cloudflare</span></div>
+            <div class="orbit-node" style="--deg:315deg"><img src="./assets/providers/nvidia.svg" alt="NVIDIA" /><span>NVIDIA NIM</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ + Waving Companion -->
+    <!-- FAQ -->
     <section class="hm-faq">
       <div class="wrap faq-grid">
         <div class="faq-side">
           <h2>Good to know</h2>
-          <p>Answers about privacy, models, Crew, and Vector.</p>
+          <p>Answers about privacy, models, Crew, and Vectorai.</p>
         </div>
         <div class="faq-list">
           <details open>
-            <summary><span>Who builds and maintains Vector?</span><span class="faq-plus">+</span></summary>
-            <p>Vector is maintained by <a href="https://github.com/BKiran27" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Basavakiran (BKiran27)</a> at <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">BKiran27/Vectorai</a> under the open-source AGPL-3.0-or-later license.</p>
+            <summary><span>Who builds and maintains Vectorai?</span><span class="faq-plus">+</span></summary>
+            <p>Vectorai is maintained by <a href="https://github.com/BKiran27" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Basavakiran (BKiran27)</a> at <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">BKiran27/Vectorai</a> under the open-source AGPL-3.0-or-later license.</p>
           </details>
           <details>
             <summary><span>Where do my files and API keys stay?</span><span class="faq-plus">+</span></summary>
@@ -273,7 +285,7 @@
           </details>
           <details>
             <summary><span>Can I undo changes the agent makes?</span><span class="faq-plus">+</span></summary>
-            <p>Yes. Vector tracks turn checkpoints and lets you inspect every changed line inside the Review panel before committing.</p>
+            <p>Yes. Vectorai tracks turn checkpoints and lets you inspect every changed line inside the Review panel before committing.</p>
           </details>
           <details>
             <summary><span>How do I contact the maintainer?</span><span class="faq-plus">+</span></summary>
@@ -287,8 +299,8 @@
     <section class="fl">
       <div class="fl-words wrap">
         <h2>Ready when you are.</h2>
-        <p>Start building with Vector on macOS, Windows, or Linux.</p>
-        <a class="btn-pill" href="./download/">Download Vector</a>
+        <p>Start building with Vectorai on macOS, Windows, or Linux.</p>
+        <a class="btn-pill" href="./download/">Download Vectorai</a>
       </div>
     </section>
   </main>
@@ -296,18 +308,18 @@
   <footer class="footer">
     <div class="marquee">
       <div class="marquee-track">
-        <a href="./download/">Download Vector ↗</a>
-        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vector ↗</a>
-        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vector ↗</a>
-        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vector ↗</a>
-        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vector ↗</a>
-        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vector ↗</a>
+        <a href="./download/">Download Vectorai ↗</a>
+        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vectorai ↗</a>
+        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vectorai ↗</a>
+        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vectorai ↗</a>
+        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vectorai ↗</a>
+        <a href="./download/" tabindex="-1" aria-hidden="true">Download Vectorai ↗</a>
       </div>
     </div>
     <div class="foot-wrap">
       <div class="foot-grid">
         <div>
-          <h3>Vector</h3>
+          <h3>Vectorai</h3>
           <a href="./">Home</a>
           <a href="./download/">Download</a>
           <a href="./docs/">Wiki</a>
@@ -336,8 +348,8 @@
         </div>
       </div>
 
-      <div class="foot-wordmark" aria-label="Vector">
-        <span>V</span><span>E</span><span>C</span><span>T</span><span>O</span><span>R</span>
+      <div class="foot-wordmark" aria-label="Vectorai">
+        <span>V</span><span>E</span><span>C</span><span>T</span><span>O</span><span>R</span><span>A</span><span>I</span>
       </div>
     </div>
   </footer>
@@ -347,12 +359,12 @@
   <script>
     const wsViews = {
       chat: {
-        main: "✓ Read src/core/config/settings_store.zig\n✓ Edited src/core/config/settings_store.zig (+5/-4)\n✓ Ran zig build test -Dtarget=x86_64-windows-gnu → passed",
+        main: "✓ Read src/core/config/settings_store.zig\n✓ Edited src/core/config/settings_store.zig (+5/-4)\n✓ Ran zig build test-vouy -Dtarget=x86_64-windows-gnu → passed",
         rTitle: "Review · Unified Diff",
         right: '<span style="color:#fb7185">- if (mode == .writable) {</span>\n<span style="color:#34d399">+ if (builtin.os.tag != .windows and mode == .writable) {</span>\n    durable_home.setPermissions(...)\n}'
       },
       crew: {
-        main: "[Scout] Mapped config store & Windows Io.Dir callers\n[Maker] Patched settings_store.zig + pgso_inflate.zig\n[Critic] Verified zero regressions in POSIX paths\n[Tester] zig build test → exit 0\n[Keeper] Baton saved to Memory · Final report ready",
+        main: "[Scout] Mapped config store & Windows Io.Dir callers\n[Maker] Patched settings_store.zig + pgso_inflate.zig\n[Critic] Verified zero regressions in POSIX paths\n[Tester] zig build test-vouy → exit 0\n[Keeper] Baton saved to Memory · Final report ready",
         rTitle: "Baton Relay · 1,200 char cap",
         right: 'from: Tester → Keeper\ntrail: tests passed on x86_64-windows-gnu\nproblems: []\nfiles: ["settings_store.zig", "pgso_inflate.zig"]'
       },

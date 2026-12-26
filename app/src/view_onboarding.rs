@@ -588,9 +588,9 @@ impl VouyApp {
         let on = ink(Theme::get(cx));
         let done = step == LAST;
         let (title, sub) = if done {
-            (tr("Ready to build"), String::from("Open a folder and tell Vector AI what you want."))
+            (tr("Ready to build"), String::from("Open a folder and tell Vectorai what you want."))
         } else {
-            (tr("Let’s make something good"), String::from("Vector AI plans, builds and checks the work with you."))
+            (tr("Let’s make something good"), String::from("Vectorai plans, builds and checks the work with you."))
         };
         let primary = if done {
             wide_button("ob-open", "folder-open", tr("Open folder"), true, cx).on_click(cx.listener(|this, _, _, cx| {
@@ -598,7 +598,7 @@ impl VouyApp {
                 this.pick_folder(cx);
             }))
         } else {
-            wide_button("ob-start", "arrow-right", String::from("Set up Vector AI"), true, cx).on_click(cx.listener(|this, _, _, cx| this.onboarding_step(CONNECT, cx)))
+            wide_button("ob-start", "arrow-right", String::from("Set up Vectorai"), true, cx).on_click(cx.listener(|this, _, _, cx| this.onboarding_step(CONNECT, cx)))
         };
         let other = button("ob-cover-later", if done { tr("Start building") } else { tr("Set up later") }, false, cx).h(px(42.)).px(px(20.)).text_size(px(14.5)).on_click(cx.listener(|this, _, _, cx| this.finish_onboarding(cx)));
 

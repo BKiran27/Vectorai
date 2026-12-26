@@ -1694,7 +1694,7 @@ impl VouyApp {
                         .on_click(cx.listener(|this, _, _, cx| {
                             let res = crate::config::imessage_to()
                                 .ok_or_else(|| "Add a number or email first".to_string())
-                                .and_then(|to| crate::imessage_bridge::call_user(&to, Some("Hey, it's Vector AI. Just testing the call.")))
+                                .and_then(|to| crate::imessage_bridge::call_user(&to, Some("Hey, it's Vectorai. Just testing the call.")))
                                 .map(|_| ());
                             this.done(res, "Starting FaceTime Audio call", false, cx);
                         }))
@@ -2486,7 +2486,7 @@ impl VouyApp {
                 .hover(|d|d.text_color(t.text))
                 .on_click(cx.listener(move|this,_,_,cx|{
                     let res=crate::db::set_pref("run_budget",serde_json::json!(key));
-                    this.done(res,"Run budget saved. Restart Vector AI to apply it to all chats.",false,cx);
+                    this.done(res,"Run budget saved. Restart Vectorai to apply it to all chats.",false,cx);
                 })).child(tr(label)));
         }
         let detail=match budget.as_str(){
@@ -2736,7 +2736,7 @@ impl VouyApp {
 
     fn page_memory(&self, cx: &mut Context<Self>) -> Vec<AnyElement> {
         let mem_on = crate::memory::enabled();
-        let mut out = vec![self.heading("Memory", "What Vector AI has learned, kept on this device. Keys and tokens are never saved.", cx)];
+        let mut out = vec![self.heading("Memory", "What Vectorai has learned, kept on this device. Keys and tokens are never saved.", cx)];
         out.push(self.group(
             "Memory settings",
             vec![self.row(
@@ -2787,7 +2787,7 @@ impl VouyApp {
         let total_projects: usize = scans.iter().map(|s| s.projects).sum();
         let mut out = vec![self.heading(
             "Import",
-            "Bring your existing projects, chats, and session history from Claude Code, Codex, OpenCode, Antigravity, Gemini CLI, Cursor, Aider, and Continue right into Vector AI so you can keep going.",
+            "Bring your existing projects, chats, and session history from Claude Code, Codex, OpenCode, Antigravity, Gemini CLI, Cursor, Aider, and Continue right into Vectorai so you can keep going.",
             cx,
         )];
         let summary = if total_sessions == 0 && total_projects == 0 {

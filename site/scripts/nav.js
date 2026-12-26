@@ -12,7 +12,7 @@ function syncNavTone() {
     nav.dataset.solid = "true";
     return;
   }
-  const overFooter = footer.getBoundingClientRect().top <= 52;
+  const overFooter = footer.getBoundingClientRect().top <= 72;
   nav.dataset.tone = overFooter ? "dark" : "light";
   nav.dataset.solid = window.scrollY > 24 || overFooter ? "true" : "false";
 }

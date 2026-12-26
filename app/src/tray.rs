@@ -53,7 +53,7 @@ pub fn install() -> Option<UnboundedReceiver<Pick>> {
             let _ = SENDER.set(Mutex::new(tx));
         }
     }
-    let labels = [tr_status(0), "Open Vector AI".into(), crate::i18n::tr("New task"), crate::i18n::tr("Settings"), "Quit Vector AI".into(), crate::i18n::tr(if crate::view_pet::on() { "Hide pet" } else { "Show pet" })].join("\n");
+    let labels = [tr_status(0), "Open Vectorai".into(), crate::i18n::tr("New task"), crate::i18n::tr("Settings"), "Quit Vectorai".into(), crate::i18n::tr(if crate::view_pet::on() { "Hide pet" } else { "Show pet" })].join("\n");
     let png = crate::assets::Assets::get("icon/tray.png").map(|f| f.data.to_vec()).unwrap_or_default();
     #[cfg(vouy_preview)]
     unsafe {
