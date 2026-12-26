@@ -16,6 +16,7 @@ const track = document.querySelector(".scn-track");
 const jr = document.querySelector(".jr");
 const tints = jr ? Array.from(jr.querySelectorAll(".jr-tint")) : [];
 const says = jr ? Array.from(jr.querySelectorAll(".jr-say")) : [];
+const props = jr ? Array.from(jr.querySelectorAll(".jr-prop")) : [];
 const crew = jr ? jr.querySelector(".jr-crew") : null;
 
 const rw = document.querySelector(".rw");
@@ -50,6 +51,9 @@ function updateScrollScenes() {
     says.forEach((el, idx) => {
       const beatIndex = idx + 1;
       el.dataset.is = step === beatIndex ? "on" : step > beatIndex ? "past" : "off";
+    });
+    props.forEach((el) => {
+      el.dataset.is = Number(el.dataset.beat) === step ? "on" : "off";
     });
     if (crew) {
       crew.dataset.is = step === 8 ? "on" : "off";
