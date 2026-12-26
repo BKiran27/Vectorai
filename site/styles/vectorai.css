@@ -434,7 +434,8 @@ code,pre,.mono{font-family:GeistMono,"JetBrains Mono",monospace}
 .dl-meta-item span{display:block;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .dl-meta-item strong{display:block;margin-top:4px;font-size:14px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
 .dl-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:clamp(44px,6vw,76px)}
-.dl-card{border:1px solid var(--line);border-radius:22px;background:var(--paper);padding:clamp(20px,2.6vw,32px);min-width:0}
+.dl-cards > *{min-width:0}
+.dl-card{border:1px solid var(--line);border-radius:22px;background:var(--paper);padding:clamp(20px,2.6vw,32px);min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
 .dl-card.mist{background:var(--mist);border-color:transparent}
 .dl-card h3{margin:0 0 10px;font-size:clamp(20px,2vw,24px);font-weight:650;letter-spacing:-.03em}
 .dl-card p,.dl-card li{color:var(--body);font-size:15.5px;line-height:1.6}
