@@ -124,7 +124,7 @@ code,pre,.mono{font-family:GeistMono,"JetBrains Mono",monospace}
 }
 .menu a:hover::after,.menu a[aria-current="page"]::after{transform:scaleX(1)}
 
-/* Primary Pill CTA (1:1 vo.uy .btn-v) */
+/* Primary Pill CTA */
 .btn-pill{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   min-height:48px;padding:10px 24px;border:0;border-radius:999px;
@@ -136,7 +136,7 @@ code,pre,.mono{font-family:GeistMono,"JetBrains Mono",monospace}
 .btn-pill:active{transform:scale(.97)}
 .btn-pill.ghost{background:rgb(255 255 255 / 0.78);color:var(--ink);backdrop-filter:blur(8px);border:1px solid rgb(0 0 0 / 0.08)}
 
-/* Split Square Button (1:1 vo.uy/download .btn.dark) */
+/* Split Square Button */
 .btn-split{display:inline-flex;align-items:stretch;gap:3px;text-decoration:none}
 .btn-split-main,.btn-split-ico{
   display:inline-flex;align-items:center;justify-content:center;height:42px;
@@ -273,7 +273,7 @@ code,pre,.mono{font-family:GeistMono,"JetBrains Mono",monospace}
   opacity:var(--g);
 }
 
-/* 4-Row Acid-Lime Kinetic Marquee (.rw, 1:1 vo.uy) */
+/* 4-Row Acid-Lime Kinetic Marquee */
 .rw{background:var(--grass);color:var(--ink);padding-block:clamp(54px,7vw,108px);overflow:hidden}
 .rw-row{
   display:flex;align-items:baseline;gap:clamp(28px,4vw,64px);width:max-content;will-change:transform;
@@ -320,7 +320,7 @@ code,pre,.mono{font-family:GeistMono,"JetBrains Mono",monospace}
 }
 .orbit-node:hover span{opacity:1}
 
-/* Homepage FAQ (.hm-faq, 1:1 vo.uy) */
+/* Homepage FAQ */
 .hm-faq{position:relative;padding-block:clamp(64px,8vw,120px);border-top:1px solid var(--line);overflow:hidden}
 .faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:32px 6vw;align-items:start}
 .faq-side h2{margin:0;font-size:clamp(36px,4.4vw,68px);font-weight:700;line-height:1;letter-spacing:-.055em}
@@ -336,7 +336,7 @@ code,pre,.mono{font-family:GeistMono,"JetBrains Mono",monospace}
 .faq-list details[open] .faq-plus{transform:rotate(45deg)}
 .faq-list details p{margin:12px 0 0;max-width:58ch;color:var(--body);font-size:16px;line-height:1.55;animation:answer .24s var(--out)}
 
-/* Closing Scroll-Driven Flight & CTA (.fl-track + .fl, 1:1 vo.uy) */
+/* Closing Scroll-Driven Flight & CTA */
 .fl-track{position:relative;height:260svh}
 .fl{
   position:sticky;top:0;height:100svh;overflow:hidden;
@@ -382,7 +382,7 @@ code,pre,.mono{font-family:GeistMono,"JetBrains Mono",monospace}
 .foot-wordmark span{display:inline-block;transition:transform .28s var(--out)}
 .foot-wordmark span:hover{transform:translateY(-14px)}
 
-/* Inner Pages & Download Page (1:1 vo.uy/download) */
+/* Inner Pages & Download Page */
 .page-top{padding:clamp(112px,12vw,160px) 0 clamp(32px,4vw,52px)}
 .page-top h1{margin:0;font-size:clamp(44px,5.2vw,76px);font-weight:500;line-height:1;letter-spacing:-.058em}
 .page-top p{margin:16px 0 0;max-width:44ch;color:var(--body);font-size:clamp(17px,1.5vw,21px);line-height:1.45;letter-spacing:-.02em}

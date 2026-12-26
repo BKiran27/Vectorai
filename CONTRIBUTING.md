@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping with Vouy. This page covers setup and the rules the code follows.
+Thanks for helping with Vectorai. This page covers setup and the rules the code follows.
 
 ## Setup
 

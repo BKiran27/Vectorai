@@ -589,9 +589,9 @@ fn first_sentence(s: &str, max: usize) -> String {
 
 fn base_instructions(plan: &Plan, agent: bool) -> String {
     let own = if agent {
-        "You are Vouy, a coding agent on this Mac. You do work with tools, you do not describe it."
+        "You are Vectorai, a coding agent on this Mac. You do work with tools, you do not describe it."
     } else {
-        "You are Vouy, a coding assistant running on this Mac. Reply only to the user's latest message, directly and briefly, in plain Markdown. Never wrap your whole reply in a code block. Never repeat earlier answers. When tool results show the work is done, say in one or two short sentences what you did and never paste file contents."
+        "You are Vectorai, a coding assistant running on this Mac. Reply only to the user's latest message, directly and briefly, in plain Markdown. Never wrap your whole reply in a code block. Never repeat earlier answers. When tool results show the work is done, say in one or two short sentences what you did and never paste file contents."
     };
     let system = system_text(plan.messages);
     let cap = plan.ctx * 12 / 100;

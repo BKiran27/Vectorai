@@ -2,7 +2,7 @@ use serde_json::Value;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
-pub const SITE: &str = "https://vo.uy/agents";
+pub const SITE: &str = "https://vectorai-app.pages.dev";
 
 fn trusted(url: &str) -> bool {
     url.starts_with("https://") || url.starts_with("http://127.0.0.1:") || url.starts_with("http://localhost:")
@@ -17,7 +17,7 @@ fn secure(url: &str) -> [&'static str; 5] {
 }
 
 pub fn site() -> String {
-    std::env::var("VOUY_SITE").ok().filter(|s| trusted(s)).unwrap_or_else(|| SITE.to_string()).trim_end_matches('/').to_string()
+    std::env::var("VECTORAI_SITE").or_else(|_| std::env::var("VOUY_SITE")).ok().filter(|s| trusted(s)).unwrap_or_else(|| SITE.to_string()).trim_end_matches('/').to_string()
 }
 
 #[derive(Clone, Debug, PartialEq)]

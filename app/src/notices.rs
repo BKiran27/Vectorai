@@ -19,7 +19,7 @@ pub enum Kind {
 
 pub const KINDS: [(Kind, &str); 4] = [
     (Kind::Finished, "When a task finishes"),
-    (Kind::Answer, "When Vouy needs an answer"),
+    (Kind::Answer, "When Vectorai needs an answer"),
     (Kind::Failed, "When a task fails"),
     (Kind::Tide, "When a Tide ran"),
 ];
@@ -165,7 +165,7 @@ fn platform(title: String, body: String, session: String, _quiet: bool) {
     // A click opens a vouy:// link, which starts this program with the task in it.
     let link = match std::env::current_exe() {
         Ok(app) if !session.is_empty() => format!(
-            "$k='HKCU:\\Software\\Classes\\vouy'; New-Item -Force \"$k\\shell\\open\\command\" > $null; Set-ItemProperty $k '(default)' 'URL:Vouy'; Set-ItemProperty $k 'URL Protocol' ''; \
+            "$k='HKCU:\\Software\\Classes\\vouy'; New-Item -Force \"$k\\shell\\open\\command\" > $null; Set-ItemProperty $k '(default)' 'URL:Vectorai'; Set-ItemProperty $k 'URL Protocol' ''; \
              Set-ItemProperty \"$k\\shell\\open\\command\" '(default)' '\"{}\" \"%1\"'; ",
             quoted(&app.to_string_lossy())
         ),

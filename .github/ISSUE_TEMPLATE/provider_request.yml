@@ -11,7 +11,7 @@ body:
       label: What do you need?
       options:
         - A new provider
-        - A new model on a provider Vouy already supports
+        - A new model on a provider Vectorai already supports
         - A local model server
     validations:
       required: true

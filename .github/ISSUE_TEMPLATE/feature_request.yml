@@ -1,18 +1,18 @@
 name: Feature request
-description: Suggest something new or a change to how Vouy works.
+description: Suggest something new or a change to how Vectorai works.
 labels: [enhancement]
 body:
   - type: textarea
     id: problem
     attributes:
       label: What are you trying to do?
-      description: Describe the task and where Vouy gets in the way today.
+      description: Describe the task and where Vectorai gets in the way today.
     validations:
       required: true
   - type: textarea
     id: idea
     attributes:
-      label: What should Vouy do?
+      label: What should Vectorai do?
     validations:
       required: true
   - type: textarea

@@ -1,6 +1,6 @@
 # Architecture
 
-Vouy has two parts built into one executable.
+Vectorai has two parts built into one executable.
 
 - The engine, in Zig (`build.zig`, `src/`). It runs the agent, the tools, MCP, skills and session storage. It speaks ACP.
 - The app, in Rust (`app/`). It draws the UI and acts as an ACP client.
@@ -8,11 +8,11 @@ Vouy has two parts built into one executable.
 ## Process model
 
 ```
-Vouy (window process, Rust + GPUI)
+Vectorai (window process, Rust + GPUI)
   |
   |  spawns itself with `acp`, one child per session
   v
-Vouy (engine mode, Zig code linked into the same binary)
+Vectorai (engine mode, Zig code linked into the same binary)
   stdin/stdout: newline-delimited JSON-RPC (ACP)
   |
   v

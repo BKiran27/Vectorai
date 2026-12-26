@@ -1,11 +1,11 @@
-# Vouy roadmap
+# Vectorai Roadmap
 
-| Stage | What we want to ship |
+| Stage | Status / Focus |
 | --- | --- |
-| Next | A cost preview before each run, shared budgets for Crew, and reliable task recovery. |
-| Accounts | Optional Vouy sign-in and a Wizlit connection. Keep local projects usable offline. |
-| Platform | A hosted API with per-workspace keys, quotas, rate limits and usage receipts. |
-| Plans | Subscriptions with spending caps and explicit approval before overages. |
-| Mobile | Try Lynx on iOS and Android. Start with task status, approvals and replies. |
+| **Core & Desktop** | Zig 0.17.1 core engine, Rust + GPUI 0.3 desktop workspace, Crew multi-agent relay, Review diffs, Turn checkpoints, and cross-platform CI releases (Windows, macOS, Linux). |
+| **Next** | Cost preview before each run, shared budgets for Crew, signed Windows & macOS binaries, and reliable task recovery. |
+| **Local & Offline** | Expanded local model support (Ollama, LM Studio, Apple Foundation Models) with full offline project workflows. |
+| **Automation** | Enhanced Tides background scheduling and optional remote companion approvals. |
+| **Testing** | Expanded automated end-to-end GUI and integration test coverage. |
 
-These are plans. We have not set release dates.
+These are active engineering priorities; release dates are not fixed.

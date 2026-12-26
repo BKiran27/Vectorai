@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Vouy is broken or behaves in a way you did not expect.
+description: Something in Vectorai is broken or behaves in a way you did not expect.
 labels: [bug]
 body:
   - type: markdown
@@ -8,7 +8,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Vouy version
+      label: Vectorai version
       description: Find it in Settings, About, or run `vouy --version`.
     validations:
       required: true
@@ -50,7 +50,7 @@ body:
       label: Steps to reproduce
       placeholder: |
         1. Open a project
-        2. Ask Vouy to ...
+        2. Ask Vectorai to ...
         3. See ...
     validations:
       required: true
