@@ -340,7 +340,7 @@ pub fn failure_advice(err: anyerror) ?[]const u8 {
         error.InvalidToolChoiceMode => "tool_choice_mode is omit or send",
         error.InvalidConnectionOption => "this is true or false",
         error.InvalidModelId => "a model id is text with no control characters and no spaces at either end",
-        error.InvalidModelMetadata => "vouy can't use this value; vo.uy/docs/configure-vouy/custom-model-connections lists each field",
+        error.InvalidModelMetadata => "Vectorai can't use this value; vectorai-app.pages.dev/docs/#models lists each field",
         error.InvalidRequestFields => "request fields are a JSON object with non-empty keys, nested at most 16 deep",
         error.LimitExceeded => "this is over vouy's limit; make it shorter, or use fewer entries",
         else => null,

@@ -2677,7 +2677,7 @@ test "rendered top-level help is a complete CLI navigation page" {
     try std.testing.expect(std.mem.find(u8, text, "Run `vouy <command> --help` for command-specific usage and options.") != null);
     try std.testing.expect(std.mem.find(u8, text, "command-specific options and examples") == null);
     try std.testing.expect(std.mem.find(u8, text, "Run `/help` inside an interactive session for slash commands.") != null);
-    try std.testing.expect(std.mem.find(u8, text, "Learn more about vouy:  https://vo.uy/docs") != null);
+    try std.testing.expect(std.mem.find(u8, text, "Learn more about Vectorai:  https://vectorai-app.pages.dev/docs/") != null);
     try std.testing.expect(std.mem.find(u8, text, "\nReport a problem:     run `/feedback` inside vouy\n") != null);
     try std.testing.expect(std.mem.find(u8, text, "\n\n\nRun `vouy <command> --help`") == null);
     try std.testing.expect(std.mem.find(u8, text, "Start:") == null);
@@ -2708,7 +2708,7 @@ test "terminal top-level help adds styling without changing visible content" {
     try std.testing.expect(std.mem.find(u8, terminal, "\x1b[1mUsage:\x1b[0m") != null);
     try std.testing.expect(std.mem.find(u8, terminal, "\x1b[39mask <prompt>\x1b[0m") != null);
     try std.testing.expect(std.mem.find(u8, terminal, "\x1b[38;5;243mFast, native coding agent") != null);
-    try std.testing.expect(std.mem.find(u8, terminal, "\x1b[4mhttps://vo.uy/docs\x1b[0m") != null);
+    try std.testing.expect(std.mem.find(u8, terminal, "\x1b[4mhttps://vectorai-app.pages.dev/docs/\x1b[0m") != null);
     try std.testing.expect(std.mem.find(u8, terminal, "\x1b[39mrun `/feedback` inside vouy\x1b[0m") != null);
     try std.testing.expect(std.mem.find(u8, terminal, "\x1b[38;5;252m") == null);
     try std.testing.expect(std.mem.find(u8, terminal, "\x1b[38;5;245m") == null);

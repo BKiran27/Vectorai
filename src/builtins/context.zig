@@ -37,8 +37,8 @@ const gateway_system_prompt = @embedFile("system_prompt.md");
 /// terminal has none of them, so its prompt does not pay for it.
 const app_tools_prompt = @embedFile("system_prompt_app.md");
 
-const terminal_identity = "You are vouy, a local coding CLI assistant with tool access.";
-const embedded_identity = "You are vouy, a coding agent with tool access. A client application hosts this conversation and displays your replies; do not describe yourself as running in a terminal.";
+const terminal_identity = "You are Vectorai (`vouy`), a local coding CLI assistant with tool access.";
+const embedded_identity = "You are Vectorai, a coding agent with tool access. A client application hosts this conversation and displays your replies; do not describe yourself as running in a terminal.";
 const terminal_rendering = "Write responses in GitHub-flavored Markdown, which vouy renders in the terminal.";
 const embedded_rendering = "Write responses in GitHub-flavored Markdown, which the client application renders.";
 const terminal_table_emphasis = "Use bold sparingly, and never inside tables, since vouy already bolds table headers.";
@@ -4761,7 +4761,7 @@ test "gateway_system_prompt: compact ordered sections" {
 }
 
 test "gateway_system_prompt: local workspace authority" {
-    try expectDefaultPromptContains("You are vouy, a local coding CLI assistant with tool access.");
+    try expectDefaultPromptContains("You are Vectorai (`vouy`), a local coding CLI assistant with tool access.");
     try expectDefaultPromptContains("real local workspace");
     try expectDefaultPromptContains("source of truth for code, docs, commands, and verification");
     // A changed runtime context arrives later as an update block (D94).
@@ -4791,8 +4791,8 @@ test "gateway_system_prompt: evidence-led scoped execution" {
 test "gateway_system_prompt: source routing" {
     try expectDefaultPromptContains("Use local files, local search, and local git for current checkout facts");
     try expectDefaultPromptContains("Use remote sources only for facts that are not available from the current checkout.");
-    try expectDefaultPromptContains("questions about vouy");
-    try expectDefaultPromptContains("https://vo.uy/llms.txt");
+    try expectDefaultPromptContains("questions about Vectorai");
+    try expectDefaultPromptContains("https://vectorai-app.pages.dev/docs/");
     try expectDefaultPromptContains("(dev channel only, ships in v...)");
     try expectDefaultPromptContains("vouy_version");
     try expectDefaultPromptContains("vouy_channel");

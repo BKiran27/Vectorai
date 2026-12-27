@@ -84,7 +84,7 @@ const IdleWatch = struct {
     }
 };
 
-pub const cdn_base = "https://vo.uy/agents/files";
+pub const cdn_base = "https://github.com/BKiran27/Vectorai/releases/download";
 
 pub fn resolveCdnBase() []const u8 {
     if (io_mod.getenv("VOUY_TEST_UPGRADE_BASE_URL")) |url| {
@@ -809,8 +809,8 @@ test "E2E upgrade base accepts only explicit IPv4 loopback origins" {
     try std.testing.expect(!isLoopbackE2eUpgradeBase("http://localhost:1234"));
 }
 
-test "production upgrade base uses the vouy release domain" {
-	try std.testing.expectEqualStrings("https://vo.uy/agents/files", resolveCdnBase());
+test "production upgrade base uses the Vectorai release domain" {
+	try std.testing.expectEqualStrings("https://github.com/BKiran27/Vectorai/releases/download", resolveCdnBase());
 }
 
 test "extractChecksumHex parses sha256sum format" {

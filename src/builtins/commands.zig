@@ -891,7 +891,7 @@ const top_level_notes_src = [_][]const u8{
 };
 
 const top_level_resources_src = [_]TopLevelResource{
-    .{ .label = "Learn more about vouy:", .value = "https://vo.uy/docs", .link = true },
+    .{ .label = "Learn more about Vectorai:", .value = "https://vectorai-app.pages.dev/docs/", .link = true },
     .{ .label = "Report a problem:", .value = "run `/feedback` inside vouy" },
 };
 
