@@ -273,27 +273,10 @@ pub fn build(b: *std.Build) void {
         .session_manager = session_manager,
     });
 
-    // --- file_index search benchmark ---
-    const benchmark_exports_mod = b.createModule(.{
-        .root_source_file = b.path("src/benchmark_exports.zig"),
-        .target = target,
-        .optimize = optimize,
-        .link_libc = true,
-    });
-    benchmark_exports_mod.addImport("build_options", build_options.createModule());
-    const file_index_bench = b.addExecutable(.{
-        .name = "file-index-bench",
-        .root_module = b.createModule(.{
-            .root_source_file = b.path("benchmarks/file_index_bench.zig"),
-            .target = target,
-            .optimize = optimize,
-            .link_libc = true,
-        }),
-    });
-    file_index_bench.root_module.addImport("file_index", benchmark_exports_mod);
-    const install_bench = b.addInstallArtifact(file_index_bench, .{});
-    const bench_step = b.step("bench-file-index", "Build file_index search benchmark");
-    bench_step.dependOn(&install_bench.step);
+    const has_benchmarks = blk: {
+        b.root.root_dir.handle.access(b.graph.io, "benchmarks/file_index_bench.zig", .{}) catch break :blk false;
+        break :blk true;
+    };
 
     // --- flight recorder lab (test-only executable) ---
     const flight_recorder_lab = b.addExecutable(.{
@@ -323,146 +306,178 @@ pub fn build(b: *std.Build) void {
     );
     test_flight_recorder_lab_step.dependOn(&run_flight_recorder_lab_tests.step);
 
-    attachColdBlobs(b, benchmark_exports_mod);
-    const run_bench = b.addRunArtifact(file_index_bench);
-    run_bench.step.dependOn(&install_bench.step);
-    run_bench.addPassthruArgs();
-    const run_bench_step = b.step("run-bench-file-index", "Build and run file_index search benchmark");
-    run_bench_step.dependOn(&run_bench.step);
+    var file_index_bench_opt: ?*std.Build.Step.Compile = null;
+    var ui_activity_bench_opt: ?*std.Build.Step.Compile = null;
+    var approval_review_bench_opt: ?*std.Build.Step.Compile = null;
 
-    const file_index_bench_tests = b.addTest(.{
-        .root_module = file_index_bench.root_module,
-    });
-    const run_file_index_bench_tests = runTests(b, file_index_bench_tests);
-    test_step.dependOn(&run_file_index_bench_tests.step);
-    const test_file_index_bench_step = b.step(
-        "test-bench-file-index",
-        "Run the file_index search benchmark's tests",
-    );
-    test_file_index_bench_step.dependOn(&run_file_index_bench_tests.step);
-
-    // --- grep_files scan benchmark ---
-    const grep_bench = b.addExecutable(.{
-        .name = "grep-bench",
-        .root_module = b.createModule(.{
-            .root_source_file = b.path("benchmarks/grep_bench.zig"),
+    if (has_benchmarks) {
+        // --- file_index search benchmark ---
+        const benchmark_exports_mod = b.createModule(.{
+            .root_source_file = b.path("src/benchmark_exports.zig"),
             .target = target,
             .optimize = optimize,
             .link_libc = true,
-        }),
-    });
-    grep_bench.root_module.addImport("benchmark_exports", benchmark_exports_mod);
-    const install_grep_bench = b.addInstallArtifact(grep_bench, .{});
-    const bench_grep_step = b.step("bench-grep", "Build the grep_files scan benchmark");
-    bench_grep_step.dependOn(&install_grep_bench.step);
+        });
+        benchmark_exports_mod.addImport("build_options", build_options.createModule());
+        attachColdBlobs(b, benchmark_exports_mod);
 
-    const run_grep_bench = b.addRunArtifact(grep_bench);
-    run_grep_bench.step.dependOn(&install_grep_bench.step);
-    run_grep_bench.addPassthruArgs();
-    const run_bench_grep_step = b.step("run-bench-grep", "Build and run the grep_files scan benchmark");
-    run_bench_grep_step.dependOn(&run_grep_bench.step);
+        const file_index_bench = b.addExecutable(.{
+            .name = "file-index-bench",
+            .root_module = b.createModule(.{
+                .root_source_file = b.path("benchmarks/file_index_bench.zig"),
+                .target = target,
+                .optimize = optimize,
+                .link_libc = true,
+            }),
+        });
+        file_index_bench.root_module.addImport("file_index", benchmark_exports_mod);
+        file_index_bench_opt = file_index_bench;
+        const install_bench = b.addInstallArtifact(file_index_bench, .{});
+        const bench_step = b.step("bench-file-index", "Build file_index search benchmark");
+        bench_step.dependOn(&install_bench.step);
 
-    // --- UI activity progress benchmark ---
-    const ui_activity_bench = b.addExecutable(.{
-        .name = "ui-activity-progress-bench",
-        .root_module = b.createModule(.{
-            .root_source_file = b.path("benchmarks/activity_progress.zig"),
-            .target = target,
-            .optimize = optimize,
-            .link_libc = true,
-        }),
-    });
-    ui_activity_bench.root_module.addImport(
-        "benchmark_exports",
-        benchmark_exports_mod,
-    );
-    const install_ui_activity_bench = b.addInstallArtifact(ui_activity_bench, .{});
-    const ui_activity_bench_step = b.step(
-        "bench-ui-activity",
-        "Build the UI activity progress benchmark",
-    );
-    ui_activity_bench_step.dependOn(&install_ui_activity_bench.step);
+        const run_bench = b.addRunArtifact(file_index_bench);
+        run_bench.step.dependOn(&install_bench.step);
+        run_bench.addPassthruArgs();
+        const run_bench_step = b.step("run-bench-file-index", "Build and run file_index search benchmark");
+        run_bench_step.dependOn(&run_bench.step);
 
-    const run_ui_activity_bench = b.addRunArtifact(ui_activity_bench);
-    run_ui_activity_bench.step.dependOn(&install_ui_activity_bench.step);
-    const run_ui_activity_bench_step = b.step(
-        "run-bench-ui-activity",
-        "Build and run the UI activity progress benchmark",
-    );
-    run_ui_activity_bench_step.dependOn(&run_ui_activity_bench.step);
+        const file_index_bench_tests = b.addTest(.{
+            .root_module = file_index_bench.root_module,
+        });
+        const run_file_index_bench_tests = runTests(b, file_index_bench_tests);
+        test_step.dependOn(&run_file_index_bench_tests.step);
+        const test_file_index_bench_step = b.step(
+            "test-bench-file-index",
+            "Run the file_index search benchmark's tests",
+        );
+        test_file_index_bench_step.dependOn(&run_file_index_bench_tests.step);
 
-    const ui_activity_bench_tests = b.addTest(.{
-        .root_module = b.createModule(.{
-            .root_source_file = b.path("benchmarks/activity_progress.zig"),
-            .target = target,
-            .optimize = optimize,
-        }),
-    });
-    ui_activity_bench_tests.root_module.addImport(
-        "benchmark_exports",
-        benchmark_exports_mod,
-    );
-    const run_ui_activity_bench_tests = runTests(b, ui_activity_bench_tests);
-    test_step.dependOn(&run_ui_activity_bench_tests.step);
-    const test_ui_activity_bench_step = b.step(
-        "test-ui-activity-benchmark",
-        "Run UI activity benchmark policy tests",
-    );
-    test_ui_activity_bench_step.dependOn(&run_ui_activity_bench_tests.step);
+        // --- grep_files scan benchmark ---
+        const grep_bench = b.addExecutable(.{
+            .name = "grep-bench",
+            .root_module = b.createModule(.{
+                .root_source_file = b.path("benchmarks/grep_bench.zig"),
+                .target = target,
+                .optimize = optimize,
+                .link_libc = true,
+            }),
+        });
+        grep_bench.root_module.addImport("benchmark_exports", benchmark_exports_mod);
+        const install_grep_bench = b.addInstallArtifact(grep_bench, .{});
+        const bench_grep_step = b.step("bench-grep", "Build the grep_files scan benchmark");
+        bench_grep_step.dependOn(&install_grep_bench.step);
 
-    // --- file-diff approval review benchmark ---
-    const approval_review_bench = b.addExecutable(.{
-        .name = "approval-review-bench",
-        .root_module = b.createModule(.{
-            .root_source_file = b.path("benchmarks/approval_review.zig"),
-            .target = target,
-            .optimize = optimize,
-            .link_libc = true,
-        }),
-    });
-    approval_review_bench.root_module.addImport(
-        "benchmark_exports",
-        benchmark_exports_mod,
-    );
-    const install_approval_review_bench = b.addInstallArtifact(
-        approval_review_bench,
-        .{},
-    );
-    const approval_review_bench_step = b.step(
-        "bench-approval-review",
-        "Build the file-diff approval review benchmark",
-    );
-    approval_review_bench_step.dependOn(&install_approval_review_bench.step);
+        const run_grep_bench = b.addRunArtifact(grep_bench);
+        run_grep_bench.step.dependOn(&install_grep_bench.step);
+        run_grep_bench.addPassthruArgs();
+        const run_bench_grep_step = b.step("run-bench-grep", "Build and run the grep_files scan benchmark");
+        run_bench_grep_step.dependOn(&run_grep_bench.step);
 
-    const run_approval_review_bench = b.addRunArtifact(approval_review_bench);
-    run_approval_review_bench.step.dependOn(&install_approval_review_bench.step);
-    run_approval_review_bench.addPassthruArgs();
-    const run_approval_review_bench_step = b.step(
-        "run-bench-approval-review",
-        "Build and run the file-diff approval review benchmark",
-    );
-    run_approval_review_bench_step.dependOn(&run_approval_review_bench.step);
+        // --- UI activity progress benchmark ---
+        const ui_activity_bench = b.addExecutable(.{
+            .name = "ui-activity-progress-bench",
+            .root_module = b.createModule(.{
+                .root_source_file = b.path("benchmarks/activity_progress.zig"),
+                .target = target,
+                .optimize = optimize,
+                .link_libc = true,
+            }),
+        });
+        ui_activity_bench.root_module.addImport(
+            "benchmark_exports",
+            benchmark_exports_mod,
+        );
+        ui_activity_bench_opt = ui_activity_bench;
+        const install_ui_activity_bench = b.addInstallArtifact(ui_activity_bench, .{});
+        const ui_activity_bench_step = b.step(
+            "bench-ui-activity",
+            "Build the UI activity progress benchmark",
+        );
+        ui_activity_bench_step.dependOn(&install_ui_activity_bench.step);
 
-    const approval_review_bench_tests = b.addTest(.{
-        .root_module = b.createModule(.{
-            .root_source_file = b.path("benchmarks/approval_review.zig"),
-            .target = target,
-            .optimize = optimize,
-        }),
-    });
-    approval_review_bench_tests.root_module.addImport(
-        "benchmark_exports",
-        benchmark_exports_mod,
-    );
-    const run_approval_review_bench_tests = runTests(b, approval_review_bench_tests);
-    test_step.dependOn(&run_approval_review_bench_tests.step);
-    const test_approval_review_bench_step = b.step(
-        "test-approval-review-benchmark",
-        "Run file-diff approval review benchmark qualification tests",
-    );
-    test_approval_review_bench_step.dependOn(
-        &run_approval_review_bench_tests.step,
-    );
+        const run_ui_activity_bench = b.addRunArtifact(ui_activity_bench);
+        run_ui_activity_bench.step.dependOn(&install_ui_activity_bench.step);
+        const run_ui_activity_bench_step = b.step(
+            "run-bench-ui-activity",
+            "Build and run the UI activity progress benchmark",
+        );
+        run_ui_activity_bench_step.dependOn(&run_ui_activity_bench.step);
+
+        const ui_activity_bench_tests = b.addTest(.{
+            .root_module = b.createModule(.{
+                .root_source_file = b.path("benchmarks/activity_progress.zig"),
+                .target = target,
+                .optimize = optimize,
+            }),
+        });
+        ui_activity_bench_tests.root_module.addImport(
+            "benchmark_exports",
+            benchmark_exports_mod,
+        );
+        const run_ui_activity_bench_tests = runTests(b, ui_activity_bench_tests);
+        test_step.dependOn(&run_ui_activity_bench_tests.step);
+        const test_ui_activity_bench_step = b.step(
+            "test-ui-activity-benchmark",
+            "Run UI activity benchmark policy tests",
+        );
+        test_ui_activity_bench_step.dependOn(&run_ui_activity_bench_tests.step);
+
+        // --- file-diff approval review benchmark ---
+        const approval_review_bench = b.addExecutable(.{
+            .name = "approval-review-bench",
+            .root_module = b.createModule(.{
+                .root_source_file = b.path("benchmarks/approval_review.zig"),
+                .target = target,
+                .optimize = optimize,
+                .link_libc = true,
+            }),
+        });
+        approval_review_bench.root_module.addImport(
+            "benchmark_exports",
+            benchmark_exports_mod,
+        );
+        approval_review_bench_opt = approval_review_bench;
+        const install_approval_review_bench = b.addInstallArtifact(
+            approval_review_bench,
+            .{},
+        );
+        const approval_review_bench_step = b.step(
+            "bench-approval-review",
+            "Build the file-diff approval review benchmark",
+        );
+        approval_review_bench_step.dependOn(&install_approval_review_bench.step);
+
+        const run_approval_review_bench = b.addRunArtifact(approval_review_bench);
+        run_approval_review_bench.step.dependOn(&install_approval_review_bench.step);
+        run_approval_review_bench.addPassthruArgs();
+        const run_approval_review_bench_step = b.step(
+            "run-bench-approval-review",
+            "Build and run the file-diff approval review benchmark",
+        );
+        run_approval_review_bench_step.dependOn(&run_approval_review_bench.step);
+
+        const approval_review_bench_tests = b.addTest(.{
+            .root_module = b.createModule(.{
+                .root_source_file = b.path("benchmarks/approval_review.zig"),
+                .target = target,
+                .optimize = optimize,
+            }),
+        });
+        approval_review_bench_tests.root_module.addImport(
+            "benchmark_exports",
+            benchmark_exports_mod,
+        );
+        const run_approval_review_bench_tests = runTests(b, approval_review_bench_tests);
+        test_step.dependOn(&run_approval_review_bench_tests.step);
+        const test_approval_review_bench_step = b.step(
+            "test-approval-review-benchmark",
+            "Run file-diff approval review benchmark qualification tests",
+        );
+        test_approval_review_bench_step.dependOn(
+            &run_approval_review_bench_tests.step,
+        );
+    }
 
     const pgso_ir_step = b.step(
         "pgso-ir",
@@ -471,9 +486,9 @@ pub fn build(b: *std.Build) void {
     if (pgso_artifact) |artifact| {
         const selected: *std.Build.Step.Compile = switch (artifact) {
             .vouy => exe,
-            .file_index => file_index_bench,
-            .ui_activity => ui_activity_bench,
-            .approval_review => approval_review_bench,
+            .file_index => file_index_bench_opt orelse exe,
+            .ui_activity => ui_activity_bench_opt orelse exe,
+            .approval_review => approval_review_bench_opt orelse exe,
             .unit_tests => pgso_tests,
         };
         const output_name = switch (artifact) {

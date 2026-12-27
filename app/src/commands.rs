@@ -160,7 +160,7 @@ pub static ALL: &[Command] = &[
     // Model and access
     app("model", "cube", Group::Model, "Change the model", "[name]", |a, arg, _, cx| a.setting_or_menu("model", arg, cx)),
     app("effort", "gauge", Group::Model, "Change how long it thinks", "[level]", |a, arg, _, cx| a.setting_or_menu("effort", arg, cx)),
-    app("mode", "hand", Group::Model, "Choose what Vouy may do without asking", "[ask or full]", |a, arg, _, cx| a.setting_or_menu("mode", arg, cx)),
+    app("mode", "hand", Group::Model, "Choose what Vectorai may do without asking", "[ask or full]", |a, arg, _, cx| a.setting_or_menu("mode", arg, cx)),
     app("providers", "plug", Group::Model, "Connect a provider", "", |a, _, _, cx| a.show_settings(Section::Providers, cx)),
     // Around Vouy
     Command {
@@ -178,12 +178,12 @@ pub static ALL: &[Command] = &[
         }
         a.send(format!("/attention {arg}"), cx);
     }),
-    app("memory", "memory", Group::Vouy, "See what Vouy remembers, or add to it", "[something to remember]", |a, arg, _, cx| {
+    app("memory", "memory", Group::Vouy, "See what Vectorai remembers, or add to it", "[something to remember]", |a, arg, _, cx| {
         if arg.is_empty() {
             return a.open_right_tab(RightTab::Memory, cx);
         }
         let note = match crate::memory::add("project", &a.active_cwd(), "note", arg, "") {
-            Ok(_) => tr("Vouy will remember that in this project."),
+            Ok(_) => tr("Vectorai will remember that in this project."),
             Err(e) => tr(&e),
         };
         a.extras_notice(note, cx);
@@ -192,7 +192,7 @@ pub static ALL: &[Command] = &[
     app("search", "search-code", Group::Vouy, "Search in all tasks", "[text]", |a, arg, window, cx| a.search_all(arg, window, cx)),
     app("today", "calendar", Group::Vouy, "What you did today", "", |a, _, window, cx| a.run_extra(crate::extras::TODAY, window, cx)),
     app("voice", "mic", Group::Vouy, "Speak instead of typing", "", |a, _, _, cx| a.toggle_dictation(crate::i18n::code(), cx)),
-    app("pet", "pet", Group::Vouy, "Show or hide Vouy on the desktop", "", |_, _, _, cx| crate::view_pet::flip(cx)),
+    app("pet", "pet", Group::Vouy, "Show or hide Vectorai on the desktop", "", |_, _, _, cx| crate::view_pet::flip(cx)),
     app("theme", "s-appearance", Group::Vouy, "Change the colors", "[name]", |a, arg, _, cx| {
         let want = arg.to_lowercase();
         if want.is_empty() {

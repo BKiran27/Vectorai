@@ -194,7 +194,7 @@ fn main() {
                             }
                         }
                     } else {
-                        println!("Usage: vouy import <scan|all|claude|codex|opencode|antigravity|gemini|cursor|aider|continue>");
+                        println!("Usage: vectorai import <scan|all|claude|codex|opencode|antigravity|gemini|cursor|aider|continue>");
                         std::process::exit(0);
                     }
                 }
@@ -228,7 +228,7 @@ fn main() {
                     serde_json::json!({"action": "delete", "id": id})
                 }
                 _ => {
-                    println!("Usage: vouy memory <list|search <query>|add [--project|--global] <note>|rm <id>>");
+                    println!("Usage: vectorai memory <list|search <query>|add [--project|--global] <note>|rm <id>>");
                     std::process::exit(0);
                 }
             };

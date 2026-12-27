@@ -656,7 +656,7 @@ fn run_macos_single(action: &str, input: &Value) -> Value {
             json!({"ok": true})
         }
         "pill" => {
-            let text = input["text"].as_str().unwrap_or("Vouy is working...");
+            let text = input["text"].as_str().unwrap_or("Vectorai is working...");
             crate::preview::glide_exec_action(&json!({"op": "activity", "label": brief(text)}).to_string());
             json!({"ok": true, "shown": "pill"})
         }

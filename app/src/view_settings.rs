@@ -64,6 +64,8 @@ pub struct Prefs {
     /// Local servers found on this computer, with their addresses.
     pub local: Vec<(&'static str, String)>,
     pub pair_qr: Option<(String, std::path::PathBuf)>,
+    pub provider_test: std::collections::HashMap<String, (bool, String)>,
+    pub testing_provider: Option<String>,
 }
 
 impl Prefs {
@@ -143,6 +145,8 @@ impl Prefs {
                 cli_checked: false,
                 local: vec![],
                 pair_qr: None,
+                provider_test: std::collections::HashMap::new(),
+                testing_provider: None,
             },
             subs,
         )
@@ -231,10 +235,47 @@ impl VouyApp {
         let key = self.prefs.key.read(cx).text().to_string();
         let res = config::save_key(&name, &key);
         if res.is_ok() {
+            self.prefs.provider_test.remove(&name);
             self.prefs.key_for = None;
             self.prefs.key.update(cx, |i, cx| i.clear(cx));
         }
         self.done(res, "Key saved on this device", true, cx);
+    }
+
+    pub fn test_provider(&mut self, name: String, cx: &mut Context<Self>) {
+        if self.prefs.testing_provider.is_some() {
+            return;
+        }
+        self.prefs.testing_provider = Some(name.clone());
+        self.prefs.provider_test.remove(&name);
+        cx.spawn(async move |this, cx| {
+            let n = name.clone();
+            let res = cx.background_executor().spawn(async move { crate::model_catalog::probe_provider(&n) }).await;
+            let _ = this.update(cx, |app, cx| {
+                if app.prefs.testing_provider.as_deref() == Some(name.as_str()) {
+                    app.prefs.testing_provider = None;
+                }
+                match res {
+                    Ok(probe) => {
+                        let count = probe.models.len();
+                        let ms = probe.latency_ms;
+                        if !probe.models.is_empty() {
+                            let mut live = cx.global::<crate::model_catalog::Live>().clone();
+                            live.models.insert(name.clone(), probe.models);
+                            live.offline.retain(|o| o != &name);
+                            cx.set_global(live);
+                        }
+                        app.prefs.provider_test.insert(name, (true, crate::tf!("Connected · {count} models ({ms}ms)", count = count, ms = ms)));
+                    }
+                    Err(e) => {
+                        app.prefs.provider_test.insert(name, (false, tr(&e)));
+                    }
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+        cx.notify();
     }
 
     fn oauth_sign_in(&mut self, p: &Provider, cx: &mut Context<Self>) {
@@ -569,7 +610,7 @@ impl VouyApp {
 
     fn provider_row(&self, p: &Provider, cx: &mut Context<Self>) -> AnyElement {
         let t = *Theme::get(cx);
-        let sub = match p.kind {
+        let mut sub = match p.kind {
             Kind::Account => Some(match (p.connected, &p.model) {
                 (true, Some(m)) => format!("{}  ·  {m}", tr("Signed in")),
                 (true, None) => tr("Signed in"),
@@ -582,7 +623,15 @@ impl VouyApp {
             })),
             Kind::Local => Some(format!("{}  ·  {}", p.base_url.as_deref().map(Self::host).unwrap_or_default(), tr("no key needed"))),
         };
+        if let Some((ok, msg)) = self.prefs.provider_test.get(&p.name) {
+            let tag = if *ok { "✓" } else { "!" };
+            sub = Some(match sub {
+                Some(s) => format!("{s}  ·  {tag} {msg}"),
+                None => format!("{tag} {msg}"),
+            });
+        }
         let n = p.name.clone();
+        let testing = self.prefs.testing_provider.as_deref() == Some(p.name.as_str());
         let mut right = div().flex().items_center();
         match p.kind {
             Kind::Account => {
@@ -602,6 +651,16 @@ impl VouyApp {
                 }
             }
             Kind::Key => {
+                if p.connected {
+                    let n_test = n.clone();
+                    if testing {
+                        right = right.child(div().px(px(8.)).child(spinner(SharedString::from(format!("tst-{n}")), 14., t.muted)));
+                    } else {
+                        right = right.child(self.link(SharedString::from(format!("test-{n}")), tr("Test"), false, cx).on_click(cx.listener(move |this, _, _, cx| {
+                            this.test_provider(n_test.clone(), cx);
+                        })));
+                    }
+                }
                 let n2 = n.clone();
                 right = right.child(self.link(SharedString::from(format!("key-{n}")), tr(if p.key_hint.is_some() { "Change key" } else { "Add key" }), p.key_hint.is_none() && !p.connected, cx).on_click(cx.listener(move |this, _, window, cx| {
                     this.prefs.key_for = Some(n2.clone());
@@ -610,7 +669,16 @@ impl VouyApp {
                     cx.notify();
                 })));
             }
-            Kind::Local => {}
+            Kind::Local => {
+                let n_test = n.clone();
+                if testing {
+                    right = right.child(div().px(px(8.)).child(spinner(SharedString::from(format!("tst-{n}")), 14., t.muted)));
+                } else {
+                    right = right.child(self.link(SharedString::from(format!("test-{n}")), tr("Test"), false, cx).on_click(cx.listener(move |this, _, _, cx| {
+                        this.test_provider(n_test.clone(), cx);
+                    })));
+                }
+            }
         }
         if !p.builtin {
             let n3 = n.clone();
@@ -1404,7 +1472,7 @@ impl VouyApp {
                 );
             }
             if options.is_empty() {
-                rows.push(div().py(px(8.)).text_size(px(13.)).text_color(t.muted).child(tr("Open a chat once so Vouy can list your models.")).into_any_element());
+                rows.push(div().py(px(8.)).text_size(px(13.)).text_color(t.muted).child(tr("Open a chat once so Vectorai can list your models.")).into_any_element());
             } else {
                 rows.push(add.into_any_element());
             }
@@ -1477,7 +1545,7 @@ impl VouyApp {
                 self.icon_row(
                     "glide",
                     tr("Glide"),
-                    Some(tr("Talk with Vouy while sharing your screen")),
+                    Some(tr("Talk with Vectorai while sharing your screen")),
                     Some("Beta"),
                     toggle("beta-glide", glide_beta, cx)
                         .on_click(cx.listener(move |this, _, _, cx| {
@@ -1504,7 +1572,7 @@ impl VouyApp {
         let on = config::notifications();
         out.push(self.group(
             "Notifications",
-            vec![self.row(tr("System notifications"), Some(tr("Only while Vouy is in the background. Click one to open its task")), toggle("notif", on, cx).on_click(cx.listener(move |this, _, _, cx| {
+            vec![self.row(tr("System notifications"), Some(tr("Only while Vectorai is in the background. Click one to open its task")), toggle("notif", on, cx).on_click(cx.listener(move |this, _, _, cx| {
                 let res = config::set_notifications(!on);
                 this.done(res, if on { "Notifications off" } else { "Notifications on" }, false, cx);
             })).into_any_element(), cx).into_any_element(),
@@ -1517,7 +1585,7 @@ impl VouyApp {
             })).into_any_element(),
             {
                 let snd = crate::db::pref("sound").and_then(|v| v.as_bool()).unwrap_or(true);
-                self.row(tr("Play a sound when a task finishes"), Some(tr("Plays the Vouy chime when a task completes")), toggle("sound", snd, cx).on_click(cx.listener(move |_, _, _, cx| {
+                self.row(tr("Play a sound when a task finishes"), Some(tr("Plays the Vectorai chime when a task completes")), toggle("sound", snd, cx).on_click(cx.listener(move |_, _, _, cx| {
                     let _ = crate::db::set_pref("sound", serde_json::json!(!snd));
                     if !snd {
                         crate::config::play_done_sound();
@@ -1527,7 +1595,7 @@ impl VouyApp {
             },
             {
                 let shown = crate::tray::enabled();
-                self.row(tr("Show Vouy in the menu bar"), Some(tr("See running tasks and start a new one from the menu bar")), toggle("menubar", shown, cx).on_click(cx.listener(move |this, _, _, cx| {
+                self.row(tr("Show Vectorai in the menu bar"), Some(tr("See running tasks and start a new one from the menu bar")), toggle("menubar", shown, cx).on_click(cx.listener(move |this, _, _, cx| {
                     let _ = crate::db::set_pref("menu_bar", serde_json::json!(!shown));
                     if shown {
                         crate::tray::remove();
@@ -1589,7 +1657,7 @@ impl VouyApp {
             out.push(self.group(
                 "Memory & Storage",
                 vec![
-                    self.row(tr("What Vouy remembers about you"), Some(if count == 0 { tr("Nothing yet. Add notes or tell Vouy to remember something.") } else { crate::tf!("{count} notes", count = count) }), open.into_any_element(), cx).into_any_element(),
+                    self.row(tr("What Vectorai remembers about you"), Some(if count == 0 { tr("Nothing yet. Add notes or tell Vectorai to remember something.") } else { crate::tf!("{count} notes", count = count) }), open.into_any_element(), cx).into_any_element(),
                     self.row(tr("Local cache"), Some(tr("Remove temporary screenshots, greetings, and simulator frames")), clear_cache.into_any_element(), cx).into_any_element(),
                 ],
                 cx,
@@ -1628,7 +1696,7 @@ impl VouyApp {
                             .gap(px(8.))
                             .when(saved.is_some(), |d| {
                                 d.child(button("imsg-test", tr("Send a test"), false, cx).on_click(cx.listener(|this, _, _, cx| {
-                                    let res = crate::config::imessage_to().ok_or_else(|| "Add a number or email first".to_string()).and_then(|to| crate::config::send_imessage(&to, &crate::i18n::tr("Hey, it's Vouy. Just checking this reaches you.")));
+                                    let res = crate::config::imessage_to().ok_or_else(|| "Add a number or email first".to_string()).and_then(|to| crate::config::send_imessage(&to, &crate::i18n::tr("Hey, it's Vectorai. Just checking this reaches you.")));
                                     this.done(res, "Test message sent", false, cx);
                                 })))
                             })
@@ -1641,7 +1709,7 @@ impl VouyApp {
                     .into_any_element(),
                 self.row(
                     tr("24/7 iMessage bridge"),
-                    Some(tr("Answer incoming texts from your number even when Vouy is closed. Supports 'in project: task', 'dynamic: task', and 'remind'.")),
+                    Some(tr("Answer incoming texts from your number even when Vectorai is closed. Supports 'in project: task', 'dynamic: task', and 'remind'.")),
                     toggle("imsg-bridge", bridge_on, cx)
                         .on_click(cx.listener(move |this, _, _, cx| {
                             let next = !bridge_on;
@@ -1675,7 +1743,7 @@ impl VouyApp {
                 imsg_rows.push(
                     self.row(
                         tr("Full Disk Access needed"),
-                        Some(tr("Allow Vouy to read ~/Library/Messages/chat.db so incoming texts can be answered.")),
+                        Some(tr("Allow Vectorai to read ~/Library/Messages/chat.db so incoming texts can be answered.")),
                         button("imsg-fda", tr("Open Privacy settings"), false, cx)
                             .on_click(cx.listener(|_, _, _, _| {
                                 crate::imessage_bridge::open_full_disk_access_settings();
@@ -1722,7 +1790,7 @@ impl VouyApp {
                                 .gap(px(8.))
                                 .when(have_mail, |d| {
                                     d.child(button("mail-test", tr("Send a test"), false, cx).on_click(cx.listener(|this, _, _, cx| {
-                                        let res = crate::config::email_all("Vouy", &crate::i18n::tr("Hey, it's Vouy. Just checking this reaches you.")).map(|_| ());
+                                        let res = crate::config::email_all("Vectorai", &crate::i18n::tr("Hey, it's Vectorai. Just checking this reaches you.")).map(|_| ());
                                         this.done(res, "Test email sent", false, cx);
                                     })))
                                 })
@@ -1850,7 +1918,7 @@ impl VouyApp {
                                     }
                                     let tok = crate::remote_server::generate_passkey_token();
                                     let url = crate::remote_server::tunnel_url().unwrap_or_else(|| format!("http://{}:{port}", local_lan_ip()));
-                                    let pair_uri = format!("vouy://pair?url={url}&token={tok}");
+                                    let pair_uri = format!("vectorai://pair?url={url}&token={tok}");
                                     cx.write_to_clipboard(gpui::ClipboardItem::new_string(pair_uri.clone()));
                                     match generate_pair_qr(&pair_uri) {
                                         Ok(path) => {
@@ -1871,7 +1939,7 @@ impl VouyApp {
                                     }
                                     let tok = crate::remote_server::generate_passkey_token();
                                     let url = crate::remote_server::tunnel_url().unwrap_or_else(|| format!("http://{}:{port}", local_lan_ip()));
-                                    let pair_uri = format!("vouy://pair?url={url}&token={tok}");
+                                    let pair_uri = format!("vectorai://pair?url={url}&token={tok}");
                                     cx.write_to_clipboard(gpui::ClipboardItem::new_string(pair_uri));
                                     this.done(Ok(()), "Mobile pair link copied", false, cx);
                                 })),
@@ -2184,13 +2252,13 @@ impl VouyApp {
         let (title, sub, action) = match &self.update {
             State::Idle => (tr("Updates"), None, check(tr("Check now"), cx)),
             State::Checking => (tr("Checking for updates"), None, div().into_any_element()),
-            State::Latest => (tr("Vouy is up to date"), None, check(tr("Check again"), cx)),
+            State::Latest => (tr("Vectorai is up to date"), None, check(tr("Check again"), cx)),
             State::Available(r) => (
-                crate::tf!("Vouy {version} is ready", version = r.version),
+                crate::tf!("Vectorai {version} is ready", version = r.version),
                 (!r.notes.is_empty()).then(|| r.notes.clone()),
                 button("update-install", tr("Update and restart"), true, cx).on_click(cx.listener(|this, _, _, cx| this.install_update(cx))).into_any_element(),
             ),
-            State::Installing => (tr("Downloading the update"), Some(tr("Vouy restarts when it is ready")), div().into_any_element()),
+            State::Installing => (tr("Downloading the update"), Some(tr("Vectorai restarts when it is ready")), div().into_any_element()),
             State::Failed(e) => (tr("The update did not finish"), Some(tr(e)), check(tr("Try again"), cx)),
         };
         self.row(title, sub, action, cx).into_any_element()
@@ -2199,6 +2267,14 @@ impl VouyApp {
     fn page_about(&self, cx: &mut Context<Self>) -> Vec<AnyElement> {
         let t = *Theme::get(cx);
         let changelog: &[(&str, &str)] = &[
+            ("0.1.54", "Live provider connection tests with model count & latency, refreshed Windows desktop/shortcut icon cache, and unified Vectorai UI prompts & docs."),
+            ("0.1.53", "Vectorai OAuth client metadata discovery (CIMD), GitHub Releases auto-updater fallback, strict Remote Server CORS, and CLI bridge stability."),
+            ("0.1.51", "Cross-platform CI test reliability, Windows ACLs for API keys, and Linux/macOS packaging fixes."),
+            ("0.1.46", "Independent Vectorai branding assets across Windows, macOS, and Linux, plus Crew team task delete support."),
+            ("0.1.41", "New Glide automation panel, Whiteboard editor, 27+ new AI providers, Copilot Auto, Memory rules, and Review secret checks."),
+            ("0.1.40", "OpenCode CLI bridge, automatic local CLI discovery, Kimi & Copilot auth fixes, and flush window layout."),
+            ("0.1.39", "Talk to Subagents, 24 new workspace tools, slash & $ commands, Archive, and redesigned Review/Crew/Tides."),
+            ("0.1.37", "Crew multi-agent relay, Turn checkpoints & Undo, Side Panel Folios, Find in task, and Photo/Video viewer."),
             ("0.1.24", "Characters stay in Crew."),
             ("0.1.23", "Task timing, project menus and faster conversation updates."),
             ("0.1.22", "Meta Muse, provider console shortcuts and clearer API setup."),
@@ -2298,7 +2374,7 @@ impl VouyApp {
                     }
                     self.row(sk.name.clone(), Some(desc), icon_button(("rm-skill", i), "trash", 15., cx, cx.listener(move |this, _, _, cx| {
                         let res = config::remove_skill(&path);
-                        this.done(res, "Skill moved to ~/.vouy/trash", false, cx);
+                        this.done(res, "Skill moved to trash", false, cx);
                     })).into_any_element(), cx)
                     .into_any_element()
                 })
@@ -2718,7 +2794,7 @@ impl VouyApp {
             self.icon_row(
                 "laptop",
                 tr("Computer use"),
-                Some(tr("Allow Vouy and Glide to inspect open apps, capture the screen, and automate desktop actions across macOS, Linux, and Windows")),
+                Some(tr("Allow Vectorai and Glide to inspect open apps, capture the screen, and automate desktop actions across macOS, Linux, and Windows")),
                 None,
                 toggle("cap-cu", comp, cx)
                     .on_click(cx.listener(move |_, _, _, cx| {

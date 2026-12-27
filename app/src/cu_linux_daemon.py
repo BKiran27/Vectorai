@@ -1101,7 +1101,7 @@ class LinuxComputerUse:
             try:
                 return self.scene()
             except ImportError:
-                return {"ok": False, "error": "Install python3-pyatspi so Vouy can read the screen."}
+                return {"ok": False, "error": "Install python3-pyatspi so Vectorai can read the screen."}
 
         if action == "has_app":
             return {"ok": self.has_app(str(req.get("app") or ""))}

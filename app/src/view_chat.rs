@@ -262,11 +262,11 @@ impl VouyApp {
             buttons = buttons.child(crate::ui::button(SharedString::from(format!("perm-{id}")), name, i == 0, cx).on_click(cx.listener(move |this, _, _, cx| answer(this, id.clone(), cx))));
         }
         let (what, act) = match kind {
-            "execute" => (tr("Allow Vouy to run this command?"), Act::Run),
-            "edit" => (tr("Allow Vouy to edit this file?"), Act::Edit),
-            "delete" => (tr("Allow Vouy to delete this?"), Act::Delete),
-            "fetch" => (tr("Allow Vouy to open this link?"), Act::Page),
-            _ => (tr("Allow Vouy to use this tool?"), Act::Other),
+            "execute" => (tr("Allow Vectorai to run this command?"), Act::Run),
+            "edit" => (tr("Allow Vectorai to edit this file?"), Act::Edit),
+            "delete" => (tr("Allow Vectorai to delete this?"), Act::Delete),
+            "fetch" => (tr("Allow Vectorai to open this link?"), Act::Page),
+            _ => (tr("Allow Vectorai to use this tool?"), Act::Other),
         };
         let tint = act.tint(&t);
         crate::view_steps::card(&t)

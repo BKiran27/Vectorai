@@ -23,14 +23,37 @@ fn is_anthropic(protocol: &str, url: &str) -> bool {
     protocol == "anthropic-messages" || url.contains("api.anthropic.com")
 }
 
-fn get(url: &str, key: Option<&str>, anthropic: bool) -> Option<Value> {
+pub struct ProbeResult {
+    pub models: Vec<String>,
+    pub latency_ms: u128,
+}
+
+fn classify_http_error(status: u16, body: &[u8]) -> String {
+    let api_msg = serde_json::from_slice::<Value>(body)
+        .ok()
+        .and_then(|v| v["error"]["message"].as_str().or_else(|| v["message"].as_str()).map(str::to_string))
+        .filter(|s| !s.trim().is_empty())
+        .map(|s| s.chars().take(90).collect::<String>());
+    match status {
+        401 => "Authentication failed (HTTP 401) — check your API key".into(),
+        403 => "Access denied (HTTP 403) — check key permissions".into(),
+        404 => "Models endpoint not found (HTTP 404) — verify Base URL".into(),
+        429 => "Rate limited (HTTP 429) — try again in a moment".into(),
+        s => match api_msg {
+            Some(m) => format!("HTTP {s}: {m}"),
+            None => format!("Provider returned HTTP {s}"),
+        },
+    }
+}
+
+fn get_detailed(url: &str, key: Option<&str>, anthropic: bool) -> Result<Value, String> {
     let mut child = crate::engine::silent_cmd("curl")
-        .args(["-s", "-f", "-m", "6", "-H", "@-", url])
+        .args(["-sS", "-m", "8", "-w", "\n%{http_code}", "-H", "@-", url])
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
-        .stderr(Stdio::null())
+        .stderr(Stdio::piped())
         .spawn()
-        .ok()?;
+        .map_err(|e| format!("Failed to start curl: {e}"))?;
     let header = if anthropic {
         match key {
             Some(k) => format!("x-api-key: {k}\nanthropic-version: 2023-06-01\nAccept: application/json\n"),
@@ -42,12 +65,95 @@ fn get(url: &str, key: Option<&str>, anthropic: bool) -> Option<Value> {
             None => "Accept: application/json\n".into(),
         }
     };
-    child.stdin.take()?.write_all(header.as_bytes()).ok()?;
-    let out = child.wait_with_output().ok()?;
-    if !out.status.success() {
-        return None;
+    if let Some(mut stdin) = child.stdin.take() {
+        stdin.write_all(header.as_bytes()).map_err(|e| e.to_string())?;
     }
-    serde_json::from_slice(&out.stdout).ok()
+    let out = child.wait_with_output().map_err(|e| e.to_string())?;
+    if !out.status.success() {
+        let err = String::from_utf8_lossy(&out.stderr).trim().to_string();
+        return Err(if err.is_empty() { "Could not reach provider".into() } else { err });
+    }
+    let raw = &out.stdout;
+    let (body, status_bytes) = match raw.iter().rposition(|&b| b == b'\n') {
+        Some(pos) => (&raw[..pos], &raw[pos + 1..]),
+        None => (&[][..], raw.as_slice()),
+    };
+    let status: u16 = std::str::from_utf8(status_bytes).unwrap_or("").trim().parse().unwrap_or(0);
+    if !(200..300).contains(&status) {
+        return Err(classify_http_error(status, body));
+    }
+    serde_json::from_slice(body).map_err(|_| "Provider returned invalid JSON".into())
+}
+
+fn get(url: &str, key: Option<&str>, anthropic: bool) -> Option<Value> {
+    get_detailed(url, key, anthropic).ok()
+}
+
+pub fn probe_provider(name: &str) -> Result<ProbeResult, String> {
+    let started = std::time::Instant::now();
+    if name == crate::ollama_cloud::NAME {
+        let models = crate::ollama_cloud::models();
+        return if models.is_empty() {
+            Err("Ollama Cloud is unreachable or returned no models".into())
+        } else {
+            Ok(ProbeResult { models, latency_ms: started.elapsed().as_millis() })
+        };
+    }
+    if name == crate::copilot::NAME {
+        let models = crate::copilot::models();
+        return if models.is_empty() {
+            Err("Sign in to GitHub Copilot first".into())
+        } else {
+            Ok(ProbeResult { models, latency_ms: started.elapsed().as_millis() })
+        };
+    }
+    let dir = crate::config::dir();
+    let settings = read(&dir.join("settings.json"));
+    let keys = read(&dir.join("keys.json"));
+    let p = settings["providers"]
+        .get(name)
+        .filter(|v| v.is_object())
+        .ok_or_else(|| format!("Provider {name} is not configured"))?;
+    let base = p["base_url"]
+        .as_str()
+        .map(|s| s.trim_end_matches('/').to_string())
+        .filter(|s| !s.is_empty())
+        .ok_or_else(|| format!("Provider {name} has no Base URL"))?;
+    let protocol = p["protocol"].as_str().unwrap_or("");
+    let env = p["auth"]["env"].as_str();
+    let key = keys[name]
+        .as_str()
+        .map(str::to_string)
+        .or_else(|| env.and_then(|e| std::env::var(e).ok()))
+        .filter(|k| !k.trim().is_empty());
+    let needs_key = p["auth"]["type"].as_str() == Some("bearer");
+    if needs_key && key.is_none() {
+        return Err("Add an API key first".into());
+    }
+    let anthropic = is_anthropic(protocol, &base);
+    let first = get_detailed(&format!("{base}/models"), key.as_deref(), anthropic);
+    let mut ids = match first {
+        Ok(v) => parse_ids(&v),
+        Err(err) if is_local(&base) => {
+            let root = base.trim_end_matches("/v1");
+            match get_detailed(&format!("{root}/api/tags"), None, false) {
+                Ok(v) => parse_ids(&v),
+                Err(_) => return Err(err),
+            }
+        }
+        Err(err) => return Err(err),
+    };
+    if ids.is_empty() && is_local(&base) {
+        let root = base.trim_end_matches("/v1");
+        if let Ok(v) = get_detailed(&format!("{root}/api/tags"), None, false) {
+            ids = parse_ids(&v);
+        }
+    }
+    ids.sort_by_key(|id| !id.ends_with(":free"));
+    Ok(ProbeResult {
+        models: ids,
+        latency_ms: started.elapsed().as_millis(),
+    })
 }
 
 fn is_non_chat_model(id: &str) -> bool {
@@ -243,5 +349,15 @@ mod tests {
             ]
         });
         assert_eq!(parse_ids(&gemini), vec!["gemini-2.5-pro", "gpt-5"]);
+    }
+
+    #[test]
+    fn classifies_http_errors_without_exposing_keys() {
+        let e401 = super::classify_http_error(401, br#"{"error":{"message":"bad key"}}"#);
+        assert!(e401.contains("401") && !e401.contains("sk-"));
+        let e404 = super::classify_http_error(404, b"Not Found");
+        assert!(e404.contains("404"));
+        let e500 = super::classify_http_error(500, br#"{"error":{"message":"backend overloaded"}}"#);
+        assert!(e500.contains("HTTP 500") && e500.contains("backend overloaded"));
     }
 }

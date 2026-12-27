@@ -1,5 +1,5 @@
 #ifndef VERSION
-  #define VERSION "0.1.53"
+  #define VERSION "0.1.54"
 #endif
 
 [Setup]
@@ -23,7 +23,7 @@ SetupIconFile=..\..\assets\branding\windows\vectorai.ico
 Compression=lzma2
 SolidCompression=yes
 PrivilegesRequired=lowest
-UninstallDisplayIcon={app}\Vectorai.exe
+UninstallDisplayIcon={app}\Vectorai.ico
 ChangesAssociations=yes
 CloseApplications=force
 
@@ -31,11 +31,12 @@ CloseApplications=force
 Source: "..\..\LICENSE"; DestDir: "{app}\licenses"; Flags: ignoreversion
 Source: "..\..\LICENSES\*.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
 Source: "..\assets\licenses\*.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
+Source: "..\..\assets\branding\windows\vectorai.ico"; DestDir: "{app}"; DestName: "Vectorai.ico"; Flags: ignoreversion
 Source: "..\target\release\vouy-app.exe"; DestDir: "{app}"; DestName: "Vectorai.exe"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Vectorai"; Filename: "{app}\Vectorai.exe"; IconFilename: "{app}\Vectorai.exe"
-Name: "{autodesktop}\Vectorai"; Filename: "{app}\Vectorai.exe"; IconFilename: "{app}\Vectorai.exe"
+Name: "{autoprograms}\Vectorai"; Filename: "{app}\Vectorai.exe"; IconFilename: "{app}\Vectorai.ico"
+Name: "{autodesktop}\Vectorai"; Filename: "{app}\Vectorai.exe"; IconFilename: "{app}\Vectorai.ico"
 
 [Run]
 Filename: "{sys}\ie4uinit.exe"; Parameters: "-ClearIconCache"; Flags: runhidden
@@ -52,3 +53,16 @@ Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /F /TN ""Vectorai Tides""";
 ; Old copies that the updater renamed out of the way.
 [UninstallDelete]
 Type: files; Name: "{app}\Vectorai.exe.old-*"
+
+[Code]
+procedure SHChangeNotify(wEventId: LongInt; uFlags: Cardinal; dwItem1, dwItem2: LongInt);
+  external 'SHChangeNotify@shell32.dll stdcall';
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+  begin
+    // Ask Windows Explorer and the Desktop to reload shortcut icons immediately after upgrades.
+    SHChangeNotify($08000000, $0000, 0, 0);
+  end;
+end;

@@ -1635,7 +1635,7 @@ fn pick(id: String, label: String, on: bool, cx: &App) -> gpui::Stateful<gpui::D
 
 impl VouyApp {
     pub(crate) fn page_pet(&self, cx: &mut Context<Self>) -> Vec<AnyElement> {
-        let mut out = vec![self.heading("Pet", "A small friend on your desktop. It shows what Vouy is doing, and you can click it to ask for something.", cx)];
+        let mut out = vec![self.heading("Pet", "A small friend on your desktop. It shows what Vectorai is doing, and you can click it to ask for something.", cx)];
         let Some(home) = host(cx) else { return out };
         let h = home.read(cx);
         let den = h.den.clone();
@@ -1650,7 +1650,7 @@ impl VouyApp {
                 h.den.top = !h.den.top;
                 h.apply(cx);
             })).into_any_element(), cx).into_any_element(),
-            self.row(tr("Show each step"), Some(tr("A short line while Vouy works, such as the file it is editing")), toggle("pet-steps", den.steps, cx).on_click(change(|h, cx| {
+            self.row(tr("Show each step"), Some(tr("A short line while Vectorai works, such as the file it is editing")), toggle("pet-steps", den.steps, cx).on_click(change(|h, cx| {
                 h.den.steps = !h.den.steps;
                 h.apply(cx);
             })).into_any_element(), cx).into_any_element(),

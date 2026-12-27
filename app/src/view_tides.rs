@@ -725,7 +725,7 @@ impl VouyApp {
             }));
             list = list.child(row(
                 tr("Keep this device awake"),
-                tr("While Vouy is open, so no run is missed."),
+                tr("While Vectorai is open, so no run is missed."),
                 toggle("tide-awake", awake, cx).on_click(cx.listener(move |this, _, _, cx| {
                     let _ = crate::db::set_pref("keep_awake", serde_json::json!(!awake));
                     this.sync_keep_awake();
@@ -735,7 +735,7 @@ impl VouyApp {
             if tides::background_supported() {
                 let on = tides::background_enabled();
                 list = list.child(row(
-                    tr("Run Tides when Vouy is closed"),
+                    tr("Run Tides when Vectorai is closed"),
                     if cfg!(target_os = "macos") { tr("A Mac that was asleep runs missed Tides when it wakes") } else { tr("A computer that was asleep runs missed Tides when it wakes") },
                     toggle("tide-background", on, cx).on_click(cx.listener(move |this, _, _, cx| {
                         this.tides.error = tides::set_background(!on).err();

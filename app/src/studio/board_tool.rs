@@ -113,7 +113,7 @@ pub fn describe(b: &Board, room: usize) -> String {
                 let r = i.bounds().unwrap_or(Rect { x: 0., y: 0., w: 0., h: 0. });
                 format!("{} pen {},{} {}x{} ({} points)", word(&i.id), n(r.x), n(r.y), n(r.w), n(r.h), pts.len())
             }
-            Shape::Unknown => format!("{} (a kind Vouy can't draw)", word(&i.id)),
+            Shape::Unknown => format!("{} (a kind Vectorai can't draw)", word(&i.id)),
         };
         if i.shape != Shape::Unknown {
             line.push_str(&format!(" {}{}", word(&i.color), if i.fill { " fill" } else { "" }));
@@ -199,7 +199,7 @@ pub fn edit(b: &mut Board, input: &Value, typing: Option<&str>) -> Result<String
         let id = c["id"].as_str().ok_or("Each change needs the id of its item.")?;
         let at = next.items.iter().position(|i| i.id == id).ok_or_else(|| format!("There is no item {}.", quote(id)))?;
         if next.items[at].shape == Shape::Unknown {
-            return Err(format!("{} is a kind Vouy can't draw, so it can only be removed.", quote(id)));
+            return Err(format!("{} is a kind Vectorai can't draw, so it can only be removed.", quote(id)));
         }
         let mut now = match changed.iter().position(|(n, _)| *n == at) {
             Some(n) => changed.remove(n).1,

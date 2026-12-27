@@ -478,7 +478,7 @@ fn crew_delegate_tool() -> Value {
 fn memory_manage_tool() -> Value {
     json!({
         "name": "memory_manage",
-        "description": "List, search, add, update, toggle or delete what Vouy remembers across chats, for this project or everywhere. add and update need said. Never store keys or secrets.",
+        "description": "List, search, add, update, toggle or delete what Vectorai remembers across chats, for this project or everywhere. add and update need said. Never store keys or secrets.",
         "inputSchema": {
             "type": "object",
             "properties": {

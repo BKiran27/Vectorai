@@ -1,10 +1,33 @@
 # Changelog
 
-All notable changes to Vouy are documented in this file.
+All notable changes to Vectorai are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+
+## [0.1.54] - 2026-12-27
+
+### Added
+- **Provider Connection Test:** Added a **Test** button directly in **Settings -> Providers** (`model_catalog::probe_provider`) that checks credentials and endpoint reachability, displays discovered model count and latency in ms, refreshes live model lists, and reports clear HTTP status errors without exposing API keys.
+- **Settings About History:** Updated the in-app **What's new** changelog through v0.1.54.
+
+### Fixed
+- **Windows Shortcut & Desktop Icon Cache:** Bundled `Vectorai.ico` directly in `{app}` via Inno Setup (`app/installer/vouy.iss`), pointed Desktop/Start Menu shortcuts to `{app}\Vectorai.ico`, and added `SHChangeNotify` (`SHCNE_ASSOCCHANGED`) on install so Windows Explorer immediately shows the official Vectorai `V.` logo instead of cached legacy shortcut icons.
+- **Unified Vectorai UI & CLI Prompts:** Replaced remaining legacy Vouy copy across Settings (General, Notifications, Memory, About/Updater, Tides, Pet, iMessage/Email tests), permission prompts (`view_chat.rs`), notification prompts (`app.rs`), Whiteboard messages (`board_tool.rs`), CLI usage help (`main.rs`), and pairing URIs (`vectorai://pair`).
+- **Build Configuration:** Guarded optional `benchmarks/` executable and test steps in `build.zig` when `benchmarks/` is absent from the checkout.
+
+## [0.1.53] - 2026-12-27
+
+### Fixed
+- **OAuth CIMD Discovery:** Hosted `oauth/client-metadata.json` on `vectorai-app.pages.dev` and GitHub Pages and updated Zig MCP OAuth config (`src/core/mcp_host/config.zig`, `src/mcp/auth/client.zig`), resolving HTTP 404 CIMD failures.
+- **Auto-Updater & Release Checksums:** Added GitHub Releases API fallback (`VectoraiSetup.exe`, `VectorAI-macos-arm64.dmg`, `VectorAI-x86_64.AppImage`), macOS `.dmg` mounting support, and `sha256` manifest verification in `app/src/update.rs`.
+- **Security & Cross-Platform CI Stability:** Restricted Remote Server CORS to an explicit origin allowlist, added Condvar synchronization for stderr draining in `cli_bridge.rs`, added Linux `dash` fallback in `lifeline::guard`, and resolved Windows unit test & CI runner issues.
+
+## [0.1.46] - 2026-12-26
+
+### Added
+- **Independent Vectorai Branding & Packaging:** Established centralized icon pipelines (`assets/branding/`), Windows PE icon verification, macOS `.app`/`.dmg` packaging, Linux AppImage assets, and Crew team task deletion.
 
 ## [0.1.41] - 2026-12-23
 

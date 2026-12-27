@@ -2804,7 +2804,7 @@ impl VouyApp {
         let question = s.permission.as_ref().is_some_and(|p| p.question);
         if cx.active_window().is_none() {
             let title = s.title.clone().unwrap_or_else(|| crate::i18n::tr("Task"));
-            crate::notices::tell(crate::notices::Kind::Answer, &title, &crate::i18n::tr(if question { "Vouy has a question" } else { "Vouy needs your OK" }), sid);
+            crate::notices::tell(crate::notices::Kind::Answer, &title, &crate::i18n::tr(if question { "Vectorai has a question" } else { "Vectorai needs your OK" }), sid);
         }
         if self.active.as_deref() == Some(sid) {
             self.answer_input.update(cx, |i, cx| i.clear(cx));
