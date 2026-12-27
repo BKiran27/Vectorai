@@ -26,7 +26,7 @@ pub const Options = struct {
     /// The client ID metadata document's URL, used when the
     /// authorization server supports them and no `client_id` is set.
     client_metadata_url: ?[]const u8 = null,
-    client_name: []const u8 = "vouy",
+    client_name: []const u8 = "Vectorai",
     flow: core.FlowConfig = .{},
     /// A credential `save` wrote before, which the host kept
     /// securely; its tokens are used again.

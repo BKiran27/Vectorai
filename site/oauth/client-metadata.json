@@ -1,0 +1,19 @@
+{
+  "client_id": "https://vectorai-app.pages.dev/oauth/client-metadata.json",
+  "client_name": "Vectorai",
+  "client_uri": "https://vectorai-app.pages.dev",
+  "logo_uri": "https://vectorai-app.pages.dev/assets/icon-256.png",
+  "redirect_uris": [
+    "http://127.0.0.1/callback",
+    "http://localhost/callback"
+  ],
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none",
+  "application_type": "native"
+}
