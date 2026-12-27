@@ -59,6 +59,10 @@ const MENU: &[(&str, &str, &str)] = &[
     ("duplicate_code", "path", "copies of 8 lines or more"),
     ("api_routes", "path", "HTTP routes with their files"),
     ("big_files", "path", "longest code files"),
+    ("repo_index", "path, max_chars", "compact architecture map (stack, layout, entries, tests, DBs, deploy targets)"),
+    ("workspace_plan", "prompt*, mode=build|code", "stack-aware plan for a Build or Code workflow"),
+    ("db_studio", "action*=discover|schema|browse|validate, path, table, sql, confirm", "local SQLite studio & dry-run SQL"),
+    ("deploy_center", "path", "hosting targets, pre-deploy checks and CLI commands (preview only)"),
     ("hotspots", "path, file", "files that change most, or together with `file`"),
     ("json_diff", "path*, other*", "what differs between two JSON files"),
     ("folio", "action*=create|update|list|delete, id, title, kind=markdown|mdx|code|html|chart|table|spreadsheet|presentation|diagram|diff|3d|media|terminal, content", "a rich document beside the chat"),
@@ -163,6 +167,10 @@ pub fn run(name: &str, a: &Value, cwd: &str) -> Result<String, String> {
         "duplicate_code" => code::duplicate_code(&root),
         "api_routes" => code::api_routes(&root),
         "big_files" => code::big_files(&root),
+        "repo_index" => crate::project_intel::repo_index(&root, number(&a["max_chars"]).unwrap_or(4000.) as usize),
+        "workspace_plan" => Ok(crate::studio_mode::workspace_plan(need("prompt")?, at("mode").and_then(crate::studio_mode::WorkspaceMode::parse).unwrap_or_else(crate::studio_mode::current), &root)),
+        "db_studio" => crate::db_studio::run(need("action")?, at("path").map(|p| resolve(cwd, p)).as_deref(), at("table"), at("sql"), number(&a["limit"]).unwrap_or(20.) as usize, a["confirm"] == true, &root),
+        "deploy_center" => crate::deploy::check_readiness(&root),
         "hotspots" => code::hotspots(&root, at("file")),
         "json_diff" => { need("path")?; code::json_diff(&root, &resolve(cwd, need("other")?)) }
         "notify" => { crate::config::notify(need("title")?, at("message").unwrap_or("")); Ok("Shown.".into()) }

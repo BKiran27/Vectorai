@@ -2267,6 +2267,7 @@ impl VouyApp {
     fn page_about(&self, cx: &mut Context<Self>) -> Vec<AnyElement> {
         let t = *Theme::get(cx);
         let changelog: &[(&str, &str)] = &[
+            ("0.1.55", "Vectorai Studio Build/Code modes, task-aware model router, Crew 2.0 playbooks, repo_index, local SQLite db_studio, deploy_center, and CSS source-linked visual preview inspector."),
             ("0.1.54", "Live provider connection tests with model count & latency, refreshed Windows desktop/shortcut icon cache, and unified Vectorai UI prompts & docs."),
             ("0.1.53", "Vectorai OAuth client metadata discovery (CIMD), GitHub Releases auto-updater fallback, strict Remote Server CORS, and CLI bridge stability."),
             ("0.1.51", "Cross-platform CI test reliability, Windows ACLs for API keys, and Linux/macOS packaging fixes."),

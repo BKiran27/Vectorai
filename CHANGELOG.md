@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.55] - 2026-12-27
+
+### Added
+- **Vectorai Studio (`Build` & `Code` Modes):** Added a persisted Build/Code mode toggle on the home screen (`studio_mode.rs`), `/build` & `/code` slash commands, stack detector across frontend/backend/DB ecosystems, workflow classifier, and `workspace_plan` tool keeping full project context shared across both modes.
+- **Intelligent Model Router (`route.rs`):** Added task-intent classification (`Coding`, `Architecture`, `Debug`, `Design`, `Review`, `Database`, `Fast`, `LongContext`), capability scoring with local/free/speed preferences, transparent rationale, and `/route` slash command (never silently swaps active model).
+- **Project Intelligence Indexer (`repo_index`):** Compact, budgeted repository architecture summary covering languages, file layout, entry points, detected stack, scripts, local SQLite DBs, and deployment targets (`project_intel.rs`).
+- **Backend & Database Studio (`db_studio`):** Local SQLite discovery, schema/PK/FK/index/row-count inspection, safe paginated table browse, `.env` key-only audit, and dry-run migration validation with destructive SQL guardrails (`db_studio.rs`).
+- **Deployment Center (`deploy_center`):** Provider adapter detection for Cloudflare Pages/Workers, Vercel, Netlify, GitHub Pages, Fly.io, and Docker with pre-deploy readiness checks (`secret_scan`, build script, env names, git state) and previewed deploy commands (`deploy.rs`).
+- **Crew 2.0 Playbooks & Role Blueprints:** Added 9 specialized role blueprints (`Architect`, `Designer`, `Developer`, `DbEngineer`, `Tester`, `SecurityReviewer`, `CodeReviewer`, `DocsAgent`, `Orchestrator`) preserving read-only guardrails, plus one-click playbook pills (`Build app`, `Bug fix`, `Security audit`, `Full review`, `Architecture`) in the Crew New Team Task sheet.
+- **Source-Linked Visual Preview Inspector:** Upgraded `preview_page.js` and added `visual_edit.rs` to capture computed CSS styles, bounding box, ID/class/ARIA metadata, and likely matching workspace source file/line numbers directly into the composer with screenshot attachment.
+- **Architecture Map & Roadmap:** Added `AUDIT/VECTORAI_PLATFORM_ROADMAP.md` documenting every real subsystem and phased transformation plan.
+
 ## [0.1.54] - 2026-12-27
 
 ### Added

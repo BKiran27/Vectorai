@@ -159,6 +159,29 @@ pub static ALL: &[Command] = &[
     app("worktree", "st-model", Group::Open, "Start a task in its own copy of the project", "", |a, _, _, cx| a.worktree_next(cx)),
     // Model and access
     app("model", "cube", Group::Model, "Change the model", "[name]", |a, arg, _, cx| a.setting_or_menu("model", arg, cx)),
+    app("route", "gauge", Group::Model, "Recommend the best model for a task", "<task description>", |a, arg, _, cx| {
+        let offered: Vec<String> = a.last_config.iter().find(|c| c.category == "model").map(|c| c.options.iter().map(|o| o.value.clone()).collect()).unwrap_or_default();
+        let prompt = if arg.is_empty() { "coding task" } else { arg };
+        let summary = crate::route::format_recommendations(prompt, &offered, false, false);
+        a.extras_notice(summary, cx);
+    }),
+    app("build", "rocket", Group::Vouy, "Switch to Vectorai Studio Build mode", "[what to build]", |a, arg, _, cx| {
+        crate::studio_mode::set(crate::studio_mode::WorkspaceMode::Build);
+        if !arg.is_empty() {
+            let plan = crate::studio_mode::workspace_plan(arg, crate::studio_mode::WorkspaceMode::Build, std::path::Path::new(&a.active_cwd()));
+            a.send(format!("{arg}\n\n[Vectorai Studio Context]\n{plan}"), cx);
+        } else {
+            a.extras_notice(tr("Switched to Build mode (prompt-to-app, preview & checks)."), cx);
+        }
+    }),
+    app("code", "code", Group::Vouy, "Switch to Vectorai Studio Code mode", "[task]", |a, arg, _, cx| {
+        crate::studio_mode::set(crate::studio_mode::WorkspaceMode::Code);
+        if !arg.is_empty() {
+            a.send(arg.to_string(), cx);
+        } else {
+            a.extras_notice(tr("Switched to Code mode (multi-file edits, terminal & git review)."), cx);
+        }
+    }),
     app("effort", "gauge", Group::Model, "Change how long it thinks", "[level]", |a, arg, _, cx| a.setting_or_menu("effort", arg, cx)),
     app("mode", "hand", Group::Model, "Choose what Vectorai may do without asking", "[ask or full]", |a, arg, _, cx| a.setting_or_menu("mode", arg, cx)),
     app("providers", "plug", Group::Model, "Connect a provider", "", |a, _, _, cx| a.show_settings(Section::Providers, cx)),

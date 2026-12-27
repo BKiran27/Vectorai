@@ -752,3 +752,17 @@ fn reactions_stay_rare_and_typing_takes_its_time() {
     let (short, long) = (talk::typing_ms("ok", "a"), talk::typing_ms(&"word ".repeat(60), "a"));
     assert!(short < long && long < 3000 && talk::typing_ms("ok", "a") != talk::typing_ms("ok", "b"));
 }
+
+#[test]
+fn crew2_roles_and_playbooks_preserve_readonly_guardrails() {
+    assert_eq!(SpecialistRole::ALL.len(), 9);
+    assert!(!SpecialistRole::Architect.base_kind().can_write());
+    assert!(!SpecialistRole::SecurityReviewer.base_kind().can_write());
+    assert!(!SpecialistRole::CodeReviewer.base_kind().can_write());
+    assert!(!SpecialistRole::Orchestrator.base_kind().can_write());
+    assert!(SpecialistRole::Developer.base_kind().can_write());
+    assert!(SpecialistRole::DbEngineer.base_kind().can_write());
+    assert_eq!(Playbook::ALL.len(), 5);
+    assert!(Playbook::SecurityAudit.lineup().iter().all(|k| !k.can_write()));
+    assert!(!Playbook::BuildApp.template().is_empty());
+}

@@ -124,7 +124,7 @@ jobs:
           if (!(Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
           New-Item -ItemType Directory -Force -Path app/dist | Out-Null
           Copy-Item app/target/release/vouy-app.exe app/dist/Vectorai.exe -Force
-          $ver = if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME) { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.1.54' }
+          $ver = if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME) { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.1.55' }
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DVERSION=$ver" app\installer\vouy.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (!(Test-Path "app/dist/VectoraiSetup.exe")) { throw "Missing installer app/dist/VectoraiSetup.exe" }
@@ -207,7 +207,7 @@ jobs:
       - name: Generate checksums and release metadata
         shell: python3 {0}
         env:
-          TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.54' }}
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.55' }}
         run: |
           import hashlib, json, os
           from pathlib import Path
@@ -232,8 +232,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.54' }}
-          name: Vectorai ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.54' }}
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.55' }}
+          name: Vectorai ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.55' }}
           draft: false
           prerelease: false
           make_latest: true

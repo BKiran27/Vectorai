@@ -108,12 +108,45 @@ impl VouyApp {
                     .into_any_element()
             })
             .collect();
+        let playbooks = div()
+            .pt(px(10.))
+            .flex()
+            .flex_wrap()
+            .gap(px(6.))
+            .children(relay::Playbook::ALL.into_iter().enumerate().map(|(i, pb)| {
+                let ids: Vec<String> = pb.lineup().iter().map(|k| k.id()).collect();
+                let tmpl = pb.template().to_string();
+                div()
+                    .id(("crew-playbook", i))
+                    .h(px(26.))
+                    .px(px(10.))
+                    .flex()
+                    .items_center()
+                    .rounded_full()
+                    .bg(t.hover)
+                    .cursor_pointer()
+                    .text_size(px(12.))
+                    .text_color(t.muted)
+                    .hover(|s| s.bg(t.selected).text_color(t.text))
+                    .child(tr(pb.label()))
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        if let Some(d) = this.crew.draft.as_mut() {
+                            d.who = ids.clone();
+                        }
+                        if this.crew.task_goal.read(cx).text().trim().is_empty() {
+                            let goal = tmpl.clone();
+                            this.crew.task_goal.update(cx, |inp, cx| inp.set_text(goal, cx));
+                        }
+                        cx.notify();
+                    }))
+            }));
         let order: Vec<String> = relay::runners(&c.bots, &draft.who).into_iter().map(|m| m.name).collect();
         let body = div()
             .flex()
             .flex_col()
             .child(div().text_size(px(13.)).line_height(px(19.)).text_color(t.muted).child(tr("Teammates work on one goal, one after another, and check each other.")))
-            .child(div().pt(px(14.)).child(field(&c.task_title, cx).bg(t.hover)))
+            .child(playbooks)
+            .child(div().pt(px(10.)).child(field(&c.task_title, cx).bg(t.hover)))
             .child(div().id("crew-goal").mt(px(8.)).min_h(px(88.)).max_h(px(170.)).overflow_y_scroll().px(px(14.)).py(px(10.)).rounded(px(14.)).bg(t.hover).text_size(px(13.5)).line_height(px(20.)).child(c.task_goal.clone()))
             .when(!draft.files.is_empty(), |d| d.child(div().pt(px(8.)).flex().flex_wrap().gap(px(6.)).children(draft.files.iter().map(|f| self.file_pill(f, cx)).collect::<Vec<_>>())))
             .child(label("Who does it"))

@@ -2060,15 +2060,9 @@ impl VouyApp {
         // write in the message box.
         if let Some(raw) = crate::preview::take_inspected(id).filter(|_| self.preview_inspect) {
             self.preview_inspect = false;
-            let info: serde_json::Value = serde_json::from_str(&raw).unwrap_or_default();
-            let sel = info["selector"].as_str().unwrap_or("element");
-            let txt = info["text"].as_str().unwrap_or("");
             let url = if self.preview_state.url.is_empty() { self.preview_loaded.as_str() } else { self.preview_state.url.as_str() };
-            let note = if txt.is_empty() {
-                format!("Inspecting `{sel}` on {url}: ")
-            } else {
-                format!("Inspecting `{sel}` (\"{txt}\") on {url}: ")
-            };
+            let cwd = self.active_cwd();
+            let note = crate::visual_edit::format_composer_note(&raw, url, std::path::Path::new(&cwd));
             self.attach_preview_screenshot(cx);
             self.input.update(cx, |i, cx| {
                 let cur = i.text().to_string();

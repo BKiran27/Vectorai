@@ -108,6 +108,127 @@ impl Kind {
     }
 }
 
+/// Crew 2.0 specialized role blueprints mapped onto the six safe relay lanes
+/// (preserving existing read-only guardrails on Scout, Critic, and Keeper).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SpecialistRole {
+    Architect,
+    Designer,
+    Developer,
+    DbEngineer,
+    Tester,
+    SecurityReviewer,
+    CodeReviewer,
+    DocsAgent,
+    Orchestrator,
+}
+
+impl SpecialistRole {
+    pub const ALL: [SpecialistRole; 9] = [
+        SpecialistRole::Architect,
+        SpecialistRole::Designer,
+        SpecialistRole::Developer,
+        SpecialistRole::DbEngineer,
+        SpecialistRole::Tester,
+        SpecialistRole::SecurityReviewer,
+        SpecialistRole::CodeReviewer,
+        SpecialistRole::DocsAgent,
+        SpecialistRole::Orchestrator,
+    ];
+
+    pub fn label(self) -> &'static str {
+        match self {
+            SpecialistRole::Architect => "Architect",
+            SpecialistRole::Designer => "Designer",
+            SpecialistRole::Developer => "Developer",
+            SpecialistRole::DbEngineer => "Database Engineer",
+            SpecialistRole::Tester => "Tester",
+            SpecialistRole::SecurityReviewer => "Security Reviewer",
+            SpecialistRole::CodeReviewer => "Code Reviewer",
+            SpecialistRole::DocsAgent => "Documentation Agent",
+            SpecialistRole::Orchestrator => "Orchestrator",
+        }
+    }
+
+    pub fn base_kind(self) -> Kind {
+        match self {
+            SpecialistRole::Architect => Kind::Scout,
+            SpecialistRole::Designer => Kind::Maker,
+            SpecialistRole::Developer => Kind::Maker,
+            SpecialistRole::DbEngineer => Kind::Maker,
+            SpecialistRole::Tester => Kind::Tester,
+            SpecialistRole::SecurityReviewer => Kind::Critic,
+            SpecialistRole::CodeReviewer => Kind::Critic,
+            SpecialistRole::DocsAgent => Kind::Writer,
+            SpecialistRole::Orchestrator => Kind::Keeper,
+        }
+    }
+
+    pub fn guidance(self) -> &'static str {
+        match self {
+            SpecialistRole::Architect => "Design architecture, dependencies, module boundaries, and phased plan before edits.",
+            SpecialistRole::Designer => "Apply design tokens, responsive layouts, accessibility contrast, and clean visual hierarchy.",
+            SpecialistRole::Developer => "Implement frontend/backend code cleanly with minimal diff and complete error handling.",
+            SpecialistRole::DbEngineer => "Inspect schemas via db_studio, design safe migrations, and keep secrets out of client code.",
+            SpecialistRole::Tester => "Write/run targeted tests and verify runtime behavior without silently patching production code.",
+            SpecialistRole::SecurityReviewer => "Audit auth, secrets, injection, CORS, permissions, and destructive operations.",
+            SpecialistRole::CodeReviewer => "Check correctness, edge cases, caller breakage, and maintainability.",
+            SpecialistRole::DocsAgent => "Update README, CHANGELOG, and inline technical docs strictly matching implemented code.",
+            SpecialistRole::Orchestrator => "Coordinate handoffs, track scope/risks, and persist durable project decisions.",
+        }
+    }
+}
+
+/// One-click Crew 2.0 workflow playbooks that pre-select teammates and structured briefs.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Playbook {
+    BuildApp,
+    BugFix,
+    SecurityAudit,
+    FullReview,
+    Architecture,
+}
+
+impl Playbook {
+    pub const ALL: [Playbook; 5] = [
+        Playbook::BuildApp,
+        Playbook::BugFix,
+        Playbook::SecurityAudit,
+        Playbook::FullReview,
+        Playbook::Architecture,
+    ];
+
+    pub fn label(self) -> &'static str {
+        match self {
+            Playbook::BuildApp => "Build app",
+            Playbook::BugFix => "Bug fix",
+            Playbook::SecurityAudit => "Security audit",
+            Playbook::FullReview => "Full review",
+            Playbook::Architecture => "Architecture",
+        }
+    }
+
+    pub fn lineup(self) -> &'static [Kind] {
+        match self {
+            Playbook::BuildApp => &[Kind::Scout, Kind::Maker, Kind::Critic, Kind::Tester, Kind::Writer, Kind::Keeper],
+            Playbook::BugFix => &[Kind::Scout, Kind::Maker, Kind::Tester],
+            Playbook::SecurityAudit => &[Kind::Scout, Kind::Critic, Kind::Keeper],
+            Playbook::FullReview => &[Kind::Critic, Kind::Tester, Kind::Keeper],
+            Playbook::Architecture => &[Kind::Scout, Kind::Critic, Kind::Writer, Kind::Keeper],
+        }
+    }
+
+    pub fn template(self) -> &'static str {
+        match self {
+            Playbook::BuildApp => "Plan architecture & stack, build frontend/backend & data layer, verify build/tests, review diff & secrets, and update docs.",
+            Playbook::BugFix => "Locate root cause and exact file/line, apply minimal targeted fix, and verify with the narrowest regression test.",
+            Playbook::SecurityAudit => "Audit auth, OAuth, secrets, CORS, SQL safety, permissions, and destructive actions. Report concrete findings and severities.",
+            Playbook::FullReview => "Review current changes for bugs, edge cases, missing tests, and scope risks. Block only on issues that must be fixed.",
+            Playbook::Architecture => "Map repository structure, key data flows, dependencies, bottlenecks, and write a prioritized improvement plan.",
+        }
+    }
+}
+
 /// Who runs a leg, as they were when the relay started.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Mate {

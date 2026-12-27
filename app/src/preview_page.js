@@ -58,10 +58,31 @@
     var el = document.elementFromPoint(ev.clientX, ev.clientY);
     window.__vouySetInspect(false);
     if (!el) return;
+    var r = el.getBoundingClientRect();
+    var cs = window.getComputedStyle(el);
+    var clsList = typeof el.className === 'string'
+      ? el.className.trim().split(/\s+/).filter(Boolean).slice(0, 6)
+      : [];
     var info = JSON.stringify({
       selector: cssPath(el),
       tag: el.tagName.toLowerCase(),
-      text: (el.innerText || el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 160)
+      id: el.id || '',
+      classes: clsList,
+      ariaLabel: el.getAttribute('aria-label') || '',
+      text: (el.innerText || el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 160),
+      rect: { w: Math.round(r.width), h: Math.round(r.height), x: Math.round(r.left), y: Math.round(r.top) },
+      styles: {
+        display: cs.display,
+        color: cs.color,
+        backgroundColor: cs.backgroundColor,
+        fontFamily: cs.fontFamily,
+        fontSize: cs.fontSize,
+        fontWeight: cs.fontWeight,
+        padding: cs.padding,
+        margin: cs.margin,
+        borderRadius: cs.borderRadius,
+        gap: cs.gap
+      }
     });
     if (post) post({ inspected: info }); else console.log('__vouy_inspected__' + info);
   }

@@ -202,11 +202,52 @@ impl VouyApp {
                     .flex()
                     .flex_col()
                     .gap(px(if short {7.} else {13.}))
-                    // Vouy sits on the edge of the message box, beside the question.
+                    // Vectorai sits on the edge of the message box, beside the question.
                     .child(div().flex().items_end().px(px(if short {0.} else {12.})).gap(px(12.))
                         .when(show_title, |d| d.child(hero))
                         .when(!show_title, |d| d.child(spacer()))
                         .when(!short, |d| d.child(crate::ui::logo(56.).ml(px(4.)).mb(px(4.)))))
+                    .child({
+                        let mode = crate::studio_mode::current();
+                        div()
+                            .px(px(if short { 0. } else { 12. }))
+                            .flex()
+                            .items_center()
+                            .gap(px(8.))
+                            .child(
+                                div()
+                                    .flex()
+                                    .p(px(2.))
+                                    .gap(px(2.))
+                                    .rounded_full()
+                                    .bg(t.hover)
+                                    .children([
+                                        (crate::studio_mode::WorkspaceMode::Build, "studio-mode-build", "Build"),
+                                        (crate::studio_mode::WorkspaceMode::Code, "studio-mode-code", "Code"),
+                                    ].into_iter().map(|(m, id, label)| {
+                                        let on = mode == m;
+                                        div()
+                                            .id(id)
+                                            .h(px(24.))
+                                            .px(px(11.))
+                                            .flex()
+                                            .items_center()
+                                            .rounded_full()
+                                            .cursor_pointer()
+                                            .text_size(px(12.))
+                                            .font_weight(if on { gpui::FontWeight::SEMIBOLD } else { gpui::FontWeight::NORMAL })
+                                            .text_color(if on { t.text } else { t.muted })
+                                            .when(on, |d| d.bg(t.selected))
+                                            .hover(|s| s.text_color(t.text))
+                                            .child(tr(label))
+                                            .on_click(cx.listener(move |_, _, _, cx| {
+                                                crate::studio_mode::set(m);
+                                                cx.notify();
+                                            }))
+                                    })),
+                            )
+                            .child(div().text_size(px(12.)).text_color(t.faint).truncate().child(tr(mode.description())))
+                    })
                     .child(self.render_composer(cx))
                     .when(!suggestions.is_empty(), |d| {
                         d.child(div().flex().flex_col().gap(px(2.)).px(px(4.))
