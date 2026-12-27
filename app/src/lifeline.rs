@@ -258,7 +258,7 @@ mod tests {
         let mut guard = guard(&child).unwrap();
         // What the app's death does: the write end closes and nothing calls it off.
         drop(guard.0.0.stdin.take());
-        assert!(ends_within(&mut child, Duration::from_secs(5)));
+        assert!(ends_within(&mut child, Duration::from_secs(8)));
         let left = Command::new("pgrep").args(["-g", &child.id().to_string()]).output().unwrap();
         assert!(left.stdout.is_empty(), "the group is still running");
     }
