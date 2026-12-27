@@ -1021,14 +1021,23 @@ impl VouyApp {
                     .unwrap_or_else(|| crate::tf!("Signed in to {name}", name = n2));
                 Ok(line)
             } else {
-                let line = stderr
-                    .lines()
-                    .chain(stdout.lines())
-                    .filter(|l| !l.trim().is_empty())
-                    .last()
-                    .map(|l| l.trim().to_string())
-                    .unwrap_or_else(|| tr("Could not complete sign-in"));
-                Err(line)
+                let err_lines: Vec<&str> = stderr.lines().map(str::trim).filter(|l| !l.is_empty()).collect();
+                let line = if !err_lines.is_empty() {
+                    err_lines.join(" · ")
+                } else {
+                    stdout
+                        .lines()
+                        .map(str::trim)
+                        .filter(|l| !l.is_empty())
+                        .collect::<Vec<_>>()
+                        .join(" · ")
+                };
+                let msg = if line.is_empty() {
+                    tr("Could not complete sign-in")
+                } else {
+                    line.chars().take(240).collect()
+                };
+                Err(msg)
             }
         });
         cx.spawn(async move |this, cx| {

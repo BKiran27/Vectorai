@@ -332,8 +332,8 @@ fn main() {
         cx.on_action(|_: &Hide, cx| cx.hide());
         cx.on_action(|_: &HideOthers, cx| cx.hide_other_apps());
         cx.on_action(|_: &ShowAll, cx| cx.unhide_other_apps());
-        cx.on_action(|_: &OpenHelp, cx| cx.open_url("https://vo.uy/docs"));
-        cx.on_action(|_: &OpenWebsite, cx| cx.open_url("https://vo.uy"));
+        cx.on_action(|_: &OpenHelp, cx| cx.open_url("https://vectorai-app.pages.dev/docs/"));
+        cx.on_action(|_: &OpenWebsite, cx| cx.open_url("https://vectorai-app.pages.dev/"));
         cx.on_action(|_: &Minimize, cx| {
             if let Some(w) = cx.active_window() {
                 let _ = w.update(cx, |_, window, _| window.minimize_window());

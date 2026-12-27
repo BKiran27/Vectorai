@@ -23,7 +23,7 @@ fn key_name() -> String {
     }
     let mut b = [0u8; 4];
     let _ = getrandom::fill(&mut b);
-    let name = format!("vouy-{}", b.iter().map(|x| format!("{x:02x}")).collect::<String>());
+    let name = format!("vectorai-{}", b.iter().map(|x| format!("{x:02x}")).collect::<String>());
     let _ = std::fs::write(&path, &name);
     name
 }

@@ -3,6 +3,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
 pub const SITE: &str = "https://vectorai-app.pages.dev";
+const GITHUB_RELEASES_API: &str = "https://api.github.com/repos/BKiran27/Vectorai/releases/latest";
 
 fn trusted(url: &str) -> bool {
     url.starts_with("https://") || url.starts_with("http://127.0.0.1:") || url.starts_with("http://localhost:")
@@ -83,12 +84,60 @@ pub fn auto() -> bool {
     crate::db::pref("auto_update").and_then(|v| v.as_bool()).unwrap_or(true)
 }
 
+pub fn pick_github_release(rel: &Value, plat: &str, current: &str) -> Option<Release> {
+    let tag = rel["tag_name"].as_str()?;
+    let version = tag.trim_start_matches('v');
+    if !newer(version, current) {
+        return None;
+    }
+    let assets = rel["assets"].as_array()?;
+    let wanted: &[&str] = match plat {
+        "windows-x86_64" | "windows-x86" | "windows-aarch64" => &["VectoraiSetup.exe", "Vectorai.exe"],
+        "macos-aarch64" => &["VectorAI-macos-arm64.dmg", "VectorAI-macos-aarch64.dmg", "Vectorai-macos-aarch64.zip"],
+        "macos-x86_64" => &["VectorAI-macos-x86_64.dmg", "VectorAI-macos-arm64.dmg", "Vectorai-macos-x86_64.zip"],
+        "linux-x86_64" => &["VectorAI-x86_64.AppImage"],
+        _ => &[],
+    };
+    let asset = wanted.iter().find_map(|name| assets.iter().find(|a| a["name"].as_str() == Some(*name)))?;
+    let url = asset["browser_download_url"].as_str()?;
+    if !trusted(url) {
+        return None;
+    }
+    let sha256 = asset["digest"]
+        .as_str()
+        .and_then(|d| d.strip_prefix("sha256:"))
+        .filter(|h| h.len() == 64 && h.chars().all(|c| c.is_ascii_hexdigit()))
+        .map(|h| h.to_ascii_lowercase())
+        .unwrap_or_default();
+    let notes = rel["body"]
+        .as_str()
+        .and_then(|b| b.lines().map(str::trim).find(|l| !l.is_empty() && !l.starts_with('#')))
+        .unwrap_or_default()
+        .chars()
+        .take(160)
+        .collect();
+    Some(Release { version: version.into(), url: url.into(), sha256, notes })
+}
+
 pub fn check() -> Result<Option<Release>, String> {
     let ts = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     let url = format!("{}/latest.json?t={ts}", site());
-    let out = crate::engine::silent_cmd("curl")
+    if let Ok(out) = crate::engine::silent_cmd("curl")
         .args(secure(&url))
-        .args(["-fsSL", "--max-time", "20", "-H", "Cache-Control: no-cache", &url])
+        .args(["-fsSL", "--max-time", "12", "-H", "Cache-Control: no-cache", &url])
+        .stdin(Stdio::null())
+        .stderr(Stdio::null())
+        .output()
+        && out.status.success()
+        && let Ok(v) = serde_json::from_slice::<Value>(&out.stdout)
+    {
+        return Ok(pick(&v, &platform(), current()));
+    }
+
+    let ua = format!("Vectorai/{}", current());
+    let out = crate::engine::silent_cmd("curl")
+        .args(secure(GITHUB_RELEASES_API))
+        .args(["-fsSL", "--max-time", "20", "-H", "Accept: application/vnd.github+json", "-H", &format!("User-Agent: {ua}"), GITHUB_RELEASES_API])
         .stdin(Stdio::null())
         .stderr(Stdio::null())
         .output()
@@ -97,7 +146,7 @@ pub fn check() -> Result<Option<Release>, String> {
         return Err("Could not check for updates".into());
     }
     let v: Value = serde_json::from_slice(&out.stdout).map_err(|_| "Could not check for updates".to_string())?;
-    Ok(pick(&v, &platform(), current()))
+    Ok(pick_github_release(&v, &platform(), current()))
 }
 
 fn sha256_file(path: &Path) -> Option<String> {
@@ -118,7 +167,7 @@ fn download(r: &Release) -> Result<PathBuf, String> {
     if !ok {
         return Err("Could not download the update".into());
     }
-    if sha256_file(&file).as_deref() != Some(r.sha256.as_str()) {
+    if !r.sha256.is_empty() && sha256_file(&file).as_deref() != Some(r.sha256.as_str()) {
         let _ = std::fs::remove_file(&file);
         return Err("The update did not match its checksum, so it was not installed".into());
     }
@@ -156,14 +205,36 @@ pub fn install(r: &Release) -> Result<(), String> {
     let pid = std::process::id().to_string();
     match std::env::consts::OS {
         "macos" => {
-            let target = bundle().ok_or("Install the update from vo.uy/agents, this copy is not an app bundle")?;
+            let target = bundle().ok_or("Install the update from https://vectorai-app.pages.dev/download/ (this copy is not an app bundle)")?;
             let dir = file.parent().unwrap_or(Path::new(".")).join("unpacked");
             let _ = std::fs::remove_dir_all(&dir);
             std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-            let ok = Command::new("ditto").args(["-x", "-k"]).arg(&file).arg(&dir).status().map(|s| s.success()).unwrap_or(false);
-            let fresh = dir.join("Vouy.app");
-            if !ok || !fresh.is_dir() {
-                return Err("Could not unpack the update".into());
+            let fresh = dir.join("Vectorai.app");
+            let is_dmg = file.extension().is_some_and(|e| e.eq_ignore_ascii_case("dmg"));
+            if is_dmg {
+                let mnt = file.parent().unwrap_or(Path::new(".")).join("mnt");
+                let _ = std::fs::remove_dir_all(&mnt);
+                std::fs::create_dir_all(&mnt).map_err(|e| e.to_string())?;
+                let attached = Command::new("hdiutil").args(["attach", "-nobrowse", "-readonly", "-mountpoint"]).arg(&mnt).arg(&file).status().map(|s| s.success()).unwrap_or(false);
+                if !attached {
+                    return Err("Could not mount the update disk image".into());
+                }
+                let src = ["Vectorai.app", "Vouy.app"].into_iter().map(|n| mnt.join(n)).find(|p| p.is_dir());
+                let copied = src.as_ref().is_some_and(|s| Command::new("ditto").arg(s).arg(&fresh).status().map(|st| st.success()).unwrap_or(false));
+                let _ = Command::new("hdiutil").arg("detach").arg(&mnt).arg("-quiet").status();
+                let _ = std::fs::remove_dir_all(&mnt);
+                if !copied || !fresh.is_dir() {
+                    return Err("Could not unpack the update".into());
+                }
+            } else {
+                let ok = Command::new("ditto").args(["-x", "-k"]).arg(&file).arg(&dir).status().map(|s| s.success()).unwrap_or(false);
+                let extracted = if fresh.is_dir() { fresh.clone() } else { dir.join("Vouy.app") };
+                if !ok || !extracted.is_dir() {
+                    return Err("Could not unpack the update".into());
+                }
+                if extracted != fresh {
+                    let _ = std::fs::rename(&extracted, &fresh);
+                }
             }
             let log = crate::config::dir().join("update.log");
             Command::new("sh")
@@ -178,7 +249,7 @@ pub fn install(r: &Release) -> Result<(), String> {
                 .map_err(|e| e.to_string())?;
         }
         "linux" => {
-            let target = std::env::var_os("APPIMAGE").map(PathBuf::from).ok_or("Run the install command from vo.uy/agents again to update")?;
+            let target = std::env::var_os("APPIMAGE").map(PathBuf::from).ok_or("Download the latest AppImage from https://vectorai-app.pages.dev/download/ to update")?;
             let log = crate::config::dir().join("update.log");
             let script = r#"
 pid="$1"; target="$2"; file="$3"; log="$4"
@@ -228,7 +299,7 @@ $processId = [int]$args[0]
 $source = $args[1]
 $target = $args[2]
 
-$logDir = Join-Path $env:LOCALAPPDATA 'Vouy'
+$logDir = Join-Path $env:LOCALAPPDATA 'Vectorai'
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $log = Join-Path $logDir 'update.log'
 
@@ -290,7 +361,7 @@ try {
         }
         # The installer opens the app itself. Only one started since then counts:
         # an old helper has the same name, and used to stop the app from reopening.
-        if (-not (Get-Process -Name 'Vouy' -ErrorAction SilentlyContinue | Where-Object { $_.StartTime -gt $begun })) {
+        if (-not (Get-Process -Name 'Vectorai','Vouy' -ErrorAction SilentlyContinue | Where-Object { $_.StartTime -gt $begun })) {
             Start-Process -FilePath $target
         }
     } elseif ($leaf -imatch '\.zip$') {
@@ -300,12 +371,15 @@ try {
         }
         Write-Log "Extracting zip archive to $extractDir"
         Expand-Archive -LiteralPath $source -DestinationPath $extractDir -Force
-        $exe = Get-ChildItem -LiteralPath $extractDir -Recurse -Filter 'Vouy.exe' -File | Select-Object -First 1
+        $exe = Get-ChildItem -LiteralPath $extractDir -Recurse -Filter 'Vectorai.exe' -File | Select-Object -First 1
+        if (-not $exe) {
+            $exe = Get-ChildItem -LiteralPath $extractDir -Recurse -Filter 'Vouy.exe' -File | Select-Object -First 1
+        }
         if (-not $exe) {
             $exe = Get-ChildItem -LiteralPath $extractDir -Recurse -Filter '*.exe' -File | Where-Object { $_.Name -inotmatch 'setup' } | Select-Object -First 1
         }
         if (-not $exe) {
-            throw "No Vouy executable found in $source"
+            throw "No Vectorai executable found in $source"
         }
         Replace-Binary $exe.FullName $target
         Start-Process -FilePath $target
@@ -328,6 +402,24 @@ try {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn picks_github_release_asset() {
+        let sha = "b".repeat(64);
+        let rel = serde_json::json!({
+            "tag_name": "v0.2.0",
+            "body": "Bug fixes and improvements",
+            "assets": [
+                {"name": "VectoraiSetup.exe", "browser_download_url": "https://github.com/BKiran27/Vectorai/releases/download/v0.2.0/VectoraiSetup.exe", "digest": format!("sha256:{sha}")},
+                {"name": "VectorAI-macos-arm64.dmg", "browser_download_url": "https://github.com/BKiran27/Vectorai/releases/download/v0.2.0/VectorAI-macos-arm64.dmg", "digest": format!("sha256:{sha}")},
+                {"name": "VectorAI-x86_64.AppImage", "browser_download_url": "https://github.com/BKiran27/Vectorai/releases/download/v0.2.0/VectorAI-x86_64.AppImage", "digest": format!("sha256:{sha}")}
+            ]
+        });
+        assert_eq!(pick_github_release(&rel, "windows-x86_64", "0.1.0").map(|r| (r.version, r.sha256)), Some(("0.2.0".into(), sha.clone())));
+        assert_eq!(pick_github_release(&rel, "macos-aarch64", "0.1.0").map(|r| r.url.ends_with(".dmg")), Some(true));
+        assert_eq!(pick_github_release(&rel, "linux-x86_64", "0.1.0").map(|r| r.url.ends_with(".AppImage")), Some(true));
+        assert_eq!(pick_github_release(&rel, "windows-x86_64", "0.2.0"), None);
+    }
 
     /// A site that answers with a redirect to plain HTTP must not be followed.
     #[test]

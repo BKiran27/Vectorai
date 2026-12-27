@@ -15,7 +15,7 @@ pub struct Device {
 
 fn curl(args: &[&str], stdin: &str) -> Result<Value, String> {
     let mut child = crate::engine::silent_cmd("curl")
-        .args(["-sS", "--max-time", "30", "-H", "Accept: application/json", "-H", "User-Agent: Vouy"])
+        .args(["-sS", "--max-time", "30", "-H", "Accept: application/json", "-H", "User-Agent: Vectorai"])
         .args(args)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -61,8 +61,8 @@ pub fn finish(d: &Device) -> Result<String, String> {
 pub fn headers() -> [(&'static str, String); 5] {
     let version = env!("CARGO_PKG_VERSION");
     [
-        ("Editor-Version", format!("Vouy/{version}")),
-        ("Editor-Plugin-Version", format!("vouy/{version}")),
+        ("Editor-Version", format!("Vectorai/{version}")),
+        ("Editor-Plugin-Version", format!("vectorai/{version}")),
         ("Copilot-Integration-Id", "vscode-chat".into()),
         ("Openai-Intent", "conversation-agent".into()),
         ("X-GitHub-Api-Version", "2026-08-01".into()),

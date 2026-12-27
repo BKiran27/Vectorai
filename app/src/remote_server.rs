@@ -854,8 +854,9 @@ fn allowed_cors_origin(origin: Option<&str>) -> Option<&str> {
         || o == "http://127.0.0.1"
         || o.starts_with("http://[::1]:")
         || o.starts_with("https://localhost:")
-        || o == "https://agents.vo.uy"
-        || o == "https://vo.uy"
+        || o == "https://vectorai-app.pages.dev"
+        || o == "https://bkiran27.github.io"
+        || o.starts_with("vectorai://")
         || o.starts_with("capacitor://")
         || o.starts_with("app://");
     allowed.then_some(o)

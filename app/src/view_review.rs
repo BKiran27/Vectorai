@@ -531,7 +531,7 @@ impl VouyApp {
             cx.notify();
             return;
         }
-        let full = format!("{message}\n\nCo-authored-by: Vouy <hello@vo.uy>");
+        let full = format!("{message}\n\nCo-authored-by: Vectorai <basavakiran27@gmail.com>");
         self.review_run(
             Busy::Commit,
             move |cwd| {

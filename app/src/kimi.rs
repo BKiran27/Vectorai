@@ -38,7 +38,7 @@ pub fn headers() -> Vec<(String, String)> {
     vec![
         ("X-Msh-Platform".into(), "kimi_cli".into()),
         ("X-Msh-Version".into(), "1.0.0".into()),
-        ("X-Msh-Device-Name".into(), "vouy".into()),
+        ("X-Msh-Device-Name".into(), "vectorai".into()),
         ("X-Msh-Device-Model".into(), format!("{os} {}", std::env::consts::ARCH)),
         ("X-Msh-Os-Version".into(), os.into()),
         ("X-Msh-Device-Id".into(), device_id()),

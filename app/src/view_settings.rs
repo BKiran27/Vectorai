@@ -91,7 +91,7 @@ impl Prefs {
         });
         let remote_pw = cx.new(|cx| TextInput::new("Set server password", cx).translated().masked());
         let inst_name = cx.new(|cx| TextInput::new("Home server", cx).translated());
-        let inst_url = cx.new(|cx| TextInput::new("https://vouy.example.com", cx));
+        let inst_url = cx.new(|cx| TextInput::new("https://vectorai.example.com", cx));
         let inst_token = cx.new(|cx| TextInput::new("Paste passkey or bearer token", cx).translated().masked());
         let hex = cx.new(|cx| TextInput::new("#4f8cff", cx));
         let search = cx.new(|cx| TextInput::new("Search settings...", cx).translated());
@@ -1747,7 +1747,7 @@ impl VouyApp {
             let srv_sub = if srv_on {
                 format!("Running on http://127.0.0.1:{port}")
             } else {
-                format!("Off. Uses port {port} on this computer (also via `vouy-app remote-serve`)")
+                format!("Off. Uses port {port} on this computer (also via `Vectorai remote-serve`)")
             };
             let tun_sub = if let Some(u) = tun_url.as_ref() {
                 u.clone()
@@ -1779,7 +1779,7 @@ impl VouyApp {
             };
             let remote_rows = vec![
                 self.row(
-                    tr("Personal Vouy server"),
+                    tr("Personal Vectorai server"),
                     Some(srv_sub),
                     toggle("remote-srv", srv_on, cx)
                         .on_click(cx.listener(move |this, _, _, cx| {
@@ -1838,7 +1838,7 @@ impl VouyApp {
                     .into_any_element(),
                 self.row(
                     tr("Pair mobile app"),
-                    Some(tr("Scan the QR code in the Vouy iOS/Android app or copy the vouy://pair link.")),
+                    Some(tr("Scan the QR code in the Vectorai companion app or copy the pair link.")),
                     div()
                         .flex()
                         .gap(px(6.))
@@ -1904,8 +1904,8 @@ impl VouyApp {
                                     .flex()
                                     .flex_col()
                                     .gap(px(6.))
-                                    .child(div().text_size(px(13.5)).font_weight(gpui::FontWeight::SEMIBOLD).text_color(t.text).child(tr("Scan with Vouy mobile")))
-                                    .child(div().text_size(px(12.)).text_color(t.muted).child(tr("Open Vouy on iOS or Android, tap Pair, and scan this code. It works on your local network or active tunnel.")))
+                                    .child(div().text_size(px(13.5)).font_weight(gpui::FontWeight::SEMIBOLD).text_color(t.text).child(tr("Scan with Vectorai mobile")))
+                                    .child(div().text_size(px(12.)).text_color(t.muted).child(tr("Open Vectorai on iOS or Android, tap Pair, and scan this code. It works on your local network or active tunnel.")))
                                     .child(div().text_size(px(11.)).font_family("Geist Mono").text_color(t.faint).truncate().child(uri.clone()))
                                     .child(
                                         div().pt(px(4.)).child(
@@ -2110,7 +2110,7 @@ impl VouyApp {
                             .flex_col()
                             .gap(px(2.))
                             .child(div().text_size(px(13.5)).font_weight(gpui::FontWeight::MEDIUM).text_color(t.text).child(tr("Add remote server")))
-                            .child(div().text_size(px(12.)).text_color(t.muted).child(tr("Connect to another Vouy instance over HTTPS or a tunnel."))),
+                            .child(div().text_size(px(12.)).text_color(t.muted).child(tr("Connect to another Vectorai instance over HTTPS or a tunnel."))),
                     )
                     .child(
                         div()
