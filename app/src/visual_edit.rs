@@ -175,7 +175,7 @@ mod tests {
         std::fs::create_dir_all(d.join("site")).unwrap();
         std::fs::write(d.join("site/index.html"), "<html><body>\n<button id=\"hero-cta\" class=\"btn-pill primary\">Download Vectorai</button>\n</body></html>\n").unwrap();
 
-        let raw = r#"{"selector":"#hero-cta","tag":"button","id":"hero-cta","classes":["btn-pill","primary"],"text":"Download Vectorai","rect":{"w":180,"h":44},"styles":{"color":"rgb(255, 255, 255)","backgroundColor":"rgb(10, 10, 10)","fontSize":"15px","borderRadius":"999px"}}"#;
+        let raw = r##"{"selector":"#hero-cta","tag":"button","id":"hero-cta","classes":["btn-pill","primary"],"text":"Download Vectorai","rect":{"w":180,"h":44},"styles":{"color":"rgb(255, 255, 255)","backgroundColor":"rgb(10, 10, 10)","fontSize":"15px","borderRadius":"999px"}}"##;
         let note = format_composer_note(raw, "http://localhost:3000", &d);
         assert!(note.contains("Visual edit on `#hero-cta`"), "{note}");
         assert!(note.contains("Size: 180×44px"), "{note}");

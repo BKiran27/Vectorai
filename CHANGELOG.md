@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.56] - 2026-12-27
+
+### Fixed
+- **Visual Inspector Test Literal:** Fixed raw string delimiter (`r##"..."##`) around `"#hero-cta"` in `app/src/visual_edit.rs` unit test.
+
 ## [0.1.55] - 2026-12-27
 
 ### Added

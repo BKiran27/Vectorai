@@ -1,5 +1,5 @@
 #ifndef VERSION
-  #define VERSION "0.1.55"
+  #define VERSION "0.1.56"
 #endif
 
 [Setup]
