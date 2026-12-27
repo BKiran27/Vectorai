@@ -1182,11 +1182,13 @@ impl Drop for Running {
     }
 }
 
-/// The last of what the CLI wrote to stderr.
-fn collect_stderr(mut err: std::process::ChildStderr) -> std::sync::Arc<Mutex<Vec<u8>>> {
+/// The last of what the CLI wrote to stderr, and a signal that sets once EOF is reached.
+fn collect_stderr(mut err: std::process::ChildStderr) -> (std::sync::Arc<Mutex<Vec<u8>>>, std::sync::Arc<(Mutex<bool>, std::sync::Condvar)>) {
     const KEEP: usize = 16 * 1024;
     let kept = std::sync::Arc::new(Mutex::new(Vec::new()));
+    let done = std::sync::Arc::new((Mutex::new(false), std::sync::Condvar::new()));
     let out = kept.clone();
+    let done_tx = done.clone();
     std::thread::spawn(move || {
         let mut chunk = [0u8; 4096];
         while let Ok(n) = err.read(&mut chunk) {
@@ -1198,8 +1200,13 @@ fn collect_stderr(mut err: std::process::ChildStderr) -> std::sync::Arc<Mutex<Ve
             let over = v.len().saturating_sub(KEEP);
             v.drain(..over);
         }
+        let (lock, cvar) = &*done_tx;
+        if let Ok(mut finished) = lock.lock() {
+            *finished = true;
+            cvar.notify_all();
+        }
     });
-    kept
+    (kept, done)
 }
 
 fn read_lines(out: std::process::ChildStdout) -> std::sync::mpsc::Receiver<Vec<u8>> {
@@ -1258,6 +1265,7 @@ struct Live {
     to: std::sync::mpsc::Sender<Value>,
     lines: std::sync::mpsc::Receiver<Vec<u8>>,
     stderr: std::sync::Arc<Mutex<Vec<u8>>>,
+    stderr_done: std::sync::Arc<(Mutex<bool>, std::sync::Condvar)>,
 }
 
 impl Live {
@@ -1279,7 +1287,17 @@ impl Live {
         if plan.cli == Cli::Claude {
             let _ = to.send(json!({"type": "control_request", "request_id": "vouy", "request": {"subtype": "initialize"}}));
         }
-        Ok(Self { running, driver: Driver::new(plan), to, lines: read_lines(out), stderr: collect_stderr(err) })
+        let (stderr, stderr_done) = collect_stderr(err);
+        Ok(Self { running, driver: Driver::new(plan), to, lines: read_lines(out), stderr, stderr_done })
+    }
+
+    fn drain_stderr(&self) {
+        let (lock, cvar) = &*self.stderr_done;
+        if let Ok(finished) = lock.lock()
+            && !*finished
+        {
+            let _ = cvar.wait_timeout_while(finished, Duration::from_millis(250), |f| !*f);
+        }
     }
 
     fn said_on_stderr(&self) -> String {
@@ -1447,6 +1465,7 @@ fn answer(plan: &Plan, live: &mut Live, parts: &[Part], reply: &mut Reply, limit
                         return End::Done;
                     }
                     live.running.stop();
+                    live.drain_stderr();
                     let mut f = explain(plan.cli, &plan.model, "", &live.said_on_stderr());
                     if f.code == "cli_failed" {
                         f = Failure { code: "cli_timeout", message: format!("{} said nothing for {} minutes, so Vouy stopped it. Send again to retry.", plan.cli.label(), (quiet.as_secs() / 60).max(1)) };
@@ -1458,6 +1477,7 @@ fn answer(plan: &Plan, live: &mut Live, parts: &[Part], reply: &mut Reply, limit
             Err(RecvTimeoutError::Disconnected) if done => return End::Done,
             Err(RecvTimeoutError::Disconnected) => {
                 live.running.stop();
+                live.drain_stderr();
                 let (kind, err) = (live.driver.api_error(), live.said_on_stderr());
                 return End::Failed(explain(plan.cli, &plan.model, &kind, if err.is_empty() { &plain } else { &err }));
             }
