@@ -111,16 +111,20 @@ jobs:
           assert result.stdout.strip(), "Missing engine version"
           print(result.stdout.decode(errors="replace"))
       - name: Check desktop session persistence
+        shell: pwsh
         env:
           VOUY_TEST_RUNNER: ${{ runner.environment }}
-        run: python scripts/check_desktop_session.py app/target/release/vouy-app.exe
+        run: |
+          Remove-Item -Recurse -Force "$env:USERPROFILE\.vouy" -ErrorAction SilentlyContinue
+          python scripts/check_desktop_session.py app/target/release/vouy-app.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Installer
         shell: pwsh
         run: |
           if (!(Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
           New-Item -ItemType Directory -Force -Path app/dist | Out-Null
           Copy-Item app/target/release/vouy-app.exe app/dist/Vectorai.exe -Force
-          $ver = if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME) { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.1.49' }
+          $ver = if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME) { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.1.50' }
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DVERSION=$ver" app\installer\vouy.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (!(Test-Path "app/dist/VectoraiSetup.exe")) { throw "Missing installer app/dist/VectoraiSetup.exe" }
@@ -203,7 +207,7 @@ jobs:
       - name: Generate checksums and release metadata
         shell: python3 {0}
         env:
-          TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.49' }}
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.50' }}
         run: |
           import hashlib, json, os
           from pathlib import Path
@@ -228,8 +232,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.49' }}
-          name: Vectorai ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.49' }}
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.50' }}
+          name: Vectorai ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.50' }}
           draft: false
           prerelease: false
           make_latest: true
