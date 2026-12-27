@@ -273,9 +273,12 @@ pub(crate) fn local_file_uri(path: &std::path::Path) -> String {
 mod uri_tests {
     #[test]
     fn file_uris_round_trip_on_every_platform() {
-        let uri = super::local_file_uri(std::path::Path::new("/tmp/Screen shot.png"));
-        assert_eq!(uri, "file:///tmp/Screen%20shot.png");
-        assert_eq!(crate::markdown::local_file_path(&uri).as_deref(), Some("/tmp/Screen shot.png"));
+        #[cfg(not(windows))]
+        {
+            let uri = super::local_file_uri(std::path::Path::new("/tmp/Screen shot.png"));
+            assert_eq!(uri, "file:///tmp/Screen%20shot.png");
+            assert_eq!(crate::markdown::local_file_path(&uri).as_deref(), Some("/tmp/Screen shot.png"));
+        }
         #[cfg(windows)]
         {
             let uri = super::local_file_uri(std::path::Path::new(r"C:\Users\Derek\a b.png"));

@@ -709,7 +709,7 @@ mod tests {
 
     #[test]
     fn norm_path_handles_windows_and_unix() {
-        assert_eq!(norm_path("/Users/alex/repo/"), "/Users/alex/repo");
+        assert_eq!(norm_path("/Users/alex/repo/"), if cfg!(windows) { "/users/alex/repo" } else { "/Users/alex/repo" });
         assert_eq!(norm_path("/"), "/");
         assert_eq!(norm_path(r"\\?\C:\Users\Alex\Repo\"), norm_path("c:/users/alex/repo"));
         assert_eq!(norm_path(r"  C:\Users\Alex\Repo \  "), "c:/users/alex/repo");

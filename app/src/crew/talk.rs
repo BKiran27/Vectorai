@@ -499,10 +499,10 @@ pub fn relay_opener(r: &Relay) -> Option<Opener> {
     Some(Opener { bot: mate.id.clone(), text, about: r.id.clone() })
 }
 
-/// For the relay Vouy left in the middle of a leg, once the person is back.
+/// For the relay Vectorai left in the middle of a leg, once the person is back.
 pub fn cut_off_opener(r: &Relay) -> Option<Opener> {
     let mate = r.runner().filter(|_| r.cut_off)?;
-    Some(Opener { bot: mate.id.clone(), text: crate::tf!("Vouy closed while I was working on \"{goal}\". Open the task and I can run that part again.", goal = short(&r.heading())), about: r.id.clone() })
+    Some(Opener { bot: mate.id.clone(), text: crate::tf!("Vectorai closed while I was working on \"{goal}\". Open the task and I can run that part again.", goal = short(&r.heading())), about: r.id.clone() })
 }
 
 /// For edits that have rested a while without a commit.

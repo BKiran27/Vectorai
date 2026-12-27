@@ -649,7 +649,7 @@ fn openers_say_only_what_happened() {
     assert!(talk::relay_opener(&mine).is_none() && talk::leg_message(&mine).is_none());
 
     let cut = Relay::from_value(&relay_of(&[Kind::Maker]).to_value()).unwrap();
-    assert!(talk::cut_off_opener(&cut).unwrap().text.contains("Vouy closed"));
+    assert!(talk::cut_off_opener(&cut).unwrap().text.contains("Vectorai closed"));
     assert!(talk::cut_off_opener(&Relay::from_value(&r.to_value()).unwrap()).is_none());
 
     let w = Work { files: vec!["a".into(), "b".into()], newest_ms: 1000, ..Default::default() };

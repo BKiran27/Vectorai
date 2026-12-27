@@ -134,9 +134,16 @@ mod sys {
 
     pub fn guard(child: &Child) -> Option<Guard> {
         // The app holds the only write end of this pipe, so `read` returns when
-        // the app is gone, whatever ended it.
+        // the app is gone, whatever ended it. Note: Ubuntu's `/bin/sh` (`dash`)
+        // `kill` builtin rejects `--`, while bash/zsh prefer `--` before `-pgid`,
+        // so try `--` first and fall back to direct negative pgid and `/bin/kill`.
         Command::new("sh")
-            .args(["-c", r#"read _; kill -TERM -- "-$1" 2>/dev/null; sleep 2; kill -KILL -- "-$1" 2>/dev/null"#, "sh", &child.id().to_string()])
+            .args([
+                "-c",
+                r#"k() { kill "-$1" -- "-$2" 2>/dev/null || kill "-$1" "-$2" 2>/dev/null || /bin/kill "-$1" -- "-$2" 2>/dev/null; }; read _; k TERM "$1"; sleep 2; k KILL "$1""#,
+                "sh",
+                &child.id().to_string(),
+            ])
             .stdin(Stdio::piped())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
