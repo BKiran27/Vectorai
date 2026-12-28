@@ -3,55 +3,46 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Documentation &amp; Wiki | VectorAI</title>
-  <meta name="description" content="Complete VectorAI documentation covering architecture, Build/Code Studio, Intelligent Model Router, Crew 2.0, repo_index, db_studio, deploy_center, visual inspector, and CLI." />
-  <meta name="theme-color" content="#08090D" />
+  <title>Wiki | VectorAI</title>
+  <meta name="description" content="Complete VectorAI documentation covering architecture, VectorAI Studio Build/Code modes, Crew 2.0 relay, models, db_studio, Tides, Glide, and CLI." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://vectorai-app.pages.dev/docs/" />
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
-  <link rel="stylesheet" href="../styles/vectorai.css?v=11" />
+  <link rel="stylesheet" href="../styles/vectorai.css?v=12" />
 </head>
-<body>
+<body data-page="sub">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="nav" data-open="false" data-solid="true">
+  <header class="nav" data-open="false" data-solid="true" data-tone="light" data-hide="false">
     <div class="nav-inner">
-      <a class="brand" href="../"><span class="brand-mark"><img src="../assets/logo.svg" alt="" width="26" height="26" /></span><span>VectorAI</span></a>
-      <nav class="nav-links" aria-label="Primary">
-        <a class="nav-link" href="../#showcase">Features</a>
-        <a class="nav-link" href="../#models">AI Models</a>
-        <a class="nav-link" href="../#crew">Crew</a>
-        <a class="nav-link" href="./" aria-current="page">Docs</a>
-        <a class="nav-link" href="../about/">About</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="nav-ghost" href="../download/">Download</a>
-        <a class="nav-ghost" href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="nav-cta" href="../download/">Get Started</a>
+      <a class="mark" href="../" aria-label="VectorAI Home"><span class="mark-badge"><img src="../assets/logo.svg" alt="" width="38" height="38" /></span><span>VectorAI</span></a>
+      <div class="nav-right">
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-open="false"><span></span><span></span></button>
       </div>
-      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
   </header>
 
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
+  <nav class="menu" id="menu" aria-label="Main" hidden>
     <a href="../">Home</a>
     <a href="../download/">Download</a>
-    <a href="./" aria-current="page">Docs</a>
+    <a href="./" aria-current="page">Wiki</a>
+    <a href="./#crew">Crew</a>
     <a href="../about/">About</a>
     <a href="../sponsors/">Sponsors</a>
-    <a href="../licenses/">Licenses</a>
+    <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
 
   <main id="main" class="wrap docs-shell">
     <aside class="docs-rail" aria-label="Wiki navigation">
       <input class="docs-search" id="wiki-filter" type="search" placeholder="Filter wiki topics…" aria-label="Filter wiki topics" />
-      <a class="btn btn-primary" href="../download/" style="width:100%;height:36px;font-size:13px;margin-bottom:8px">Download VectorAI</a>
+      <a class="btn-v" href="../download/" style="width:100%;min-height:42px;font-size:14px;margin-bottom:12px">Download VectorAI</a>
       <div id="wiki-links">
         <h4>Start here</h4>
         <a href="#overview">Architecture Overview</a>
-        <a href="#workspace">Desktop Workspace</a>
+        <a href="#workspace">VectorAI Studio &amp; Workspace</a>
         <h4>Tools &amp; Teamwork</h4>
         <a href="#crew">Crew 2.0 Relay</a>
-        <a href="#sidepanel">Side Panel &amp; Tools</a>
+        <a href="#sidepanel">Side Panel &amp; Dev Tools</a>
         <a href="#memory">Memory &amp; Checkpoints</a>
         <a href="#tides">Tides &amp; Remote Server</a>
         <h4>Models &amp; Voice</h4>
@@ -64,97 +55,103 @@
     </aside>
 
     <article class="docs-main">
-      <h1>VectorAI Documentation</h1>
+      <h1>VectorAI Wiki</h1>
       <p class="sub">Everything inside the native desktop application and terminal engine: architecture, VectorAI Studio, Crew 2.0, tools, database studio, deployment checks, and source builds.</p>
 
       <h2 id="overview">Architecture Overview</h2>
       <p>VectorAI pairs a native <strong>Zig 0.17.1</strong> core engine (<code>src/</code>) with a cross-platform <strong>Rust + GPUI 0.3</strong> desktop application (<code>app/</code>). The desktop process embeds the Zig engine statically via <code>engine_ffi.rs</code> and runs agent turns over ACP JSON-RPC 2.0 so an engine issue never crashes the UI.</p>
 
-      <h2 id="workspace">Desktop Workspace</h2>
+      <h2 id="workspace">VectorAI Studio &amp; Workspace</h2>
       <ul>
-        <li><strong>VectorAI Studio (Build / Code Mode)</strong>: Switch between <strong>Build</strong> (prompt-to-app planning, UI, live preview &amp; checks) and <strong>Code</strong> (multi-file edits, terminal, tests &amp; git review) on the same project context, or run <code>/build</code>, <code>/code</code>, and <code>/route</code>.</li>
-        <li><strong>Left Sidebar</strong>: New task (<code>⌘N</code> / <code>Ctrl+N</code>), Search (<code>⌘K</code> / <code>Ctrl+K</code>), Crew, Tides, Extensions, and collapsible project thread lists.</li>
-        <li><strong>Message Composer</strong>: Attachments, <code>@</code> file &amp; teammate mentions, <code>/</code> slash commands, model/effort picker, permission selector, live voice dictation, and task queueing.</li>
+        <li><strong>Build / Code Mode</strong>: Switch cleanly between <strong>Build</strong> (prompt-to-app planning, live preview, and checks) and <strong>Code</strong> (multi-file edits, terminal, tests, and git review) without losing project context, or invoke <code>/build</code>, <code>/code</code>, and <code>/route</code>.</li>
+        <li><strong>Left Sidebar</strong>: New task (<code>Ctrl+N</code> / <code>⌘N</code>), Search (<code>Ctrl+K</code> / <code>⌘K</code>), Crew, Tides, Extensions, and collapsible project thread lists.</li>
+        <li><strong>Message Composer</strong>: Attachments, <code>@</code> file and teammate mentions, <code>/</code> slash commands, model/effort picker, permission selector, live voice dictation, and task queueing.</li>
       </ul>
 
       <h2 id="crew">Crew 2.0 Multi-Agent Relay</h2>
-      <p>Crew coordinates six specialized teammates—<strong>Scout</strong>, <strong>Maker</strong>, <strong>Critic</strong>, <strong>Tester</strong>, <strong>Writer</strong>, and <strong>Keeper</strong>—plus custom teammates you define, with one-click workflow playbooks (<strong>Build app</strong>, <strong>Bug fix</strong>, <strong>Security audit</strong>, <strong>Full review</strong>, <strong>Architecture</strong>). A fixed 1,200-char baton keeps context lean while keeping read-only reviewers safe from unintended edits.</p>
+      <p>Crew coordinates six specialized teammates—<strong>Scout</strong> (read-only research), <strong>Maker</strong> (multi-file builder), <strong>Critic</strong> (read-only reviewer), <strong>Tester</strong> (verification checks), <strong>Writer</strong> (docs &amp; changelogs), and <strong>Keeper</strong> (read-only scope &amp; memory)—across playbooks such as Build app, Bug fix, Security audit, Full review, and Architecture.</p>
+      <p>A fixed 1,200-char baton transfers goal context, trail notes, touched files, and open problems between legs without blowing up token cost.</p>
 
-      <h2 id="sidepanel">Side Panel &amp; Engineering Tools</h2>
-      <p>Work right beside chat with <strong>Review</strong> (unified git diffs &amp; one-click Undo), <strong>Files</strong>, <strong>Browser Preview</strong> (computed-CSS source-linked element inspection &amp; console forwarding), <code>repo_index</code>, <code>db_studio</code> (local SQLite discovery, schema/FK/index inspection &amp; rolled-back migration dry-runs), <code>deploy_center</code> (Cloudflare, Vercel, Netlify, GitHub Pages, Fly.io &amp; Docker readiness checks), <strong>Whiteboard</strong>, <strong>SVG Design Editor</strong>, <strong>3D Model Viewer</strong>, and <strong>Folios</strong>.</p>
+      <h2 id="sidepanel">Side Panel &amp; Dev Tools</h2>
+      <ul>
+        <li><code>repo_index</code> — scans workspace structure, languages, frameworks, and entry points.</li>
+        <li><code>visual_edit</code> / <code>preview_audit</code> — live localhost preview alongside chat across desktop and mobile viewports with zero-error checks.</li>
+        <li><code>db_studio</code> — inspects local SQLite schemas, foreign keys, and validates dry-run migrations inside rolled-back transactions while masking <code>.env</code> secrets.</li>
+        <li><code>deploy_center</code> &amp; <code>secret_scan</code> — pre-flight verification before commits or deployments.</li>
+        <li><code>error_trace</code>, <code>who_uses</code>, and <code>find_tests</code> — fast stack-frame and caller lookup.</li>
+      </ul>
 
       <h2 id="memory">Memory &amp; Checkpoints</h2>
-      <p>Persistent global and project-scoped memory is stored in local SQLite. Modified files are snapshotted before agent turns so you can roll back changes safely with or without Git.</p>
+      <p>Before every edit turn, VectorAI snapshots changed files into local checkpoints so you can inspect unified diffs and roll back cleanly with or without Git. Persistent project memory lives locally in SQLite.</p>
 
       <h2 id="tides">Tides &amp; Remote Server</h2>
-      <p><strong>Tides</strong> schedules recurring background tasks with built-in rate-limit backoff. The optional <strong>Remote Server</strong> runs on port <code>7331</code> with CORS allowlist enforcement and pairs via <code>vectorai://pair</code>.</p>
+      <p>Schedule recurring background tasks (interval or daily time) with Tides, protected by built-in rate-limit backoff. Enable the optional local Remote Server on port <code>7331</code> (<code>vectorai://pair</code>) with CORS origin allowlist enforcement to check status and approve waiting tasks from your phone browser.</p>
 
       <h2 id="models">Models &amp; Providers</h2>
-      <p>Connect OpenAI, Anthropic Claude, Google Gemini, DeepSeek, OpenRouter, Groq, Mistral, Qwen, Kimi, GitHub Copilot, Grok, Cohere, Perplexity, Hugging Face, Together, Fireworks, Cerebras, AWS Bedrock, Cloudflare, NVIDIA NIM, or local Ollama / LM Studio servers. Click <strong>Test</strong> in <strong>Settings → Providers</strong> to check credentials, latency, and discovered model count without exposing API keys.</p>
+      <p>Connect 22 supported cloud, gateway, and local providers—OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Ollama, OpenRouter, Groq, Mistral, Qwen, Kimi, GitHub Copilot, LM Studio, xAI Grok, Cohere, Perplexity, Hugging Face, Together AI, Fireworks, Cerebras, AWS Bedrock, Cloudflare Workers AI, and NVIDIA NIM. API keys stay on your device with Windows ACL or Unix <code>0600</code> permissions.</p>
 
       <h2 id="glide">Glide &amp; Voice</h2>
-      <p>Glide launches a lightweight floating companion for voice dictation, live spoken replies, and optional workspace context sharing.</p>
+      <p>Use local voice dictation right from the composer or open Glide to speak instructions hands-free while keeping workspace context visible.</p>
 
       <h2 id="cli">CLI &amp; ACP Bridge</h2>
-      <div class="code-box">
-        <button class="copy-btn" type="button" data-copy="docs-cli">Copy</button>
-        <pre id="docs-cli">vectorai                 # Start interactive terminal session (CLI binary: vouy)
-vectorai ask "Fix tests" # Run single-shot non-interactive prompt
-vectorai acp             # Start ACP JSON-RPC 2.0 server
-vectorai sessions        # List saved workspace sessions
-vectorai models          # List configured provider models</pre>
-      </div>
+      <p>Standalone CLI archives ship alongside desktop releases for Windows (<code>.zip</code>), macOS (arm64/x86_64 <code>.tar.gz</code>), and Linux (x86_64/aarch64 <code>.tar.gz</code>). The CLI exposes the same Zig core and ACP JSON-RPC 2.0 server used by the desktop UI.</p>
 
       <h2 id="build">Build from Source</h2>
-      <div class="code-box">
+      <div class="code-box dark">
+        <pre id="docs-build">git clone https://github.com/BKiran27/Vectorai.git
+cd Vectorai
+bun install
+zig build app-lib -Doptimize=ReleaseFast
+bun run build:windows   # or build:linux / bash app/bundle.sh</pre>
         <button class="copy-btn" type="button" data-copy="docs-build">Copy</button>
-        <pre id="docs-build"># Build standalone Zig engine CLI:
-zig build -Doptimize=ReleaseFast
-
-# Build desktop app &amp; installer:
-bun run build:windows   # Windows (requires VS Build Tools + Inno Setup)
-bun run build:linux     # Linux AppImage
-bash app/bundle.sh      # macOS app bundle</pre>
       </div>
     </article>
 
     <aside class="docs-toc" aria-label="On this page">
       <h4>On this page</h4>
-      <a href="#overview">Architecture Overview</a>
-      <a href="#workspace">Desktop Workspace</a>
-      <a href="#crew">Crew 2.0 Relay</a>
-      <a href="#sidepanel">Side Panel &amp; Tools</a>
-      <a href="#memory">Memory &amp; Checkpoints</a>
-      <a href="#tides">Tides &amp; Remote Server</a>
+      <a href="#overview">Architecture</a>
+      <a href="#workspace">Studio &amp; Workspace</a>
+      <a href="#crew">Crew 2.0</a>
+      <a href="#sidepanel">Side Panel Tools</a>
+      <a href="#memory">Memory &amp; Undo</a>
+      <a href="#tides">Tides &amp; Remote</a>
       <a href="#models">Models &amp; Providers</a>
       <a href="#glide">Glide &amp; Voice</a>
-      <a href="#cli">CLI &amp; ACP Bridge</a>
+      <a href="#cli">CLI &amp; ACP</a>
       <a href="#build">Build from Source</a>
     </aside>
   </main>
 
   <footer class="footer">
-    <div class="wrap">
-      <div class="foot-grid">
-        <div class="foot-brand"><a class="brand" href="../"><span class="brand-mark"><img src="../assets/logo.svg" alt="" width="26" height="26" /></span><span>VectorAI</span></a><p>Independent open-source AI desktop agent.</p></div>
-        <div class="foot-col"><h3>Product</h3><a href="../#showcase">Features</a><a href="../download/">Download</a><a href="../#models">AI Models</a><a href="../#crew">Crew</a></div>
-        <div class="foot-col"><h3>Resources</h3><a href="./">Documentation</a><a href="#overview">Wiki</a><a href="#workspace">Getting Started</a><a href="../#faq">FAQ</a></div>
-        <div class="foot-col"><h3>Developers</h3><a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a><a href="./">Documentation</a><a href="#cli">Command Line</a><a href="https://github.com/BKiran27/Vectorai/issues" target="_blank" rel="noopener noreferrer">Issues</a></div>
-        <div class="foot-col"><h3>Company</h3><a href="../about/">About</a><a href="mailto:basavakiran27@gmail.com">Contact</a><a href="../sponsors/">Sponsors</a></div>
-        <div class="foot-col"><h3>Legal</h3><a href="../licenses/">Licenses</a><a href="../#privacy">Privacy</a><a href="https://github.com/BKiran27/Vectorai/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Open Source</a></div>
+    <div class="marquee">
+      <div class="marquee-track">
+        <a href="../download/"><span>Download VectorAI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a href="../download/" tabindex="-1" aria-hidden="true"><span>Download VectorAI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a href="../download/" tabindex="-1" aria-hidden="true"><span>Download VectorAI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a href="../download/" tabindex="-1" aria-hidden="true"><span>Download VectorAI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
       </div>
-      <div class="foot-bottom"><span>© 2026 Basavakiran (BKiran27) · VectorAI</span><span class="mono">AGPL-3.0-or-later</span></div>
+    </div>
+    <div class="foot-wrap">
+      <div class="foot-grid">
+        <div><h3>VectorAI</h3><a href="../">Home</a><a href="../download/">Download</a><a href="./">Wiki</a><a href="../about/">About</a><a href="../sponsors/">Sponsors</a><a href="mailto:basavakiran27@gmail.com">basavakiran27@gmail.com</a></div>
+        <div><h3>Explore</h3><a href="../#models">Models</a><a href="./#crew">Crew</a><a href="./#glide">Glide</a></div>
+        <div><h3>Developers</h3><a href="./#cli">Command line</a><a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/BKiran27/Vectorai/issues" target="_blank" rel="noopener noreferrer">Issues</a></div>
+        <div><h3>Legal</h3><a href="../licenses/">Licenses &amp; Notices</a><p>© 2026 Basavakiran (BKiran27)</p><span class="foot-sub">Open Source · AGPL-3.0-or-later</span></div>
+      </div>
+      <div class="foot-mark" aria-label="VectorAI"><span>V</span><span>E</span><span>C</span><span>T</span><span>O</span><span>R</span><span>A</span><span>I</span></div>
     </div>
   </footer>
 
-  <script src="../scripts/nav.js"></script>
+  <script src="../scripts/nav.js?v=12"></script>
   <script>
-    const input = document.getElementById("wiki-filter");
+    const q = document.getElementById("wiki-filter");
     const links = document.querySelectorAll("#wiki-links a");
-    input?.addEventListener("input", () => {
-      const q = input.value.trim().toLowerCase();
-      links.forEach((a) => { a.style.display = !q || a.textContent.toLowerCase().includes(q) ? "block" : "none"; });
-    });
+    if (q) {
+      q.addEventListener("input", () => {
+        const term = q.value.trim().toLowerCase();
+        links.forEach((a) => { a.hidden = term && !a.textContent.toLowerCase().includes(term); });
+      });
+    }
   </script>
 </body>
 </html>

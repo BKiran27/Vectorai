@@ -1,28 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-edge="sky">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VectorAI — Your computer. Now with intelligence.</title>
-  <meta name="description" content="Meet VectorAI — an independent open-source AI desktop agent for Windows, macOS, and Linux. Think, build, automate, inspect diffs, and run local or cloud AI models directly on your computer." />
+  <title>VectorAI — AI desktop agent for macOS, Windows and Linux</title>
+  <meta name="description" content="VectorAI lives on your computer and does the work you would rather not. Independent open-source AI desktop agent for Windows, macOS, and Linux." />
   <meta name="author" content="Basavakiran (BKiran27)" />
-  <meta name="theme-color" content="#08090D" />
+  <meta name="theme-color" content="#9ed8ff" />
   <link rel="canonical" href="https://vectorai-app.pages.dev/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="VectorAI" />
   <meta property="og:url" content="https://vectorai-app.pages.dev/" />
-  <meta property="og:title" content="VectorAI — Your computer. Now with intelligence." />
-  <meta property="og:description" content="Your personal AI agent that thinks, builds, automates, and gets work done directly on your computer. Windows, macOS, and Linux." />
+  <meta property="og:title" content="VectorAI — AI desktop agent for macOS, Windows and Linux" />
+  <meta property="og:description" content="VectorAI lives on your computer and does the work you would rather not." />
   <meta property="og:image" content="https://vectorai-app.pages.dev/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="VectorAI — Your computer. Now with intelligence." />
-  <meta name="twitter:description" content="Open-source AI desktop agent for Windows, macOS, and Linux powered by Zig and Rust/GPUI." />
+  <meta name="twitter:title" content="VectorAI — AI desktop agent for macOS, Windows and Linux" />
+  <meta name="twitter:description" content="VectorAI lives on your computer and does the work you would rather not." />
   <meta name="twitter:image" content="https://vectorai-app.pages.dev/og.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
   <link rel="apple-touch-icon" href="./assets/icon-256.png" />
   <link rel="preload" href="./assets/fonts/Geist-Regular.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="preload" href="./assets/fonts/Geist-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="stylesheet" href="./styles/vectorai.css?v=11" />
+  <link rel="preload" href="./assets/fonts/Geist-Bold.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="./assets/crew/hero-bot.webp" as="image" type="image/webp" />
+  <link rel="stylesheet" href="./styles/vectorai.css?v=12" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,781 +31,431 @@
     "name": "VectorAI",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, macOS, Linux",
-    "description": "Independent open-source AI desktop agent built with Zig and Rust/GPUI. Supports local and cloud AI models, live preview, Crew multi-agent workflows, SQLite studio, and deployment checks.",
+    "description": "Independent open-source AI desktop agent built with Zig and Rust/GPUI.",
     "url": "https://vectorai-app.pages.dev/",
     "downloadUrl": "https://vectorai-app.pages.dev/download/",
     "license": "https://github.com/BKiran27/Vectorai/blob/main/LICENSE",
-    "author": {
-      "@type": "Person",
-      "name": "Basavakiran",
-      "url": "https://github.com/BKiran27"
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "author": { "@type": "Person", "name": "Basavakiran", "url": "https://github.com/BKiran27" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Section 1: Navigation -->
-  <header class="nav" data-open="false" data-solid="false">
+  <!-- Preloader Curtain (.ld) -->
+  <div class="ld" aria-hidden="true">
+    <div class="ld-stage">
+      <div class="ld-outline"><img src="./assets/logo.svg" alt="" /></div>
+      <div class="ld-fill"><img src="./assets/logo.svg" alt="" /></div>
+      <span class="ld-label">VectorAI</span>
+    </div>
+  </div>
+
+  <!-- Fixed Header (.nav) -->
+  <header class="nav" data-open="false" data-solid="false" data-tone="light" data-hide="false">
     <div class="nav-inner">
-      <a class="brand" href="./" aria-label="VectorAI Home">
-        <span class="brand-mark"><img src="./assets/logo.svg" alt="" width="26" height="26" /></span>
+      <a class="mark" href="./" aria-label="VectorAI Home">
+        <span class="mark-badge"><img src="./assets/logo.svg" alt="" width="38" height="38" /></span>
         <span>VectorAI</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary">
-        <div class="nav-item">
-          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="drop-product">
-            Product
-            <svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+      <div class="nav-right">
+        <div class="lang-wrap">
+          <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <span id="lang-label">English</span>
+            <svg class="lang-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
           </button>
-          <div class="nav-drop" id="drop-product" data-open="false">
-            <a href="#workbench"><strong>VectorAI Studio</strong><span>Switch cleanly between Build &amp; Code mode</span></a>
-            <a href="#showcase"><strong>Visual Preview &amp; Tools</strong><span>Live localhost preview, diffs, SQLite &amp; more</span></a>
-            <a href="#privacy"><strong>Privacy &amp; Local Control</strong><span>Keys and files stay on your machine</span></a>
-            <a href="#platforms"><strong>Desktop Apps</strong><span>Native Windows, macOS &amp; Linux builds</span></a>
-          </div>
+          <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Language" hidden></div>
         </div>
-        <a class="nav-link" href="#showcase">Features</a>
-        <a class="nav-link" href="#models">AI Models</a>
-        <a class="nav-link" href="#crew">Crew</a>
-        <div class="nav-item">
-          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="drop-dev">
-            Developers
-            <svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
-          </button>
-          <div class="nav-drop" id="drop-dev" data-open="false">
-            <a href="./docs/"><strong>Documentation &amp; Wiki</strong><span>Architecture, Studio, Crew, Tides &amp; CLI</span></a>
-            <a href="./docs/#cli"><strong>Command Line</strong><span>Interactive terminal &amp; ACP bridge</span></a>
-            <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer"><strong>GitHub Repository ↗</strong><span>Source code under AGPL-3.0-or-later</span></a>
-            <a href="https://github.com/BKiran27/Vectorai/issues" target="_blank" rel="noopener noreferrer"><strong>Issues ↗</strong><span>Report bugs or request capabilities</span></a>
-          </div>
-        </div>
-        <div class="nav-item">
-          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="drop-res">
-            Resources
-            <svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
-          </button>
-          <div class="nav-drop" id="drop-res" data-open="false">
-            <a href="./download/"><strong>Download Center</strong><span>Verified GitHub Release installers &amp; CLIs</span></a>
-            <a href="./about/"><strong>About VectorAI</strong><span>Mission, stack and maintainer</span></a>
-            <a href="./sponsors/"><strong>Sponsors</strong><span>Support open-source development</span></a>
-            <a href="./licenses/"><strong>Licenses &amp; Notices</strong><span>AGPL-3.0-or-later &amp; third-party notices</span></a>
-          </div>
-        </div>
-      </nav>
 
-      <div class="nav-actions">
-        <a class="nav-ghost" href="./download/">Download</a>
-        <a class="nav-ghost" href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="nav-cta" href="./download/">Get Started</a>
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-open="false">
+          <span></span><span></span>
+        </button>
       </div>
-
-      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span></span><span></span>
-      </button>
     </div>
   </header>
 
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
-    <span class="mobile-label">Product</span>
-    <a href="#workbench">VectorAI Studio</a>
-    <a href="#showcase">Features</a>
-    <a href="#models">AI Models</a>
-    <a href="#crew">Crew</a>
-    <a href="#privacy">Privacy &amp; Control</a>
-    <span class="mobile-label">Developers &amp; Resources</span>
-    <a href="./docs/">Documentation / Wiki</a>
+  <!-- Full-Screen Navigation Drawer (.menu) -->
+  <nav class="menu" id="menu" aria-label="Main" hidden>
+    <a href="./" aria-current="page">Home</a>
+    <a href="./download/">Download</a>
+    <a href="./docs/">Wiki</a>
+    <a href="./docs/#crew">Crew</a>
     <a href="./about/">About</a>
     <a href="./sponsors/">Sponsors</a>
-    <a href="./licenses/">Licenses</a>
-    <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    <a class="mobile-cta" href="./download/">Download VectorAI</a>
+    <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
 
   <main id="main">
-    <!-- Section 2: Hero Experience -->
-    <section class="hero">
-      <div class="hero-visual" aria-hidden="true">
-        <img src="./assets/visuals/hero-prism.webp" alt="" width="1344" height="756" decoding="async" fetchpriority="high" />
-      </div>
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="wrap">
-        <div class="hero-copy">
-          <a class="eyebrow" href="https://github.com/BKiran27/Vectorai/releases/latest" target="_blank" rel="noopener noreferrer">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span id="hero-version">v0.1.56 · Open source desktop AI agent</span>
-          </a>
-          <h1>Your computer.<br />Now with intelligence.</h1>
-          <p class="hero-sub">Meet VectorAI — your personal AI agent that thinks, builds, automates and gets work done directly on your computer.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="./download/">Download VectorAI</a>
-            <a class="btn btn-secondary btn-lg" href="#showcase">Explore the Platform</a>
+    <!-- Section 1: Scroll-Pinned Sky & Meadow Journey (9 Stops: Hero + 8 Features) -->
+    <div class="scn-track jr-track">
+      <section class="scn jr" data-on="0">
+        <!-- Sky Tint Gradients -->
+        <div class="jr-tint jr-t0" data-is="on"></div>
+        <div class="jr-tint jr-t1" data-is="off"></div>
+        <div class="jr-tint jr-t2" data-is="off"></div>
+        <div class="jr-tint jr-t3" data-is="off"></div>
+        <div class="jr-tint jr-t4" data-is="off"></div>
+        <div class="jr-tint jr-t5" data-is="off"></div>
+        <div class="jr-tint jr-t6" data-is="off"></div>
+        <div class="jr-tint jr-t7" data-is="off"></div>
+        <div class="jr-tint jr-t8" data-is="off"></div>
+
+        <!-- Drifting ASCII Sky Canvas (Stop 0 & Stop 8) -->
+        <canvas class="jr-air" aria-hidden="true"></canvas>
+        <div class="jr-cloud a" aria-hidden="true"></div>
+        <div class="jr-cloud b" aria-hidden="true"></div>
+
+        <!-- Stop 0: Hero -->
+        <div class="jr-hello">
+          <h1 data-i18n="hero">VectorAI lives on your computer and does the work you would rather not.</h1>
+          <a class="btn-v" href="./download/" data-release-cta data-i18n="cta">Download VectorAI</a>
+        </div>
+
+        <!-- Stops 1–8: Giant Feature Headlines -->
+        <article class="jr-say" data-is="off">
+          <h2>Build a website</h2>
+          <p>Describe it in a sentence. Watch it open in your browser.</p>
+        </article>
+        <article class="jr-say" data-is="off">
+          <h2>Tidy the mess</h2>
+          <p>Point it at a folder. It can rename, sort and find what you lost.</p>
+        </article>
+        <article class="jr-say" data-is="off">
+          <h2>Fix the bug</h2>
+          <p>Paste the error. VectorAI looks for the cause and shows you every change.</p>
+        </article>
+        <article class="jr-say" data-is="off">
+          <h2>Write the report</h2>
+          <p>Turn rough notes into a clean document.</p>
+        </article>
+        <article class="jr-say" data-is="off">
+          <h2>Just talk</h2>
+          <p>Say what you need out loud and keep your hands free.</p>
+        </article>
+        <article class="jr-say" data-is="off">
+          <h2>Every morning at seven</h2>
+          <p>Pick a time. The job runs without you.</p>
+        </article>
+        <article class="jr-say" data-is="off">
+          <h2>Text it from anywhere</h2>
+          <p>Send a message from your phone browser and your computer gets to work.</p>
+        </article>
+        <article class="jr-say" data-is="off">
+          <h2>Bring the whole crew</h2>
+          <p>Six helpers share the big jobs and check each other’s work.</p>
+        </article>
+
+        <!-- Stop 0: Scattering 3D Wordmark + VectorAI Ceramic Robot Centerpiece -->
+        <div class="jr-word" aria-hidden="true">
+          <span class="l l1">V</span>
+          <span class="l l2">E</span>
+          <span class="l l3">C</span>
+          <span class="l l4">T</span>
+          <span class="l-bot"><img src="./assets/crew/hero-bot.webp" alt="" width="601" height="520" decoding="async" /></span>
+          <span class="l l5">O</span>
+          <span class="l l6">R</span>
+          <span class="l l7">A</span>
+          <span class="l l8">I</span>
+        </div>
+
+        <!-- Stops 1–7: Matching Original VectorAI Helper + Floating Micro-UI Card -->
+        <div class="jr-beats" aria-hidden="true">
+          <div class="jr-beat" data-beat="1" data-is="off">
+            <div class="jr-beat-bot"><img src="./assets/crew/maker.webp" alt="" width="199" height="278" loading="lazy" /></div>
+            <div class="jr-card">
+              <div class="jr-card-head"><span>preview · localhost:5173</span><span class="jr-card-pill">live · 0 errors</span></div>
+              <div class="jr-card-body">✓ Built responsive site<span class="add">+ index.html, styles.css verified</span></div>
+            </div>
           </div>
-          <div class="hero-meta" aria-label="Supported platforms">
-            <span>Windows</span>
-            <span class="hero-meta-dot" aria-hidden="true"></span>
-            <span>macOS</span>
-            <span class="hero-meta-dot" aria-hidden="true"></span>
-            <span>Linux</span>
-            <span class="hero-meta-dot" aria-hidden="true"></span>
-            <span>AGPL-3.0-or-later</span>
+
+          <div class="jr-beat" data-beat="2" data-is="off">
+            <div class="jr-beat-bot"><img src="./assets/crew/scout.webp" alt="" width="172" height="242" loading="lazy" /></div>
+            <div class="jr-card">
+              <div class="jr-card-head"><span>repo_index · workspace</span><span class="jr-card-pill blue">sorted</span></div>
+              <div class="jr-card-body">✓ Organized 14 modules<span class="add">+ Checkpoint #48 saved for Undo</span></div>
+            </div>
+          </div>
+
+          <div class="jr-beat" data-beat="3" data-is="off">
+            <div class="jr-beat-bot"><img src="./assets/crew/tester.webp" alt="" width="210" height="288" loading="lazy" /></div>
+            <div class="jr-card">
+              <div class="jr-card-head"><span>error_trace · diff</span><span class="jr-card-pill">tests pass</span></div>
+              <div class="jr-card-body"><span class="del">- status = child.ok()?;</span><span class="add">+ classify_http_error(status, body)</span></div>
+            </div>
+          </div>
+
+          <div class="jr-beat" data-beat="4" data-is="off">
+            <div class="jr-beat-bot"><img src="./assets/crew/writer.webp" alt="" width="189" height="281" loading="lazy" /></div>
+            <div class="jr-card">
+              <div class="jr-card-head"><span>folio · db_studio</span><span class="jr-card-pill purple">ready</span></div>
+              <div class="jr-card-body">✓ Report drafted from 4,120 CSV rows<span class="add">+ SQLite dry-run passed</span></div>
+            </div>
+          </div>
+
+          <div class="jr-beat" data-beat="5" data-is="off">
+            <div class="jr-beat-bot"><img src="./assets/crew/hero-bot.webp" alt="" width="601" height="520" loading="lazy" /></div>
+            <div class="jr-card">
+              <div class="jr-card-head"><span>Glide · voice</span><span class="jr-card-pill blue">listening</span></div>
+              <div class="jr-card-body">“Run the tests and show me the diff.”<div class="voice-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            </div>
+          </div>
+
+          <div class="jr-beat" data-beat="6" data-is="off">
+            <div class="jr-beat-bot"><img src="./assets/crew/keeper.webp" alt="" width="171" height="242" loading="lazy" /></div>
+            <div class="jr-card">
+              <div class="jr-card-head"><span>Tides · schedule</span><span class="jr-card-pill">07:00 daily</span></div>
+              <div class="jr-card-body">✓ Morning audit &amp; test run<span class="add">+ Rate-limit backoff active</span></div>
+            </div>
+          </div>
+
+          <div class="jr-beat" data-beat="7" data-is="off">
+            <div class="jr-beat-bot"><img src="./assets/crew/critic.webp" alt="" width="171" height="241" loading="lazy" /></div>
+            <div class="jr-card">
+              <div class="jr-card-head"><span>Remote Server · :7331</span><span class="jr-card-pill purple">paired</span></div>
+              <div class="jr-card-body">vectorai://pair connected<span class="add">+ Approved git commit from phone</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- Interactive Desktop Workbench Centerpiece -->
-        <div class="workbench-wrap" id="workbench">
-          <div class="workbench-glow" aria-hidden="true"></div>
-          <div class="workbench" role="region" aria-label="Interactive VectorAI desktop workspace demonstration">
-            <div class="wb-bar">
-              <div class="wb-lights" aria-hidden="true"><i></i><i></i><i></i></div>
-              <div class="wb-tabs" role="tablist" aria-label="Workspace scenarios">
-                <button class="wb-tab" type="button" role="tab" aria-selected="true" data-wb-tab="website">Build website</button>
-                <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb-tab="bug">Fix bug</button>
-                <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb-tab="crew">Crew relay</button>
-                <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb-tab="database">Database studio</button>
-              </div>
-              <div class="wb-mode-pill" role="group" aria-label="Studio mode">
-                <button type="button" aria-pressed="true" data-wb-mode="build">Build</button>
-                <button type="button" aria-pressed="false" data-wb-mode="code">Code</button>
-              </div>
-            </div>
-
-            <div class="wb-body">
-              <aside class="wb-side" aria-label="Projects and tasks">
-                <div>
-                  <div class="wb-side-title">Workspace</div>
-                  <button class="wb-side-item" type="button" data-active="true" data-wb-side="website"><span class="wb-dot ok"></span>Build landing page</button>
-                  <button class="wb-side-item" type="button" data-active="false" data-wb-side="bug"><span class="wb-dot accent"></span>Fix OAuth 404</button>
-                  <button class="wb-side-item" type="button" data-active="false" data-wb-side="crew"><span class="wb-dot purple"></span>Security audit relay</button>
-                  <button class="wb-side-item" type="button" data-active="false" data-wb-side="database"><span class="wb-dot ok"></span>Inspect app.sqlite</button>
-                </div>
-                <div>
-                  <div class="wb-side-title">Engine</div>
-                  <div class="wb-side-item" style="cursor:default;color:var(--subtle)"><span class="wb-dot ok"></span>Zig core · ACP v2</div>
-                  <div class="wb-side-item" style="cursor:default;color:var(--subtle)"><span class="wb-dot ok"></span>Checkpoints on</div>
-                  <div class="wb-side-item" style="cursor:default;color:var(--subtle)"><span class="wb-dot accent"></span>Local tools · 46</div>
-                </div>
-              </aside>
-
-              <div class="wb-chat">
-                <div class="wb-messages">
-                  <div class="wb-msg-user" id="wb-user"></div>
-                  <div class="wb-msg-agent">
-                    <div class="wb-agent-head">
-                      <img src="./assets/logo.svg" alt="" width="16" height="16" />
-                      <span>VectorAI</span>
-                      <span class="status-pill ok">verified</span>
-                    </div>
-                    <div id="wb-summary"></div>
-                    <div class="wb-steps" id="wb-steps"></div>
-                    <div class="wb-progress" aria-label="Task progress"><span id="wb-progress" style="width:100%"></span></div>
-                  </div>
-                </div>
-                <div class="wb-composer">
-                  <div style="font-size:12.5px;color:var(--subtle)">Ask VectorAI to build, fix, inspect or run a command…</div>
-                  <div class="wb-composer-row">
-                    <div style="display:flex;gap:6px;flex-wrap:wrap">
-                      <span class="wb-chip" id="wb-model">claude-sonnet</span>
-                      <span class="wb-chip">Ask before edits</span>
-                    </div>
-                    <span class="mono" style="font-size:11px;color:var(--subtle)">/build · /code · /route</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="wb-inspector">
-                <div class="wb-insp-head">
-                  <span id="wb-pane-title">preview</span>
-                  <span style="color:var(--accent)">interactive</span>
-                </div>
-                <div id="wb-pane"></div>
-              </div>
-            </div>
+        <!-- Stop 8: Full 6-Helper Crew + VectorAI Boss Horizon Formation -->
+        <div class="jr-crew" data-is="off">
+          <div class="jr-crew-row">
+            <div class="crew-fig" style="--w:0.04s" title="Scout — Read-only researcher"><img src="./assets/crew/scout.webp" alt="Scout" width="172" height="242" loading="lazy" /><span class="crew-tag"><i style="background:#f97316"></i>Scout</span></div>
+            <div class="crew-fig" style="--w:0.10s" title="Maker — Multi-file builder"><img src="./assets/crew/maker.webp" alt="Maker" width="199" height="278" loading="lazy" /><span class="crew-tag"><i style="background:#2563eb"></i>Maker</span></div>
+            <div class="crew-fig" style="--w:0.16s" title="Critic — Read-only reviewer"><img src="./assets/crew/critic.webp" alt="Critic" width="171" height="241" loading="lazy" /><span class="crew-tag"><i style="background:#7c3aed"></i>Critic</span></div>
+            <div class="crew-fig boss" style="--w:0.02s" title="VectorAI — Shared Baton Lead"><img src="./assets/crew/hero-bot.webp" alt="VectorAI" width="601" height="520" loading="lazy" /><span class="crew-tag"><i style="background:#b5e36b"></i>VectorAI</span></div>
+            <div class="crew-fig" style="--w:0.20s" title="Tester — Verification runner"><img src="./assets/crew/tester.webp" alt="Tester" width="210" height="288" loading="lazy" /><span class="crew-tag"><i style="background:#16a34a"></i>Tester</span></div>
+            <div class="crew-fig" style="--w:0.25s" title="Writer — Docs & notes"><img src="./assets/crew/writer.webp" alt="Writer" width="189" height="281" loading="lazy" /><span class="crew-tag"><i style="background:#ec4899"></i>Writer</span></div>
+            <div class="crew-fig" style="--w:0.30s" title="Keeper — Memory & scope"><img src="./assets/crew/keeper.webp" alt="Keeper" width="171" height="242" loading="lazy" /><span class="crew-tag"><i style="background:#0d9488"></i>Keeper</span></div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Section 3: Product Showcase -->
-    <section class="section" id="showcase">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="section-kicker">Product</div>
-          <h2>One agent. Endless possibilities.</h2>
-          <p class="section-desc">Built natively with a Zig core engine and Rust/GPUI interface — combining live preview, file tools, voice, scheduling, remote control, and multi-agent relays inside one calm desktop workspace.</p>
+        <!-- Parallax Rolling Meadow Hills & Wildflowers -->
+        <div class="land-back" aria-hidden="true"></div>
+        <div class="land-front" aria-hidden="true"></div>
+        <div class="jr-out" aria-hidden="true"></div>
+      </section>
+    </div>
+
+    <!-- Section 2: Solid Acid-Lime 4-Row Kinetic Marquee -->
+    <div class="scn-track rw-track" id="crew">
+      <section class="scn rw" aria-label="You live. VectorAI works.">
+        <div class="rw-row" data-big="true">
+          <span>You live.</span>
+          <i class="rw-bot" aria-hidden="true"><img src="./assets/crew/scout.webp" alt="" width="172" height="242" loading="lazy" /></i>
+          <span>You live.</span>
+          <i class="rw-bot" aria-hidden="true"><img src="./assets/crew/maker.webp" alt="" width="199" height="278" loading="lazy" /></i>
+          <span>You live.</span>
+          <i class="rw-bot" aria-hidden="true"><img src="./assets/crew/writer.webp" alt="" width="189" height="281" loading="lazy" /></i>
+          <span>You live.</span>
+        </div>
+        <div class="rw-row">
+          <span>A slow walk</span>
+          <i class="rw-bot" aria-hidden="true"><img src="./assets/crew/critic.webp" alt="" width="171" height="241" loading="lazy" /></i>
+          <span>An early night</span>
+          <i class="rw-bot" aria-hidden="true"><img src="./assets/crew/tester.webp" alt="" width="210" height="288" loading="lazy" /></i>
+          <span>A long lunch</span>
+          <i class="rw-bot" aria-hidden="true"><img src="./assets/crew/keeper.webp" alt="" width="171" height="242" loading="lazy" /></i>
+          <span>A proper nap</span>
+        </div>
+        <div class="rw-row" data-big="true">
+          <span>VectorAI works.</span>
+          <i class="rw-bot" aria-hidden="true"><img src="./assets/crew/hero-bot.webp" alt="" width="601" height="520" loading="lazy" /></i>
+          <span>VectorAI works.</span>
+          <i class="rw-bot" aria-hidden="true"><img src="./assets/crew/maker.webp" alt="" width="199" height="278" loading="lazy" /></i>
+          <span>VectorAI works.</span>
+          <i class="rw-bot" aria-hidden="true"><img src="./assets/crew/tester.webp" alt="" width="210" height="288" loading="lazy" /></i>
+          <span>VectorAI works.</span>
+        </div>
+        <div class="rw-row">
+          <span>Write the report</span>
+          <i class="rw-bot" aria-hidden="true"><img src="./assets/crew/writer.webp" alt="" width="189" height="281" loading="lazy" /></i>
+          <span>Tidy the mess</span>
+          <i class="rw-bot" aria-hidden="true"><img src="./assets/crew/scout.webp" alt="" width="172" height="242" loading="lazy" /></i>
+          <span>Fix the bug</span>
+          <i class="rw-bot" aria-hidden="true"><img src="./assets/crew/critic.webp" alt="" width="171" height="241" loading="lazy" /></i>
+          <span>Build a website</span>
+          <i class="rw-bot" aria-hidden="true"><img src="./assets/crew/keeper.webp" alt="" width="171" height="242" loading="lazy" /></i>
+          <span>Write the report</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Section 3: AI Provider Orbit Showcase (22 Verified Providers) -->
+    <div class="scn-track ob-track" id="models">
+      <section class="scn ob">
+        <div class="ob-say">
+          <h2 data-i18n="obH">Use the AI you like</h2>
+          <p data-i18n="obP">Bring an account you already have, or run one on your own machine.</p>
         </div>
 
-        <div class="showcase-list">
-          <!-- 1 -->
-          <div class="sc-row reveal">
-            <div class="sc-copy">
-              <div class="sc-index">01 / Websites &amp; Live Preview</div>
-              <h3>Build websites using natural language.</h3>
-              <p>Describe what you want, watch VectorAI edit the real project files, open localhost beside your chat, and check desktop and mobile viewports with zero console errors.</p>
-            </div>
-            <div class="sc-stage">
-              <div class="sc-kv" style="border-bottom:1px solid var(--border);padding-top:0">
-                <span class="mono" style="font-size:12px;color:var(--muted)">preview_audit · localhost:5173</span>
-                <div class="vp-toggle" role="group" aria-label="Preview viewport">
-                  <button type="button" aria-pressed="true" data-vp-btn="desktop">Desktop</button>
-                  <button type="button" aria-pressed="false" data-vp-btn="mobile">Mobile</button>
-                </div>
-              </div>
-              <div class="sc-preview-frame" id="sc-vp-frame" data-vp="desktop">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-                  <span style="font-size:12px;font-weight:600">Acme Studio</span>
-                  <span class="status-pill ok">0 errors</span>
-                </div>
-                <div style="font-size:15px;font-weight:600;letter-spacing:-.02em">Design systems that stay in sync.</div>
-                <div style="margin-top:8px;height:6px;width:68%;border-radius:4px;background:rgba(255,255,255,0.08)"></div>
-                <div style="margin-top:6px;height:6px;width:48%;border-radius:4px;background:rgba(255,255,255,0.05)"></div>
-              </div>
-            </div>
+        <div class="orbit-stage" aria-label="22 Supported AI Providers">
+          <div class="orbit-core"><img src="./assets/crew/hero-bot.webp" alt="VectorAI" width="601" height="520" loading="lazy" /></div>
+
+          <!-- Inner Ring: 8 Core Providers -->
+          <div class="orbit-ring r1">
+            <div class="orbit-node" style="--deg:0deg"><div class="orbit-node-inner"><img src="./assets/providers/openai.svg" alt="OpenAI" loading="lazy" /><span>OpenAI</span></div></div>
+            <div class="orbit-node" style="--deg:45deg"><div class="orbit-node-inner"><img src="./assets/providers/claude.svg" alt="Anthropic Claude" loading="lazy" /><span>Anthropic Claude</span></div></div>
+            <div class="orbit-node" style="--deg:90deg"><div class="orbit-node-inner"><img src="./assets/providers/gemini.svg" alt="Google Gemini" loading="lazy" /><span>Google Gemini</span></div></div>
+            <div class="orbit-node" style="--deg:135deg"><div class="orbit-node-inner"><img src="./assets/providers/deepseek.svg" alt="DeepSeek" loading="lazy" /><span>DeepSeek</span></div></div>
+            <div class="orbit-node" style="--deg:180deg"><div class="orbit-node-inner"><img src="./assets/providers/ollama.svg" alt="Ollama" loading="lazy" /><span>Ollama (Local)</span></div></div>
+            <div class="orbit-node" style="--deg:225deg"><div class="orbit-node-inner"><img src="./assets/providers/openrouter.svg" alt="OpenRouter" loading="lazy" /><span>OpenRouter</span></div></div>
+            <div class="orbit-node" style="--deg:270deg"><div class="orbit-node-inner"><img src="./assets/providers/githubcopilot.svg" alt="GitHub Copilot" loading="lazy" /><span>GitHub Copilot</span></div></div>
+            <div class="orbit-node" style="--deg:315deg"><div class="orbit-node-inner"><img src="./assets/providers/lmstudio.svg" alt="LM Studio" loading="lazy" /><span>LM Studio (Local)</span></div></div>
           </div>
 
-          <!-- 2 -->
-          <div class="sc-row flip reveal">
-            <div class="sc-copy">
-              <div class="sc-index">02 / Files &amp; Checkpoints</div>
-              <h3>Organise and manage files safely.</h3>
-              <p>Point VectorAI at a repository or messy folder. Pre-turn checkpoints snapshot changes before edits so you can inspect every path and undo any turn with or without Git.</p>
-            </div>
-            <div class="sc-stage">
-              <div class="sc-panel">
-                <div class="sc-kv"><span>repo_index · 142 files</span><span class="status-pill ok">indexed</span></div>
-                <div class="sc-kv"><span>src/components/</span><span style="color:var(--muted)">18 modules</span></div>
-                <div class="sc-kv"><span>docs/release-notes.md</span><span style="color:var(--accent)">updated</span></div>
-                <div class="sc-kv"><span>checkpoint #48</span><span class="status-pill accent">rollback ready</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3 -->
-          <div class="sc-row reveal">
-            <div class="sc-copy">
-              <div class="sc-index">03 / Code &amp; Diagnostics</div>
-              <h3>Debug and improve code.</h3>
-              <p>Paste an error or failing test output. VectorAI traces project stack frames (<code>error_trace</code>), checks callers (<code>who_uses</code>), runs narrow tests (<code>find_tests</code>), and shows unified diffs before committing.</p>
-            </div>
-            <div class="sc-stage">
-              <pre class="wb-code">error_trace: app/src/model_catalog.rs:42
-<span class="wb-diff-del">- let out = child.wait_with_output().ok()?;</span>
-<span class="wb-diff-add">+ if !(200..300).contains(&amp;status) { return Err(classify_http_error(status, body)); }</span>
-<span style="color:var(--green)">✓ HTTP 401/403/404/429 surfaced without exposing API keys</span></pre>
-            </div>
-          </div>
-
-          <!-- 4 -->
-          <div class="sc-row flip reveal">
-            <div class="sc-copy">
-              <div class="sc-index">04 / Documents &amp; Data</div>
-              <h3>Generate professional documents &amp; inspect data.</h3>
-              <p>Read Word, Excel, PowerPoint, PDF, and CSV files, browse local SQLite schemas and foreign keys in <code>db_studio</code>, and author rich Folios, charts, and whiteboards right beside your chat.</p>
-            </div>
-            <div class="sc-stage">
-              <div class="sc-panel">
-                <div class="sc-kv"><span>quarterly-report.docx</span><span class="status-pill ok">parsed</span></div>
-                <div class="sc-kv"><span>metrics.csv (4,120 rows)</span><span class="status-pill accent">summarized</span></div>
-                <div class="sc-kv"><span>app.sqlite · schema + FK</span><span class="status-pill purple">dry-run ok</span></div>
-                <div class="sc-kv"><span>architecture.board</span><span style="color:var(--muted)">live sync</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 5 -->
-          <div class="sc-row reveal">
-            <div class="sc-copy">
-              <div class="sc-index">05 / Glide &amp; Voice</div>
-              <h3>Communicate using voice.</h3>
-              <p>Speak instructions directly with local voice dictation or launch Glide to keep hands free while sharing context from your workspace.</p>
-            </div>
-            <div class="sc-stage">
-              <div class="sc-panel" style="display:flex;align-items:center;justify-content:space-between;gap:18px">
-                <div>
-                  <div class="status-pill accent" style="margin-bottom:8px">Glide · listening</div>
-                  <div style="font-family:var(--sans);font-size:14px;color:var(--text)">“Run the tests for db_studio and show me any failing assertions.”</div>
-                </div>
-                <div class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 6 -->
-          <div class="sc-row flip reveal">
-            <div class="sc-copy">
-              <div class="sc-index">06 / Tides Scheduling</div>
-              <h3>Automate scheduled tasks.</h3>
-              <p>Schedule recurring background tasks with Tides — daily repo audits, test checks, or changelog summaries — protected by built-in rate-limit backoff.</p>
-            </div>
-            <div class="sc-stage">
-              <div class="sc-panel">
-                <div class="sc-kv"><span>Morning test &amp; audit · 07:00 daily</span><span class="status-pill ok">enabled</span></div>
-                <div class="sc-kv"><span>Dependency check · Weekly Mon</span><span class="status-pill muted">scheduled</span></div>
-                <div class="sc-kv"><span>Rate-limit circuit breaker</span><span class="status-pill accent">active</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 7 -->
-          <div class="sc-row reveal">
-            <div class="sc-copy">
-              <div class="sc-index">07 / Remote Server</div>
-              <h3>Control your computer remotely.</h3>
-              <p>Enable the optional local or tunneled Remote Server on port <code>7331</code> to check progress and approve waiting tasks from a paired phone browser via <code>vectorai://pair</code>.</p>
-            </div>
-            <div class="sc-stage">
-              <div class="sc-panel">
-                <div class="sc-kv"><span>Server · 127.0.0.1:7331</span><span class="status-pill ok">paired</span></div>
-                <div class="sc-kv"><span>CORS origin allowlist</span><span class="status-pill ok">enforced</span></div>
-                <div class="sc-kv"><span>Pending approval: git commit</span><span class="status-pill accent">awaiting OK</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 8 -->
-          <div class="sc-row flip reveal">
-            <div class="sc-copy">
-              <div class="sc-index">08 / Multi-Agent Relays</div>
-              <h3>Coordinate specialised AI agents.</h3>
-              <p>Delegate larger goals to a compact baton relay so researchers and reviewers stay strictly read-only while builders implement and testers verify.</p>
-            </div>
-            <div class="sc-stage">
-              <div class="sc-panel">
-                <div class="crew-relay-flow" style="margin-bottom:10px">
-                  <span class="crew-flow-node">Scout</span><span class="crew-flow-arrow">→</span>
-                  <span class="crew-flow-node">Maker</span><span class="crew-flow-arrow">→</span>
-                  <span class="crew-flow-node">Critic</span><span class="crew-flow-arrow">→</span>
-                  <span class="crew-flow-node">Tester</span>
-                </div>
-                <div style="font-size:12px;color:var(--muted)">Fixed 1,200-char baton prevents context bloat across legs.</div>
-              </div>
-            </div>
+          <!-- Outer Ring: 14 Additional Verified Providers -->
+          <div class="orbit-ring r2">
+            <div class="orbit-node" style="--deg:0deg"><div class="orbit-node-inner"><img src="./assets/providers/groq.svg" alt="Groq" loading="lazy" /><span>Groq</span></div></div>
+            <div class="orbit-node" style="--deg:25.7deg"><div class="orbit-node-inner"><img src="./assets/providers/mistral.svg" alt="Mistral" loading="lazy" /><span>Mistral</span></div></div>
+            <div class="orbit-node" style="--deg:51.4deg"><div class="orbit-node-inner"><img src="./assets/providers/qwen.svg" alt="Alibaba Qwen" loading="lazy" /><span>Alibaba Qwen</span></div></div>
+            <div class="orbit-node" style="--deg:77.1deg"><div class="orbit-node-inner"><img src="./assets/providers/kimi.svg" alt="Moonshot Kimi" loading="lazy" /><span>Moonshot Kimi</span></div></div>
+            <div class="orbit-node" style="--deg:102.8deg"><div class="orbit-node-inner"><img src="./assets/providers/grok.svg" alt="xAI Grok" loading="lazy" /><span>xAI Grok</span></div></div>
+            <div class="orbit-node" style="--deg:128.5deg"><div class="orbit-node-inner"><img src="./assets/providers/cohere.svg" alt="Cohere" loading="lazy" /><span>Cohere</span></div></div>
+            <div class="orbit-node" style="--deg:154.2deg"><div class="orbit-node-inner"><img src="./assets/providers/perplexity.svg" alt="Perplexity" loading="lazy" /><span>Perplexity</span></div></div>
+            <div class="orbit-node" style="--deg:180deg"><div class="orbit-node-inner"><img src="./assets/providers/huggingface.svg" alt="Hugging Face" loading="lazy" /><span>Hugging Face</span></div></div>
+            <div class="orbit-node" style="--deg:205.7deg"><div class="orbit-node-inner"><img src="./assets/providers/together.svg" alt="Together AI" loading="lazy" /><span>Together AI</span></div></div>
+            <div class="orbit-node" style="--deg:231.4deg"><div class="orbit-node-inner"><img src="./assets/providers/fireworks.svg" alt="Fireworks" loading="lazy" /><span>Fireworks</span></div></div>
+            <div class="orbit-node" style="--deg:257.1deg"><div class="orbit-node-inner"><img src="./assets/providers/cerebras.svg" alt="Cerebras" loading="lazy" /><span>Cerebras</span></div></div>
+            <div class="orbit-node" style="--deg:282.8deg"><div class="orbit-node-inner"><img src="./assets/providers/bedrock.svg" alt="AWS Bedrock" loading="lazy" /><span>AWS Bedrock</span></div></div>
+            <div class="orbit-node" style="--deg:308.5deg"><div class="orbit-node-inner"><img src="./assets/providers/cloudflare.svg" alt="Cloudflare" loading="lazy" /><span>Cloudflare AI</span></div></div>
+            <div class="orbit-node" style="--deg:334.2deg"><div class="orbit-node-inner"><img src="./assets/providers/nvidia.svg" alt="NVIDIA NIM" loading="lazy" /><span>NVIDIA NIM</span></div></div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <!-- Section 4: Meet the VectorAI Crew -->
-    <section class="section section-has-visual" id="crew">
-      <div class="section-visual crew-visual" aria-hidden="true">
-        <img src="./assets/visuals/crew-nodes.webp" alt="" width="1344" height="756" loading="lazy" decoding="async" />
-      </div>
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="section-kicker">Crew 2.0</div>
-          <h2>Six focused helpers. One shared baton.</h2>
-          <p class="section-desc">Select a workflow playbook or click any teammate to inspect its responsibility and write permissions. Scout, Critic, and Keeper run strictly read-only.</p>
+    <!-- Section 4: FAQ (Exclusive Native Accordion) -->
+    <section class="hm-faq" id="faq">
+      <div class="faq-grid">
+        <div class="faq-side">
+          <h2 data-i18n="faqH">Good to know</h2>
         </div>
-
-        <div class="crew-playbooks reveal" role="group" aria-label="Crew workflow playbooks">
-          <button class="pb-btn" type="button" aria-pressed="true" data-pb="build">Build app</button>
-          <button class="pb-btn" type="button" aria-pressed="false" data-pb="bug">Bug fix</button>
-          <button class="pb-btn" type="button" aria-pressed="false" data-pb="security">Security audit</button>
-          <button class="pb-btn" type="button" aria-pressed="false" data-pb="review">Full review</button>
-          <button class="pb-btn" type="button" aria-pressed="false" data-pb="arch">Architecture</button>
-        </div>
-
-        <div class="crew-layout reveal">
-          <button class="crew-card" type="button" data-crew="scout" data-active="true" data-in-playbook="true">
-            <div class="crew-top">
-              <span class="crew-name"><i class="crew-dot" style="background:#e8772e"></i>Scout</span>
-              <span class="status-pill muted">read-only</span>
-            </div>
-            <p>Researches, explores repository files, and gathers exact facts before edits begin.</p>
-          </button>
-
-          <button class="crew-card" type="button" data-crew="maker" data-active="false" data-in-playbook="true">
-            <div class="crew-top">
-              <span class="crew-name"><i class="crew-dot" style="background:#6485ff"></i>Maker</span>
-              <span class="status-pill accent">write</span>
-            </div>
-            <p>Builds features and executes targeted multi-file changes with checkpoint recovery.</p>
-          </button>
-
-          <button class="crew-card" type="button" data-crew="critic" data-active="false" data-in-playbook="true">
-            <div class="crew-top">
-              <span class="crew-name"><i class="crew-dot" style="background:#956bff"></i>Critic</span>
-              <span class="status-pill muted">read-only</span>
-            </div>
-            <p>Reviews diffs for real bugs, security gaps, and broken callers — can send work back.</p>
-          </button>
-
-          <button class="crew-card" type="button" data-crew="tester" data-active="false" data-in-playbook="true">
-            <div class="crew-top">
-              <span class="crew-name"><i class="crew-dot" style="background:#3dd68c"></i>Tester</span>
-              <span class="status-pill ok">check</span>
-            </div>
-            <p>Runs builds and focused checks to verify reliability without hiding failures.</p>
-          </button>
-
-          <button class="crew-card" type="button" data-crew="writer" data-active="false" data-in-playbook="true">
-            <div class="crew-top">
-              <span class="crew-name"><i class="crew-dot" style="background:#e06a8b"></i>Writer</span>
-              <span class="status-pill accent">write</span>
-            </div>
-            <p>Creates and updates accurate documentation, changelogs, and implementation notes.</p>
-          </button>
-
-          <button class="crew-card" type="button" data-crew="keeper" data-active="false" data-in-playbook="true">
-            <div class="crew-top">
-              <span class="crew-name"><i class="crew-dot" style="background:#3ab7c6"></i>Keeper</span>
-              <span class="status-pill muted">read-only</span>
-            </div>
-            <p>Organises scope, tracks risks, and persists lasting project memory across runs.</p>
-          </button>
-        </div>
-
-        <div class="crew-relay-panel reveal" aria-live="polite">
-          <div class="crew-relay-flow" id="crew-flow"></div>
-          <p class="crew-relay-detail" id="crew-detail"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 5: AI Model Ecosystem -->
-    <section class="section section-has-visual" id="models">
-      <div class="section-visual models-visual" aria-hidden="true">
-        <img src="./assets/visuals/models-core.webp" alt="" width="1344" height="756" loading="lazy" decoding="async" />
-      </div>
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="section-kicker">AI Models</div>
-          <h2>Your AI. Your choice.</h2>
-          <p class="section-desc">Connect accounts you already pay for, bring your own API key, or run private local models. VectorAI tests connectivity, discovers models live, and never silently switches your active selection.</p>
-        </div>
-
-        <div class="provider-tabs reveal" role="group" aria-label="Filter AI providers">
-          <button class="provider-tab" type="button" aria-pressed="true" data-prov-filter="all">All (22)</button>
-          <button class="provider-tab" type="button" aria-pressed="false" data-prov-filter="cloud">Cloud APIs</button>
-          <button class="provider-tab" type="button" aria-pressed="false" data-prov-filter="local">Local &amp; Private</button>
-          <button class="provider-tab" type="button" aria-pressed="false" data-prov-filter="account">Subscriptions / Gateways</button>
-        </div>
-
-        <div class="provider-grid reveal">
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/openai.svg" alt="OpenAI" width="22" height="22" loading="lazy" /><div><b>OpenAI</b><span>API key · GPT / Codex</span></div></div>
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/claude.svg" alt="Anthropic Claude" width="22" height="22" loading="lazy" /><div><b>Anthropic Claude</b><span>API key · Messages API</span></div></div>
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/gemini.svg" alt="Google Gemini" width="22" height="22" loading="lazy" /><div><b>Google Gemini</b><span>AI Studio endpoint</span></div></div>
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/deepseek.svg" alt="DeepSeek" width="22" height="22" loading="lazy" /><div><b>DeepSeek</b><span>OpenAI-compatible API</span></div></div>
-          <div class="provider-card" data-prov-cat="local"><img src="./assets/providers/ollama.svg" alt="Ollama" width="22" height="22" loading="lazy" /><div><b>Ollama</b><span>Local inference</span></div></div>
-          <div class="provider-card" data-prov-cat="account"><img src="./assets/providers/openrouter.svg" alt="OpenRouter" width="22" height="22" loading="lazy" /><div><b>OpenRouter</b><span>OAuth or API key</span></div></div>
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/groq.svg" alt="Groq" width="22" height="22" loading="lazy" /><div><b>Groq</b><span>Low-latency inference</span></div></div>
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/mistral.svg" alt="Mistral" width="22" height="22" loading="lazy" /><div><b>Mistral</b><span>API key</span></div></div>
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/qwen.svg" alt="Qwen" width="22" height="22" loading="lazy" /><div><b>Alibaba Qwen</b><span>Compatible API</span></div></div>
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/kimi.svg" alt="Kimi" width="22" height="22" loading="lazy" /><div><b>Moonshot Kimi</b><span>Kimi &amp; Kimi Code</span></div></div>
-          <div class="provider-card" data-prov-cat="account"><img src="./assets/providers/githubcopilot.svg" alt="GitHub Copilot" width="22" height="22" loading="lazy" /><div><b>GitHub Copilot</b><span>Device OAuth · Auto</span></div></div>
-          <div class="provider-card" data-prov-cat="local"><img src="./assets/providers/lmstudio.svg" alt="LM Studio" width="22" height="22" loading="lazy" /><div><b>LM Studio</b><span>Local server</span></div></div>
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/grok.svg" alt="xAI Grok" width="22" height="22" loading="lazy" /><div><b>xAI Grok</b><span>API key</span></div></div>
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/cohere.svg" alt="Cohere" width="22" height="22" loading="lazy" /><div><b>Cohere</b><span>Compatibility API</span></div></div>
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/perplexity.svg" alt="Perplexity" width="22" height="22" loading="lazy" /><div><b>Perplexity</b><span>Search-grounded API</span></div></div>
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/huggingface.svg" alt="Hugging Face" width="22" height="22" loading="lazy" /><div><b>Hugging Face</b><span>Inference Router</span></div></div>
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/together.svg" alt="Together AI" width="22" height="22" loading="lazy" /><div><b>Together AI</b><span>API key</span></div></div>
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/fireworks.svg" alt="Fireworks" width="22" height="22" loading="lazy" /><div><b>Fireworks</b><span>API key</span></div></div>
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/cerebras.svg" alt="Cerebras" width="22" height="22" loading="lazy" /><div><b>Cerebras</b><span>Fast inference</span></div></div>
-          <div class="provider-card" data-prov-cat="account"><img src="./assets/providers/bedrock.svg" alt="AWS Bedrock" width="22" height="22" loading="lazy" /><div><b>AWS Bedrock</b><span>Cloud gateway</span></div></div>
-          <div class="provider-card" data-prov-cat="account"><img src="./assets/providers/cloudflare.svg" alt="Cloudflare" width="22" height="22" loading="lazy" /><div><b>Cloudflare</b><span>Workers AI / Gateway</span></div></div>
-          <div class="provider-card" data-prov-cat="cloud"><img src="./assets/providers/nvidia.svg" alt="NVIDIA NIM" width="22" height="22" loading="lazy" /><div><b>NVIDIA NIM</b><span>OpenAI-compatible</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 6: Privacy and Local Control -->
-    <section class="section" id="privacy">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="section-kicker">Privacy</div>
-          <h2>Your computer. Your control.</h2>
-          <p class="section-desc">Clear separation between what stays strictly on your machine and what is sent only when you choose an external AI provider.</p>
-        </div>
-
-        <div class="privacy-grid reveal">
-          <div class="priv-col local">
-            <span class="status-pill ok">On your computer</span>
-            <h3>Local processing &amp; storage</h3>
-            <p>Project files, checkpoints, and preferences live locally with OS-level protections.</p>
-            <ul class="priv-list">
-              <li>Workspace files, git history &amp; SQLite memory stay on disk</li>
-              <li>API keys stored locally with restricted file ACLs (Windows) / mode 0600 (Unix)</li>
-              <li>Local inference via Ollama or LM Studio keeps prompts offline</li>
-              <li>Permission prompts guard edits, commands, and deletions</li>
-            </ul>
-          </div>
-
-          <div class="priv-bridge" aria-hidden="true">
-            <div class="priv-line"></div>
-            <div class="priv-vault-wrap">
-              <img src="./assets/visuals/privacy-vault.webp" alt="" width="76" height="76" loading="lazy" decoding="async" />
-            </div>
-            <span>only if you<br />connect cloud</span>
-            <div class="priv-line"></div>
-          </div>
-
-          <div class="priv-col">
-            <span class="status-pill accent">Optional external providers</span>
-            <h3>User-controlled cloud AI</h3>
-            <p>When you pick a cloud model, VectorAI sends only the request and relevant context straight to that provider.</p>
-            <ul class="priv-list">
-              <li>Direct connection using your own API key or OAuth session</li>
-              <li>No hidden VectorAI proxy collecting your source code</li>
-              <li>External providers apply their own data retention &amp; billing policies</li>
-              <li><code>secret_scan</code> and <code>env_check</code> keep values out of prompts</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 7: How VectorAI Works -->
-    <section class="section" id="how">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="section-kicker">Workflow</div>
-          <h2>How VectorAI works.</h2>
-          <p class="section-desc">From natural-language intent to verified changes you can inspect and undo.</p>
-        </div>
-
-        <div class="steps-grid reveal">
-          <div class="step-list" role="tablist" aria-label="How VectorAI works steps">
-            <button class="step-item" type="button" role="tab" aria-selected="true" data-how-step="01">
-              <span class="step-num">01</span>
-              <h3>Tell VectorAI what you need.</h3>
-              <p>Open a folder in Build or Code mode and describe the outcome in plain language — or drop screenshots and <code>@</code> file references.</p>
-            </button>
-            <button class="step-item" type="button" role="tab" aria-selected="false" data-how-step="02">
-              <span class="step-num">02</span>
-              <h3>VectorAI plans and executes the task.</h3>
-              <p>Indexes the repository, reads relevant code, edits files with checkpoints, runs commands and checks, and routes to Crew when asked.</p>
-            </button>
-            <button class="step-item" type="button" role="tab" aria-selected="false" data-how-step="03">
-              <span class="step-num">03</span>
-              <h3>Review the results.</h3>
-              <p>Inspect unified diffs, secret scan warnings, live browser preview, and console status before you commit or ship.</p>
-            </button>
-          </div>
-
-          <div class="step-stage">
-            <div class="mono" id="how-stage-title" style="font-size:12px;color:var(--muted);margin-bottom:12px">01 · Describe the outcome</div>
-            <div id="how-stage-body">
-              <pre class="wb-code"><span style="color:var(--accent)">$ prompt</span>
-"Add SQLite schema inspection and a read-only dry-run
- migration checker before applying changes."
-
-<span style="color:var(--muted)">Mode: Code  ·  Detected stack: Rust + SQLite</span></pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 8: Platform Availability -->
-    <section class="section" id="platforms">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="section-kicker">Downloads</div>
-          <h2>Native on every desktop.</h2>
-          <p class="section-desc">Published directly from GitHub Releases with SHA-256 checksums and embedded VectorAI application icons.</p>
-        </div>
-
-        <div class="platform-grid reveal">
-          <div class="plat-card" data-release-asset="VectoraiSetup.exe">
-            <div>
-              <div class="plat-card-head">
-                <div class="plat-ico" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.2L21 2.8V11.5H11.5V4.2ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.2L11.5 19.8V12.5Z"/></svg>
-                </div>
-                <span class="status-pill ok">stable</span>
-              </div>
-              <h3>Windows</h3>
-              <div class="plat-arch">x86_64 · Installer &amp; Portable</div>
-              <p>Run <code>VectoraiSetup.exe</code> to install desktop app and Start Menu/Desktop shortcuts with automatic icon refresh.</p>
-            </div>
-            <div class="plat-foot">
-              <a class="btn btn-primary" href="./download/">Download for Windows</a>
-              <span class="plat-meta" data-release-meta>VectoraiSetup.exe · GitHub Releases</span>
-            </div>
-          </div>
-
-          <div class="plat-card" data-release-asset="VectorAI-macos-arm64.dmg">
-            <div>
-              <div class="plat-card-head">
-                <div class="plat-ico" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.36 12.76c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.26-.13-2.48.75-3.12.75-.65 0-1.63-.73-2.69-.71-1.38.02-2.66.81-3.37 2.04-1.45 2.5-.37 6.2 1.03 8.23.69.99 1.5 2.1 2.57 2.06 1.04-.04 1.43-.67 2.68-.67 1.25 0 1.6.67 2.69.65 1.11-.02 1.81-1 2.49-2 .79-1.15 1.11-2.27 1.13-2.33-.02-.01-2.17-.83-2.19-3.31zM14.31 6.72c.57-.69.95-1.65.85-2.61-.82.03-1.82.55-2.4 1.23-.52.6-.98 1.58-.86 2.52.92.07 1.84-.46 2.41-1.14z"/></svg>
-                </div>
-                <span class="status-pill ok">stable</span>
-              </div>
-              <h3>macOS</h3>
-              <div class="plat-arch">Apple silicon · DMG &amp; CLI</div>
-              <p>Open <code>VectorAI-macos-arm64.dmg</code> and drag Vectorai into Applications. Includes signed bundle and standalone CLI tarballs.</p>
-            </div>
-            <div class="plat-foot">
-              <a class="btn btn-primary" href="./download/">Download for macOS</a>
-              <span class="plat-meta" data-release-meta>VectorAI-macos-arm64.dmg · GitHub Releases</span>
-            </div>
-          </div>
-
-          <div class="plat-card" data-release-asset="VectorAI-x86_64.AppImage">
-            <div>
-              <div class="plat-card-head">
-                <div class="plat-ico" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 10h.01M15 10h.01M9 15c1.5 1 4.5 1 6 0"/></svg>
-                </div>
-                <span class="status-pill ok">stable</span>
-              </div>
-              <h3>Linux</h3>
-              <div class="plat-arch">x86-64 · AppImage &amp; CLI</div>
-              <p>Make <code>VectorAI-x86_64.AppImage</code> executable with <code>chmod +x</code> and launch directly on Wayland or X11.</p>
-            </div>
-            <div class="plat-foot">
-              <a class="btn btn-primary" href="./download/">Download for Linux</a>
-              <span class="plat-meta" data-release-meta>VectorAI-x86_64.AppImage · GitHub Releases</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 9: FAQ -->
-    <section class="section" id="faq">
-      <div class="wrap faq-wrap reveal">
-        <div class="section-head">
-          <div class="section-kicker">FAQ</div>
-          <h2>Good to know.</h2>
-          <p class="section-desc">Clear, honest answers about how VectorAI runs on your machine.</p>
-        </div>
-
         <div class="faq-list">
-          <details class="faq-item" open>
+          <details name="faq" open>
             <summary><span>What is VectorAI?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>VectorAI is an independent, open-source AI desktop agent for Windows, macOS, and Linux built with a native Zig 0.17.1 core engine and Rust + GPUI 0.3 interface.</p>
+            <p>An open-source AI desktop helper powered by a native Zig engine and Rust/GPUI interface. Ask in plain words and it works directly in your projects, apps, and files.</p>
           </details>
-          <details class="faq-item">
-            <summary><span>How does it work?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Open a project folder, choose Build or Code mode, and ask in plain language. VectorAI communicates with the Zig core over ACP JSON-RPC 2.0 to read files, run tools, save checkpoints, execute checks, and show diffs.</p>
+          <details name="faq">
+            <summary><span>Do I need to know how to code?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>No. Switch to Build mode and ask the way you would ask a friend. If you do code, switch to Code mode on the exact same project with full diffs, terminals, and tests.</p>
           </details>
-          <details class="faq-item">
-            <summary><span>Which operating systems are supported?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Windows (x86_64 installer and portable executable), macOS (Apple silicon DMG), and Linux (x86-64 AppImage), plus standalone CLI archives for Windows, macOS (arm64/x86_64), and Linux (x86_64/aarch64).</p>
+          <details name="faq">
+            <summary><span>Is my work private?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Your files, checkpoints, SQLite memory, and API keys stay locally on your computer. If you connect an online AI provider, it receives only your request and the context needed for that turn.</p>
           </details>
-          <details class="faq-item">
-            <summary><span>Which AI models can be connected?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>OpenAI, Anthropic Claude, Google Gemini, DeepSeek, OpenRouter, Groq, Mistral, Qwen, Kimi, GitHub Copilot, Grok, Cohere, Perplexity, Hugging Face, Together, Fireworks, Cerebras, AWS Bedrock, Cloudflare, NVIDIA NIM, plus local CLI bridges (<code>claude</code>, <code>agy</code>, <code>opencode</code>).</p>
+          <details name="faq">
+            <summary><span>What does it cost to run?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>VectorAI itself is free and open source under AGPL-3.0-or-later. Local models via Ollama or LM Studio have no usage fee; cloud models bill directly through your own provider account.</p>
           </details>
-          <details class="faq-item">
-            <summary><span>Does it support local AI?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Yes. VectorAI detects and connects local inference servers such as Ollama, LM Studio, llama.cpp, vLLM, and Jan with zero usage fee.</p>
-          </details>
-          <details class="faq-item">
-            <summary><span>Is internet connectivity required?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>No for local models, file browsing, review diffs, SQLite inspection, and workspace tools. Internet access is only needed when calling cloud AI providers, downloading updates, or fetching packages.</p>
-          </details>
-          <details class="faq-item">
-            <summary><span>How does privacy work?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Your workspace files, SQLite memory, and API keys stay on your device (protected with Windows ACLs or Unix 0600 permissions). When you use an external AI provider, your request and required file context go directly to that provider under its terms.</p>
-          </details>
-          <details class="faq-item">
-            <summary><span>How do scheduled tasks work?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Tides lets you schedule recurring tasks (interval or daily time) using the local engine runner, with built-in rate-limit backoff and optional notifications when runs finish.</p>
-          </details>
-          <details class="faq-item">
-            <summary><span>Can VectorAI work with programming projects?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Yes — it detects React, Next.js, Vue, Svelte, Angular, Node/Express/Fastify/Hono, Python/FastAPI/Django, Rust, Zig, Go, SQLite/PostgreSQL/MySQL/Redis, runs tests, manages Git branches/worktrees, and inspects localhost previews.</p>
-          </details>
-          <details class="faq-item">
-            <summary><span>How can developers contribute?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Explore the source code, open issues, or submit pull requests on GitHub at <code>BKiran27/Vectorai</code> under the AGPL-3.0-or-later license.</p>
+          <details name="faq">
+            <summary><span>Which platforms are supported?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Windows (x86_64 installer &amp; portable), macOS (Apple silicon DMG), and Linux (x86-64 AppImage), plus standalone CLI archives published on GitHub Releases.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Section 10: Final Call to Action -->
-    <section class="cta-band">
-      <div class="cta-visual" aria-hidden="true">
-        <img src="./assets/visuals/cta-horizon.webp" alt="" width="1344" height="756" loading="lazy" decoding="async" />
-      </div>
-      <div class="wrap reveal">
-        <h2>Make your computer work smarter.</h2>
-        <p>Meet your new AI-powered workspace on Windows, macOS, and Linux.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="./download/">Download VectorAI</a>
-          <a class="btn btn-secondary btn-lg" href="./docs/">Read the Documentation</a>
+    <!-- Section 5: Floating Sky Track & Final CTA -->
+    <div class="scn-track fl-track">
+      <section class="scn fl">
+        <div class="fl-cloud c1" aria-hidden="true"></div>
+        <div class="fl-cloud c2" aria-hidden="true"></div>
+        <div class="fl-cloud c3" aria-hidden="true"></div>
+        <div class="fl-cloud c4" aria-hidden="true"></div>
+        <div class="fl-cloud c5" aria-hidden="true"></div>
+        <div class="fl-cloud c6" aria-hidden="true"></div>
+
+        <div class="fl-bot" aria-hidden="true">
+          <img src="./assets/crew/fly-bot.webp" alt="" width="679" height="520" loading="lazy" />
         </div>
-        <div class="hero-meta" style="margin-top:20px">
-          <span>Windows x86_64</span>
-          <span class="hero-meta-dot" aria-hidden="true"></span>
-          <span>macOS Apple silicon</span>
-          <span class="hero-meta-dot" aria-hidden="true"></span>
-          <span>Linux x86-64</span>
+
+        <div class="fl-words" aria-hidden="true">
+          <p data-is="on">Say it</p>
+          <p data-is="off">Leave it</p>
+          <p data-is="off" data-long="true">Live a little</p>
+          <p data-is="off">It is done</p>
         </div>
-      </div>
-    </section>
+
+        <div class="fl-hill" aria-hidden="true"></div>
+        <div class="fl-fade" aria-hidden="true"></div>
+
+        <div class="fl-end" data-is="off">
+          <h2 data-i18n="endH">Enjoy the view.</h2>
+          <a class="btn-v" href="./download/" data-release-cta data-i18n="cta">Download VectorAI</a>
+        </div>
+
+        <div class="fl-white" aria-hidden="true"></div>
+      </section>
+    </div>
   </main>
 
-  <!-- Section 11: Premium Footer -->
+  <!-- Section 6: Dark Footer (.footer) -->
   <footer class="footer">
-    <div class="wrap">
+    <div class="marquee">
+      <div class="marquee-track">
+        <a href="./download/"><span data-i18n="marquee">Download VectorAI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a href="./download/" tabindex="-1" aria-hidden="true"><span>Download VectorAI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a href="./download/" tabindex="-1" aria-hidden="true"><span>Download VectorAI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a href="./download/" tabindex="-1" aria-hidden="true"><span>Download VectorAI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a href="./download/" tabindex="-1" aria-hidden="true"><span>Download VectorAI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a href="./download/" tabindex="-1" aria-hidden="true"><span>Download VectorAI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+
+    <div class="foot-wrap">
       <div class="foot-grid">
-        <div class="foot-brand">
-          <a class="brand" href="./">
-            <span class="brand-mark"><img src="./assets/logo.svg" alt="" width="26" height="26" /></span>
-            <span>VectorAI</span>
-          </a>
-          <p>Independent open-source AI desktop agent for building, debugging, and automating software on your own machine.</p>
-        </div>
-
-        <div class="foot-col">
-          <h3>Product</h3>
-          <a href="#showcase">Features</a>
+        <div>
+          <h3>VectorAI</h3>
+          <a href="./">Home</a>
           <a href="./download/">Download</a>
-          <a href="#models">AI Models</a>
-          <a href="#crew">Crew</a>
+          <a href="./docs/">Wiki</a>
+          <a href="./about/">About</a>
+          <a href="./sponsors/">Sponsors</a>
+          <a href="mailto:basavakiran27@gmail.com">basavakiran27@gmail.com</a>
         </div>
-
-        <div class="foot-col">
-          <h3>Resources</h3>
-          <a href="./docs/">Documentation</a>
-          <a href="./docs/#overview">Wiki</a>
-          <a href="./docs/#workspace">Getting Started</a>
-          <a href="#faq">FAQ</a>
+        <div>
+          <h3>Explore</h3>
+          <a href="./#models">Models</a>
+          <a href="./docs/#crew">Crew</a>
+          <a href="./docs/#glide">Glide</a>
         </div>
-
-        <div class="foot-col">
+        <div>
           <h3>Developers</h3>
+          <a href="./docs/#cli">Command line</a>
           <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="./docs/">Documentation</a>
-          <a href="./docs/#cli">Command Line</a>
           <a href="https://github.com/BKiran27/Vectorai/issues" target="_blank" rel="noopener noreferrer">Issues</a>
         </div>
-
-        <div class="foot-col">
-          <h3>Company</h3>
-          <a href="./about/">About</a>
-          <a href="mailto:basavakiran27@gmail.com">Contact</a>
-          <a href="./sponsors/">Sponsors</a>
-        </div>
-
-        <div class="foot-col">
+        <div>
           <h3>Legal</h3>
-          <a href="./licenses/">Licenses</a>
-          <a href="#privacy">Privacy</a>
-          <a href="https://github.com/BKiran27/Vectorai/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Open Source</a>
+          <a href="./licenses/">Licenses &amp; Notices</a>
+          <p>© 2026 Basavakiran (BKiran27)</p>
+          <span class="foot-sub">Open Source · AGPL-3.0-or-later</span>
         </div>
       </div>
 
-      <div class="foot-bottom">
-        <span>© 2026 Basavakiran (BKiran27) · VectorAI</span>
-        <span class="mono">AGPL-3.0-or-later</span>
+      <!-- Playful VectorAI Cast Above Wordmark -->
+      <div class="foot-party" aria-hidden="true">
+        <img src="./assets/crew/scout.webp" alt="" width="172" height="242" loading="lazy" />
+        <img src="./assets/crew/maker.webp" alt="" width="199" height="278" loading="lazy" />
+        <img src="./assets/crew/critic.webp" alt="" width="171" height="241" loading="lazy" />
+        <img class="boss" src="./assets/crew/hero-bot.webp" alt="" width="601" height="520" loading="lazy" />
+        <img src="./assets/crew/tester.webp" alt="" width="210" height="288" loading="lazy" />
+        <img src="./assets/crew/writer.webp" alt="" width="189" height="281" loading="lazy" />
+        <img src="./assets/crew/keeper.webp" alt="" width="171" height="242" loading="lazy" />
+      </div>
+
+      <!-- Giant Full-Width Hover-Reactive Wordmark -->
+      <div class="foot-mark" aria-label="VectorAI">
+        <span>V</span><span>E</span><span>C</span><span>T</span><span>O</span><span>R</span><span>A</span><span>I</span>
       </div>
     </div>
   </footer>
 
-  <script src="./scripts/nav.js"></script>
-  <script src="./scripts/app.js"></script>
+  <script src="./scripts/nav.js?v=12"></script>
+  <script src="./scripts/motion.js?v=12"></script>
 </body>
 </html>
