@@ -1,85 +1,98 @@
 <div align="center">
 
-<img src="site/assets/logo.svg" alt="Vectorai logo" width="88" height="88" />
+<a href="https://vectorai-app.pages.dev/">
+  <img src="docs/images/vectorai-banner.png" alt="VectorAI — lives on your computer and does the work you would rather not" width="100%" />
+</a>
 
-# Vectorai
+<br />
 
-### Vectorai lives on your computer and does the work you would rather not.
+<h3>
+  <a href="https://vectorai-app.pages.dev/">Website</a>
+  &nbsp;·&nbsp;
+  <a href="https://vectorai-app.pages.dev/download/">Download</a>
+  &nbsp;·&nbsp;
+  <a href="https://vectorai-app.pages.dev/docs/">Wiki</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/BKiran27/Vectorai/releases/latest">Releases</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/BKiran27/Vectorai/issues">Issues</a>
+</h3>
 
-Open a folder, say what you want, and watch Vectorai read, edit, test, preview localhost, and show you every diff before you commit.
+<p>
+  <a href="https://github.com/BKiran27/Vectorai/releases/latest"><img src="https://img.shields.io/badge/Release-v0.1.56-b5e36b?style=for-the-badge&labelColor=0a0a0a" alt="Release v0.1.56" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0--or--later-0a0a0a?style=for-the-badge&labelColor=18181b" alt="License AGPL-3.0-or-later" /></a>
+  <img src="https://img.shields.io/badge/Core-Zig%200.17.1-f7a823?style=for-the-badge&labelColor=0a0a0a" alt="Core Zig 0.17.1" />
+  <img src="https://img.shields.io/badge/Desktop-Rust%20%2B%20GPUI%200.3-1e3fd8?style=for-the-badge&labelColor=0a0a0a" alt="Desktop Rust + GPUI 0.3" />
+  <img src="https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Linux-0a0a0a?style=for-the-badge&labelColor=18181b" alt="Windows | macOS | Linux" />
+</p>
 
-[Website](https://vectorai-app.pages.dev/) · [Download](https://vectorai-app.pages.dev/download/) · [Wiki](https://vectorai-app.pages.dev/docs/) · [Releases](https://github.com/BKiran27/Vectorai/releases) · [Issues](https://github.com/BKiran27/Vectorai/issues)
-
-![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-0a0a0a?style=flat-square)
-![Core: Zig 0.17.1](https://img.shields.io/badge/Core-Zig%200.17.1-b5e36b?style=flat-square&labelColor=0a0a0a)
-![Desktop: Rust + GPUI](https://img.shields.io/badge/Desktop-Rust%20%2B%20GPUI-0a0a0a?style=flat-square)
-![Platforms: Windows | macOS | Linux](https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Linux-2563eb?style=flat-square)
+<p>
+  An independent, local-first AI desktop development environment.<br />
+  Open a folder, describe the outcome, watch VectorAI edit real files, preview localhost, run checks, and show every diff before you commit.
+</p>
 
 </div>
 
 ---
+
+## One Desktop Agent. Eight Workflows.
 
 <div align="center">
-  <img src="docs/images/vectorai-home-preview.png" alt="Vectorai official website" width="860" />
-  <br />
-  <sub><a href="https://vectorai-app.pages.dev/">vectorai-app.pages.dev</a> — Desktop and CLI in one open-source workspace</sub>
+  <img src="docs/images/vectorai-features.png" alt="VectorAI eight core workflows with Crew helpers" width="100%" />
 </div>
 
----
+VectorAI unifies **Build Mode** (prompt-to-app planning, UI, live preview & checks) and **Code Mode** (multi-file edits, terminal, tests & git review) on the exact same project context via `/build`, `/code`, and `/route`.
 
-## What Vectorai Does
-
-Vectorai is an independent, local-first AI desktop development environment powered by a **Zig 0.17.1** core engine and a **Rust + GPUI 0.3** native interface.
-
-| Capability | What it does |
+| Workflow | Inside the Desktop Workspace |
 | --- | --- |
-| **Build a website** | Describe it in plain language. Vectorai edits your project files and opens a live localhost preview beside your chat. |
-| **Tidy the mess** | Search repositories fast, refactor across files, review every line, and undo any turn in one click. |
-| **Fix the bug** | Paste an error or test failure. Vectorai traces the root cause, patches it, and runs your test suite. |
-| **Write the report** | Work with Markdown, CSV, XLSX, SQLite, JSONL, Whiteboards, SVG design tools, and Folios inside the Side Panel. |
-| **Just talk** | Speak instead of typing with **Glide** voice dictation, live spoken replies, and screen-aware help. |
-| **Every morning at seven** | Schedule recurring background tasks with **Tides**. |
-| **Text it from anywhere** | Check progress and send task approvals from your phone browser via the optional **Remote Server**. |
-| **Bring the whole crew** | Coordinate six specialized helpers (**Crew**) that pass a compact baton from plan to verified code. |
+| **Build a website** | Edit real HTML/CSS/JS/framework files and inspect `localhost` beside your chat across desktop and mobile viewports (`preview_audit`, `visual_edit`). |
+| **Tidy the mess** | Scan repository layout (`repo_index`), refactor across modules, review every line, and restore any turn with pre-turn checkpoints. |
+| **Fix the bug** | Trace project stack frames (`error_trace`), check callers (`who_uses`), patch minimally, and run narrow verification suites (`find_tests`). |
+| **Write the report** | Inspect Markdown, CSV, XLSX, PDF, JSONL, whiteboards, Folios, and local SQLite schemas with rolled-back dry-run validation (`db_studio`). |
+| **Just talk** | Speak hands-free with **Glide** voice dictation directly inside the composer. |
+| **Every morning at seven** | Schedule recurring background tasks with **Tides**, protected by built-in rate-limit backoff. |
+| **Text it from anywhere** | Pair your phone browser via the optional **Remote Server** (`127.0.0.1:7331` / `vectorai://pair`) with CORS allowlist enforcement to review and approve waiting runs. |
+| **Bring the whole crew** | Delegate larger tasks through **Crew 2.0**, passing a fixed 1,200-char baton from plan to verified code. |
 
 ---
 
 ## Bring the Whole Crew
 
-Vectorai's multi-agent **Crew** splits complex engineering work across six focused roles (plus custom teammates you define):
+<div align="center">
+  <img src="docs/images/vectorai-crew.png" alt="VectorAI Crew 2.0 six specialized teammates" width="100%" />
+</div>
 
-| Teammate | Role |
-| --- | --- |
-| **Scout** | Maps the repository, requirements, and existing architecture before changes begin. |
-| **Maker** | Implements features and edits files with automatic pre-turn checkpoints. |
-| **Critic** | Reviews architecture, security boundaries, and diffs as a read-only reviewer. |
-| **Tester** | Runs builds and tests to verify behavior and catch regressions. |
-| **Writer** | Creates clear documentation, changelogs, and implementation notes. |
-| **Keeper** | Coordinates baton handoffs, tracks progress, and persists project memory. |
+Crew coordinates six specialized teammates (plus custom teammates you define) across built-in playbooks: **Build app**, **Bug fix**, **Security audit**, **Full review**, and **Architecture**. Read-only reviewers (**Scout**, **Critic**, **Keeper**) cannot mutate your files.
 
 ---
 
 ## Use the AI You Like
 
-Bring an account you already have, or run a model completely offline on your own machine. API keys and project history stay local on your device.
+<div align="center">
+  <img src="docs/images/vectorai-models.png" alt="VectorAI 22 supported AI providers orbiting the VectorAI bot" width="100%" />
+</div>
 
-- **Cloud Providers**: OpenAI, Anthropic Claude, Google Gemini, DeepSeek, OpenRouter, Groq, Mistral, Qwen, Kimi, xAI Grok, Cohere, Perplexity, Hugging Face, Together AI, Fireworks, Cerebras, AWS Bedrock, Cloudflare, NVIDIA NIM.
-- **Developer Accounts**: GitHub Copilot.
-- **Local & Offline**: **Ollama**, **LM Studio**, and **Apple Foundation Models** (on macOS).
+VectorAI connects directly to your existing accounts or private local servers — API keys stay on your device (Windows ACLs / Unix `0600` file permissions) with zero hidden proxy:
+
+| Category | Supported Providers (22) |
+| --- | --- |
+| **Cloud APIs** | OpenAI · Anthropic Claude · Google Gemini · DeepSeek · Groq · Mistral · Alibaba Qwen · Moonshot Kimi · xAI Grok · Cohere · Perplexity · Hugging Face · Together AI · Fireworks · Cerebras · NVIDIA NIM |
+| **Gateways & Accounts** | GitHub Copilot (Device OAuth) · OpenRouter (OAuth / API key) · AWS Bedrock · Cloudflare Workers AI |
+| **Local & Offline** | **Ollama** · **LM Studio** (plus Apple Foundation Models on macOS) |
 
 ---
 
 ## Architecture
 
-Vectorai separates its agent engine from its GPU-accelerated desktop UI over **ACP JSON-RPC 2.0**, so long-running builds or engine faults never freeze the window:
+VectorAI decouples its **Zig 0.17.1** agent core from its GPU-accelerated **Rust + GPUI 0.3** desktop UI over **ACP JSON-RPC 2.0**, keeping long-running builds, MCP servers, and tool calls responsive:
 
 ```mermaid
 flowchart LR
-    UI["Rust + GPUI 0.3 Desktop App (app/)"]
-    FFI["Static FFI & ACP JSON-RPC 2.0 (engine_ffi.rs / src/acp/)"]
+    UI["Rust + GPUI 0.3 Desktop (app/)"]
+    FFI["Static FFI & ACP JSON-RPC 2.0 (engine_ffi.rs · src/acp/)"]
     CORE["Zig 0.17.1 Core Engine (src/)"]
-    LOCAL["Local Workspace: Files, Git, Shell, SQLite Memory, Checkpoints, MCP"]
-    MODELS["AI Providers: Cloud APIs, GitHub Copilot, Ollama, LM Studio"]
+    LOCAL["Local Workspace: Files · Git · Shell · SQLite Memory · Checkpoints · MCP"]
+    MODELS["22 AI Providers: Cloud APIs · Gateways · Ollama · LM Studio"]
 
     UI <--> FFI
     FFI <--> CORE
@@ -89,34 +102,15 @@ flowchart LR
 
 ---
 
-## Get Vectorai
+## Download & Install (`v0.1.56`)
 
-<div align="center">
-  <img src="docs/images/vectorai-download-preview.png" alt="Vectorai download page" width="860" />
-  <br />
-  <sub>Download verified installers at <a href="https://vectorai-app.pages.dev/download/">vectorai-app.pages.dev/download/</a></sub>
-</div>
+Grab verified installers, portable binaries, and standalone CLI archives at **[vectorai-app.pages.dev/download/](https://vectorai-app.pages.dev/download/)** or **[GitHub Releases](https://github.com/BKiran27/Vectorai/releases/latest)** (every release includes `SHA256SUMS.txt`).
 
-### Windows (`x86_64`)
-1. Download **`VectoraiSetup.exe`** (installer) or **`Vectorai.exe`** (portable) from [vectorai-app.pages.dev/download/](https://vectorai-app.pages.dev/download/) or [GitHub Releases](https://github.com/BKiran27/Vectorai/releases/latest).
-2. Run `VectoraiSetup.exe` and follow the setup prompts.
-3. Open **Settings → Providers** to connect your AI account or local model.
-
-### macOS (`arm64` / `x86_64`)
-1. Download **`VectorAI-macos-arm64.dmg`** (or macOS CLI archives) from [GitHub Releases](https://github.com/BKiran27/Vectorai/releases/latest).
-2. Open the disk image and drag **Vectorai** into **Applications**.
-3. If Gatekeeper prompts on first launch of an unsigned build, run:
-   ```bash
-   xattr -cr "/Applications/Vectorai.app"
-   ```
-
-### Linux (`x86_64` / `aarch64`)
-1. Download **`VectorAI-x86_64.AppImage`** (or `.tar.gz` CLI archives) from [GitHub Releases](https://github.com/BKiran27/Vectorai/releases/latest).
-2. Make it executable and launch:
-   ```bash
-   chmod +x VectorAI-x86_64.AppImage
-   ./VectorAI-x86_64.AppImage
-   ```
+| Platform | Artifact | Quick Install |
+| --- | --- | --- |
+| **Windows** (`x86_64`) | `VectoraiSetup.exe` · `vectorai-windows-x86_64.zip` | Run `VectoraiSetup.exe` and follow setup prompts. Open **Settings → Providers** to connect a model. |
+| **macOS** (`arm64`) | `VectorAI-macos-arm64.dmg` · `vectorai-macos-aarch64.tar.gz` | Drag **Vectorai** to **Applications**. For ad-hoc signed builds, run `xattr -cr "/Applications/Vectorai.app"` once if Gatekeeper prompts. |
+| **Linux** (`x86_64` / `aarch64`) | `VectorAI-x86_64.AppImage` · `vectorai-linux-*.tar.gz` | `chmod +x VectorAI-x86_64.AppImage && ./VectorAI-x86_64.AppImage` |
 
 ---
 
@@ -125,21 +119,18 @@ flowchart LR
 ### Prerequisites
 - **Zig `0.17.1`**
 - **Rust (stable)** (`x86_64-pc-windows-msvc` on Windows)
-- **Bun** (for `scripts/build.ts`)
+- **Bun** (build orchestration via `scripts/build.ts`)
 - **Windows desktop builds**: Visual Studio 2022 Build Tools (C++ workload + Windows 11 SDK with `fxc.exe`) and Inno Setup 6
-
-### Commands
 
 ```bash
 git clone https://github.com/BKiran27/Vectorai.git
 cd Vectorai
 
-# Build Zig core CLI & run tests
+# Core Zig engine & static desktop library
 zig build
 zig build app-lib -Doptimize=ReleaseFast
-zig build test-vouy -Dtarget=x86_64-windows-gnu
 
-# Build full desktop app + installer
+# Full native desktop application & installer
 bun run build:windows
 bun run build:linux
 bun run build:mac
@@ -151,33 +142,52 @@ bun run build:mac
 
 ```text
 Vectorai/
-├── src/                  # Zig 0.17.1 core engine (ACP, tools, MCP, auth, hooks, protocol)
-├── app/                  # Rust + GPUI 0.3 native desktop application
-├── assets/branding/      # Official Vectorai icons (.ico, .icns, Linux PNGs, .desktop)
-├── scripts/              # Cross-platform build, branding validation, and release scripts
-├── site/                 # Official Vectorai website (Cloudflare Pages + GitHub Pages)
-├── docs/                 # Architecture specs and documentation
-├── AUDIT/                # Design, branding, independence, and functional QA reports
-└── LICENSES/             # AGPL-3.0-or-later full license text
+├── src/                  # Zig 0.17.1 core engine (ACP, tools, MCP, gateway, hooks, protocol)
+├── app/                  # Rust + GPUI 0.3 native desktop application & installers
+├── assets/branding/      # Official VectorAI icons (.ico, .icns, Linux PNGs, .desktop)
+├── site/                 # Official website & download center (Cloudflare Pages)
+├── docs/                 # Architecture specs, feature decisions & README graphics (docs/images/)
+├── scripts/              # Cross-platform build, branding check & release automation
+├── AUDIT/                # Engineering, branding, website & functional QA reports
+└── LICENSES/             # Full AGPL-3.0-or-later license text
 ```
 
 ---
 
 ## Good to Know
 
-- **What is Vectorai?**  
-  A native AI desktop coding agent on your computer. You ask in plain words and it works across your repository, terminal, and side-panel tools.
-- **Is my work private?**  
-  Your files, SQLite memory, and turn checkpoints stay on your machine. Only what a prompt needs goes to the provider you choose — or zero external network calls with Ollama or LM Studio.
-- **Can I undo changes?**  
-  Yes. Vectorai snapshots modified files before every turn so you can inspect unified diffs in **Review** and undo any turn in one click.
-- **How do I contribute or report a bug?**  
-  Read [CONTRIBUTING.md](CONTRIBUTING.md) and open an issue on [GitHub Issues](https://github.com/BKiran27/Vectorai/issues).
+<details>
+<summary><strong>Do I need to know how to code?</strong></summary>
+<p>No. Open a folder in <strong>Build Mode</strong> and ask in plain language. When you want granular code control, switch to <strong>Code Mode</strong> on the same project with diffs, terminals, and test runners.</p>
+</details>
+
+<details>
+<summary><strong>Is my code and API key data private?</strong></summary>
+<p>Yes. Files, checkpoints, SQLite memory, and API keys stay locally on your device (protected with Windows ACLs or Unix <code>0600</code> permissions). Cloud providers receive only the context required for the active turn; local inference via Ollama or LM Studio stays completely offline.</p>
+</details>
+
+<details>
+<summary><strong>Can I undo changes safely?</strong></summary>
+<p>Yes. VectorAI captures pre-turn checkpoints before editing files so you can inspect unified diffs and roll back cleanly with or without Git.</p>
+</details>
+
+<details>
+<summary><strong>Where can I track progress, report bugs, or contribute?</strong></summary>
+<p>Check <a href="ROADMAP.md">ROADMAP.md</a>, <a href="CHANGELOG.md">CHANGELOG.md</a>, <a href="CONTRIBUTING.md">CONTRIBUTING.md</a>, and <a href="SECURITY.md">SECURITY.md</a>, or open an issue on <a href="https://github.com/BKiran27/Vectorai/issues">GitHub Issues</a>.</p>
+</details>
 
 ---
 
+<div align="center">
+  <a href="https://vectorai-app.pages.dev/download/">
+    <img src="docs/images/vectorai-cta.png" alt="Enjoy the view — Download VectorAI v0.1.56" width="100%" />
+  </a>
+</div>
+
+<br />
+
 ## License & Attribution
 
-Vectorai is open-source software distributed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)**. See [LICENSE](LICENSE) and [LICENSES/AGPL-3.0-or-later.txt](LICENSES/AGPL-3.0-or-later.txt).
+VectorAI is open-source software distributed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)**. See [LICENSE](LICENSE) and [LICENSES/AGPL-3.0-or-later.txt](LICENSES/AGPL-3.0-or-later.txt).
 
-Maintained by **Basavakiran ([BKiran27](https://github.com/BKiran27))**. Builds upon upstream open-source work (`Copyright © 2026 Woozlit`, `AGPL-3.0-or-later`) with all required copyright notices and third-party asset notices in `app/assets/licenses/` preserved.
+Maintained by **Basavakiran ([BKiran27](https://github.com/BKiran27))**. Preserves all required copyright notices and third-party asset notices in `app/assets/licenses/`.
