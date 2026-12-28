@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="./assets/icon-256.png" />
   <link rel="preload" href="./assets/fonts/Geist-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="./assets/fonts/Geist-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="stylesheet" href="./styles/vectorai.css?v=10" />
+  <link rel="stylesheet" href="./styles/vectorai.css?v=11" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -131,6 +131,9 @@
   <main id="main">
     <!-- Section 2: Hero Experience -->
     <section class="hero">
+      <div class="hero-visual" aria-hidden="true">
+        <img src="./assets/visuals/hero-prism.webp" alt="" width="1344" height="756" decoding="async" fetchpriority="high" />
+      </div>
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="wrap">
         <div class="hero-copy">
@@ -389,7 +392,10 @@
     </section>
 
     <!-- Section 4: Meet the VectorAI Crew -->
-    <section class="section" id="crew">
+    <section class="section section-has-visual" id="crew">
+      <div class="section-visual crew-visual" aria-hidden="true">
+        <img src="./assets/visuals/crew-nodes.webp" alt="" width="1344" height="756" loading="lazy" decoding="async" />
+      </div>
       <div class="wrap">
         <div class="section-head reveal">
           <div class="section-kicker">Crew 2.0</div>
@@ -463,7 +469,10 @@
     </section>
 
     <!-- Section 5: AI Model Ecosystem -->
-    <section class="section" id="models">
+    <section class="section section-has-visual" id="models">
+      <div class="section-visual models-visual" aria-hidden="true">
+        <img src="./assets/visuals/models-core.webp" alt="" width="1344" height="756" loading="lazy" decoding="async" />
+      </div>
       <div class="wrap">
         <div class="section-head reveal">
           <div class="section-kicker">AI Models</div>
@@ -529,6 +538,9 @@
 
           <div class="priv-bridge" aria-hidden="true">
             <div class="priv-line"></div>
+            <div class="priv-vault-wrap">
+              <img src="./assets/visuals/privacy-vault.webp" alt="" width="76" height="76" loading="lazy" decoding="async" />
+            </div>
             <span>only if you<br />connect cloud</span>
             <div class="priv-line"></div>
           </div>
@@ -713,6 +725,9 @@
 
     <!-- Section 10: Final Call to Action -->
     <section class="cta-band">
+      <div class="cta-visual" aria-hidden="true">
+        <img src="./assets/visuals/cta-horizon.webp" alt="" width="1344" height="756" loading="lazy" decoding="async" />
+      </div>
       <div class="wrap reveal">
         <h2>Make your computer work smarter.</h2>
         <p>Meet your new AI-powered workspace on Windows, macOS, and Linux.</p>

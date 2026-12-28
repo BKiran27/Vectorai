@@ -309,4 +309,35 @@ Status:  Ready for commit or 1-click Undo
         // Fallback links stay pointed at GitHub Releases /download/
       });
   }
+
+  // 8. Subtle pointer-tracked specular sheen & GPU-composited hero parallax
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+  if (!reduced && finePointer) {
+    const sheenTargets = document.querySelectorAll(
+      ".sc-stage, .crew-card, .provider-card, .plat-card, .panel-card, .step-stage"
+    );
+    for (const el of sheenTargets) {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+        el.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+      }, { passive: true });
+    }
+
+    const heroVisual = document.querySelector(".hero-visual");
+    if (heroVisual) {
+      let ticking = false;
+      const updateParallax = () => {
+        ticking = false;
+        const shift = Math.min(44, Math.max(0, window.scrollY * 0.1));
+        heroVisual.style.setProperty("--hero-py", `${shift.toFixed(1)}px`);
+      };
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateParallax);
+        }
+      }, { passive: true });
+    }
+  }
 })();
