@@ -3,43 +3,55 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wiki | Vectorai</title>
-  <meta name="description" content="Complete Vectorai documentation covering workspace, Crew multi-agent relay, models, side panel tools, memory, Tides, Glide, and CLI." />
+  <title>Documentation &amp; Wiki | VectorAI</title>
+  <meta name="description" content="Complete VectorAI documentation covering architecture, Build/Code Studio, Intelligent Model Router, Crew 2.0, repo_index, db_studio, deploy_center, visual inspector, and CLI." />
+  <meta name="theme-color" content="#08090D" />
+  <link rel="canonical" href="https://vectorai-app.pages.dev/docs/" />
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
-  <link rel="stylesheet" href="../styles/vectorai.css?v=8" />
+  <link rel="stylesheet" href="../styles/vectorai.css?v=10" />
 </head>
 <body>
-  <header class="nav" data-open="false" data-solid="true" data-tone="light">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" data-open="false" data-solid="true">
     <div class="nav-inner">
-      <a class="mark" href="../" aria-label="Vectorai"><span class="mark-badge"><img src="../assets/logo.svg" alt="" /></span><span>Vectorai</span></a>
-      <div class="nav-right">
-        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-open="false"><span></span><span></span></button>
+      <a class="brand" href="../"><span class="brand-mark"><img src="../assets/logo.svg" alt="" width="26" height="26" /></span><span>VectorAI</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="../#showcase">Features</a>
+        <a class="nav-link" href="../#models">AI Models</a>
+        <a class="nav-link" href="../#crew">Crew</a>
+        <a class="nav-link" href="./" aria-current="page">Docs</a>
+        <a class="nav-link" href="../about/">About</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-ghost" href="../download/">Download</a>
+        <a class="nav-ghost" href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-cta" href="../download/">Get Started</a>
       </div>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
   </header>
 
-  <nav class="menu" id="menu" aria-label="Main" hidden>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
     <a href="../">Home</a>
     <a href="../download/">Download</a>
-    <a href="../docs/" aria-current="page">Wiki</a>
-    <a href="../docs/#crew">Crew</a>
+    <a href="./" aria-current="page">Docs</a>
     <a href="../about/">About</a>
     <a href="../sponsors/">Sponsors</a>
-    <a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="../licenses/">Licenses</a>
   </nav>
 
-  <main class="wrap docs-shell">
+  <main id="main" class="wrap docs-shell">
     <aside class="docs-rail" aria-label="Wiki navigation">
-      <input class="docs-search" id="wiki-filter" type="search" placeholder="Filter wiki topics…" />
-      <a class="btn-pill" href="../download/" style="width:100%;min-height:44px;font-size:14.5px;margin-bottom:14px">Download Vectorai</a>
-
+      <input class="docs-search" id="wiki-filter" type="search" placeholder="Filter wiki topics…" aria-label="Filter wiki topics" />
+      <a class="btn btn-primary" href="../download/" style="width:100%;height:36px;font-size:13px;margin-bottom:8px">Download VectorAI</a>
       <div id="wiki-links">
         <h4>Start here</h4>
         <a href="#overview">Architecture Overview</a>
         <a href="#workspace">Desktop Workspace</a>
         <h4>Tools &amp; Teamwork</h4>
-        <a href="#crew">Crew Multi-Agent Relay</a>
-        <a href="#sidepanel">Side Panel Tools</a>
+        <a href="#crew">Crew 2.0 Relay</a>
+        <a href="#sidepanel">Side Panel &amp; Tools</a>
         <a href="#memory">Memory &amp; Checkpoints</a>
         <a href="#tides">Tides &amp; Remote Server</a>
         <h4>Models &amp; Voice</h4>
@@ -52,41 +64,41 @@
     </aside>
 
     <article class="docs-main">
-      <h1>Vectorai Wiki</h1>
-      <p class="sub">Everything in the native desktop app and terminal engine: architecture, Crew relay, providers, tools, checkpoints, and build commands.</p>
+      <h1>VectorAI Documentation</h1>
+      <p class="sub">Everything inside the native desktop application and terminal engine: architecture, VectorAI Studio, Crew 2.0, tools, database studio, deployment checks, and source builds.</p>
 
       <h2 id="overview">Architecture Overview</h2>
-      <p>Vectorai pairs a native <strong>Zig 0.17.1</strong> core engine (<code>src/</code>) with a cross-platform <strong>Rust + GPUI 0.3</strong> desktop application (<code>app/</code>). The desktop process embeds the Zig engine statically via <code>engine_ffi.rs</code> and runs agent turns over ACP JSON-RPC 2.0 so an engine issue never crashes the UI.</p>
+      <p>VectorAI pairs a native <strong>Zig 0.17.1</strong> core engine (<code>src/</code>) with a cross-platform <strong>Rust + GPUI 0.3</strong> desktop application (<code>app/</code>). The desktop process embeds the Zig engine statically via <code>engine_ffi.rs</code> and runs agent turns over ACP JSON-RPC 2.0 so an engine issue never crashes the UI.</p>
 
       <h2 id="workspace">Desktop Workspace</h2>
       <ul>
-        <li><strong>Vectorai Studio (Build / Code Mode)</strong>: Switch between <strong>Build</strong> (prompt-to-app planning, UI, live preview &amp; checks) and <strong>Code</strong> (multi-file edits, terminal, tests &amp; git review) on the same project context, or run <code>/build</code>, <code>/code</code>, and <code>/route</code>.</li>
-        <li><strong>Left Sidebar</strong>: New task (<code>⌘N</code>), Search (<code>⌘K</code>), Crew, Tides, Extensions, and collapsible project thread lists.</li>
-        <li><strong>Message Composer</strong>: Auto-expanding input with image/file attachments, <code>@</code> file &amp; teammate mentions, <code>/</code> slash commands, model/effort picker, permission mode selector, live voice waveform, and task queueing.</li>
-        <li><strong>Top Bar</strong>: Panel toggles, Back/Forward history, changed-files Review counter, and conversation Fork.</li>
+        <li><strong>VectorAI Studio (Build / Code Mode)</strong>: Switch between <strong>Build</strong> (prompt-to-app planning, UI, live preview &amp; checks) and <strong>Code</strong> (multi-file edits, terminal, tests &amp; git review) on the same project context, or run <code>/build</code>, <code>/code</code>, and <code>/route</code>.</li>
+        <li><strong>Left Sidebar</strong>: New task (<code>⌘N</code> / <code>Ctrl+N</code>), Search (<code>⌘K</code> / <code>Ctrl+K</code>), Crew, Tides, Extensions, and collapsible project thread lists.</li>
+        <li><strong>Message Composer</strong>: Attachments, <code>@</code> file &amp; teammate mentions, <code>/</code> slash commands, model/effort picker, permission selector, live voice dictation, and task queueing.</li>
       </ul>
 
       <h2 id="crew">Crew 2.0 Multi-Agent Relay</h2>
-      <p>Crew coordinates six specialized teammates—<strong>Scout</strong>, <strong>Maker</strong>, <strong>Critic</strong>, <strong>Tester</strong>, <strong>Writer</strong>, and <strong>Keeper</strong>—plus custom teammates you create, with one-click workflow playbooks (<strong>Build app</strong>, <strong>Bug fix</strong>, <strong>Security audit</strong>, <strong>Full review</strong>, <strong>Architecture</strong>) and specialized role blueprints. A fixed-budget baton passes context between legs while keeping read-only reviewers safe from unintended edits.</p>
+      <p>Crew coordinates six specialized teammates—<strong>Scout</strong>, <strong>Maker</strong>, <strong>Critic</strong>, <strong>Tester</strong>, <strong>Writer</strong>, and <strong>Keeper</strong>—plus custom teammates you define, with one-click workflow playbooks (<strong>Build app</strong>, <strong>Bug fix</strong>, <strong>Security audit</strong>, <strong>Full review</strong>, <strong>Architecture</strong>). A fixed 1,200-char baton keeps context lean while keeping read-only reviewers safe from unintended edits.</p>
 
       <h2 id="sidepanel">Side Panel &amp; Engineering Tools</h2>
-      <p>Inspect everything alongside your chat inside the right side panel: <strong>Review</strong> (unified git diffs &amp; one-click Undo), <strong>Files</strong>, <strong>Browser Preview</strong> (with computed-CSS source-linked element inspection &amp; console forwarding), <strong>repo_index</strong>, <strong>db_studio</strong> (SQLite discovery, schema/FK/index inspection &amp; dry-run migration validation), <strong>deploy_center</strong> (Cloudflare Pages, Vercel, Netlify, GitHub Pages, Fly.io &amp; Docker readiness checks), <strong>Whiteboard</strong>, <strong>SVG Design Editor</strong>, <strong>3D Model Viewer</strong>, and <strong>Folios</strong>.</p>
+      <p>Work right beside chat with <strong>Review</strong> (unified git diffs &amp; one-click Undo), <strong>Files</strong>, <strong>Browser Preview</strong> (computed-CSS source-linked element inspection &amp; console forwarding), <code>repo_index</code>, <code>db_studio</code> (local SQLite discovery, schema/FK/index inspection &amp; rolled-back migration dry-runs), <code>deploy_center</code> (Cloudflare, Vercel, Netlify, GitHub Pages, Fly.io &amp; Docker readiness checks), <strong>Whiteboard</strong>, <strong>SVG Design Editor</strong>, <strong>3D Model Viewer</strong>, and <strong>Folios</strong>.</p>
 
       <h2 id="memory">Memory &amp; Checkpoints</h2>
-      <p>Vectorai stores persistent global and project-scoped memory in local SQLite, and snapshots modified files before agent turns so you can safely roll back any turn.</p>
+      <p>Persistent global and project-scoped memory is stored in local SQLite. Modified files are snapshotted before agent turns so you can roll back changes safely with or without Git.</p>
 
       <h2 id="tides">Tides &amp; Remote Server</h2>
-      <p><strong>Tides</strong> schedules recurring background tasks. The optional <strong>Remote Server</strong> exposes a local/tunneled web interface on port <code>7331</code> so you can check status and approve tasks from your phone.</p>
+      <p><strong>Tides</strong> schedules recurring background tasks with built-in rate-limit backoff. The optional <strong>Remote Server</strong> runs on port <code>7331</code> with CORS allowlist enforcement and pairs via <code>vectorai://pair</code>.</p>
 
       <h2 id="models">Models &amp; Providers</h2>
-      <p>Connect OpenAI, Anthropic, Google Gemini, DeepSeek, OpenRouter, Groq, Mistral, Qwen, Kimi, GitHub Copilot, or local inference via Ollama and LM Studio. API keys remain on your device, and you can verify credentials and model discovery anytime with the inline <strong>Test</strong> button in <strong>Settings → Providers</strong>.</p>
+      <p>Connect OpenAI, Anthropic Claude, Google Gemini, DeepSeek, OpenRouter, Groq, Mistral, Qwen, Kimi, GitHub Copilot, Grok, Cohere, Perplexity, Hugging Face, Together, Fireworks, Cerebras, AWS Bedrock, Cloudflare, NVIDIA NIM, or local Ollama / LM Studio servers. Click <strong>Test</strong> in <strong>Settings → Providers</strong> to check credentials, latency, and discovered model count without exposing API keys.</p>
 
       <h2 id="glide">Glide &amp; Voice</h2>
-      <p>Glide launches a lightweight floating companion for Instant vs. Thinking queries, Talk Live voice conversations, and optional screen watching.</p>
+      <p>Glide launches a lightweight floating companion for voice dictation, live spoken replies, and optional workspace context sharing.</p>
 
       <h2 id="cli">CLI &amp; ACP Bridge</h2>
       <div class="code-box">
-        <pre>vectorai                 # Start interactive terminal session (CLI binary: vouy)
+        <button class="copy-btn" type="button" data-copy="docs-cli">Copy</button>
+        <pre id="docs-cli">vectorai                 # Start interactive terminal session (CLI binary: vouy)
 vectorai ask "Fix tests" # Run single-shot non-interactive prompt
 vectorai acp             # Start ACP JSON-RPC 2.0 server
 vectorai sessions        # List saved workspace sessions
@@ -95,11 +107,14 @@ vectorai models          # List configured provider models</pre>
 
       <h2 id="build">Build from Source</h2>
       <div class="code-box">
-        <pre># Build standalone Zig engine CLI (Windows MinGW libc):
-zig build -Doptimize=Debug -Dtarget=x86_64-windows-gnu
+        <button class="copy-btn" type="button" data-copy="docs-build">Copy</button>
+        <pre id="docs-build"># Build standalone Zig engine CLI:
+zig build -Doptimize=ReleaseFast
 
-# Build full desktop app + installer (Windows):
-bun run build:windows</pre>
+# Build desktop app &amp; installer:
+bun run build:windows   # Windows (requires VS Build Tools + Inno Setup)
+bun run build:linux     # Linux AppImage
+bash app/bundle.sh      # macOS app bundle</pre>
       </div>
     </article>
 
@@ -107,8 +122,8 @@ bun run build:windows</pre>
       <h4>On this page</h4>
       <a href="#overview">Architecture Overview</a>
       <a href="#workspace">Desktop Workspace</a>
-      <a href="#crew">Crew Multi-Agent Relay</a>
-      <a href="#sidepanel">Side Panel Tools</a>
+      <a href="#crew">Crew 2.0 Relay</a>
+      <a href="#sidepanel">Side Panel &amp; Tools</a>
       <a href="#memory">Memory &amp; Checkpoints</a>
       <a href="#tides">Tides &amp; Remote Server</a>
       <a href="#models">Models &amp; Providers</a>
@@ -119,14 +134,16 @@ bun run build:windows</pre>
   </main>
 
   <footer class="footer">
-    <div class="foot-wrap">
+    <div class="wrap">
       <div class="foot-grid">
-        <div><h3>Vectorai</h3><a href="../">Home</a><a href="../download/">Download</a><a href="../docs/">Wiki</a><a href="../about/">About</a><a href="../sponsors/">Sponsors</a><a href="mailto:basavakiran27@gmail.com">basavakiran27@gmail.com</a></div>
-        <div><h3>Explore</h3><a href="#models">Models &amp; Providers</a><a href="#crew">Crew Relay</a><a href="#glide">Glide &amp; Voice</a></div>
-        <div><h3>Developers</h3><a href="#cli">Command line</a><a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">BKiran27/Vectorai</a><a href="https://github.com/BKiran27" target="_blank" rel="noopener noreferrer">GitHub Profile</a></div>
-        <div class="foot-note"><h3>Legal</h3><a href="../licenses/">Licenses &amp; Notices</a><p>© 2026 Basavakiran (BKiran27)<br />Open Source · AGPL-3.0-or-later</p></div>
+        <div class="foot-brand"><a class="brand" href="../"><span class="brand-mark"><img src="../assets/logo.svg" alt="" width="26" height="26" /></span><span>VectorAI</span></a><p>Independent open-source AI desktop agent.</p></div>
+        <div class="foot-col"><h3>Product</h3><a href="../#showcase">Features</a><a href="../download/">Download</a><a href="../#models">AI Models</a><a href="../#crew">Crew</a></div>
+        <div class="foot-col"><h3>Resources</h3><a href="./">Documentation</a><a href="#overview">Wiki</a><a href="#workspace">Getting Started</a><a href="../#faq">FAQ</a></div>
+        <div class="foot-col"><h3>Developers</h3><a href="https://github.com/BKiran27/Vectorai" target="_blank" rel="noopener noreferrer">GitHub</a><a href="./">Documentation</a><a href="#cli">Command Line</a><a href="https://github.com/BKiran27/Vectorai/issues" target="_blank" rel="noopener noreferrer">Issues</a></div>
+        <div class="foot-col"><h3>Company</h3><a href="../about/">About</a><a href="mailto:basavakiran27@gmail.com">Contact</a><a href="../sponsors/">Sponsors</a></div>
+        <div class="foot-col"><h3>Legal</h3><a href="../licenses/">Licenses</a><a href="../#privacy">Privacy</a><a href="https://github.com/BKiran27/Vectorai/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Open Source</a></div>
       </div>
-      <div class="foot-wordmark" aria-label="Vectorai"><span>V</span><span>E</span><span>C</span><span>T</span><span>O</span><span>R</span><span>A</span><span>I</span></div>
+      <div class="foot-bottom"><span>© 2026 Basavakiran (BKiran27) · VectorAI</span><span class="mono">AGPL-3.0-or-later</span></div>
     </div>
   </footer>
 
@@ -136,9 +153,7 @@ bun run build:windows</pre>
     const links = document.querySelectorAll("#wiki-links a");
     input?.addEventListener("input", () => {
       const q = input.value.trim().toLowerCase();
-      links.forEach((a) => {
-        a.style.display = !q || a.textContent.toLowerCase().includes(q) ? "block" : "none";
-      });
+      links.forEach((a) => { a.style.display = !q || a.textContent.toLowerCase().includes(q) ? "block" : "none"; });
     });
   </script>
 </body>
