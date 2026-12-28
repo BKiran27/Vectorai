@@ -23,7 +23,7 @@
   <link rel="preload" href="./assets/fonts/Geist-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="./assets/fonts/Geist-Bold.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="./assets/crew/hero-bot.webp" as="image" type="image/webp" />
-  <link rel="stylesheet" href="./styles/vectorai.css?v=12" />
+  <link rel="stylesheet" href="./styles/vectorai.css?v=13" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -164,7 +164,7 @@
         <!-- Stops 1–7: Matching Original VectorAI Helper + Floating Micro-UI Card -->
         <div class="jr-beats" aria-hidden="true">
           <div class="jr-beat" data-beat="1" data-is="off">
-            <div class="jr-beat-bot"><img src="./assets/crew/maker.webp" alt="" width="199" height="278" loading="lazy" /></div>
+            <div class="jr-beat-bot"><img src="./assets/crew/maker.webp" alt="" width="199" height="278" decoding="async" /></div>
             <div class="jr-card">
               <div class="jr-card-head"><span>preview · localhost:5173</span><span class="jr-card-pill">live · 0 errors</span></div>
               <div class="jr-card-body">✓ Built responsive site<span class="add">+ index.html, styles.css verified</span></div>
@@ -172,7 +172,7 @@
           </div>
 
           <div class="jr-beat" data-beat="2" data-is="off">
-            <div class="jr-beat-bot"><img src="./assets/crew/scout.webp" alt="" width="172" height="242" loading="lazy" /></div>
+            <div class="jr-beat-bot"><img src="./assets/crew/scout.webp" alt="" width="172" height="242" decoding="async" /></div>
             <div class="jr-card">
               <div class="jr-card-head"><span>repo_index · workspace</span><span class="jr-card-pill blue">sorted</span></div>
               <div class="jr-card-body">✓ Organized 14 modules<span class="add">+ Checkpoint #48 saved for Undo</span></div>
@@ -180,7 +180,7 @@
           </div>
 
           <div class="jr-beat" data-beat="3" data-is="off">
-            <div class="jr-beat-bot"><img src="./assets/crew/tester.webp" alt="" width="210" height="288" loading="lazy" /></div>
+            <div class="jr-beat-bot"><img src="./assets/crew/tester.webp" alt="" width="210" height="288" decoding="async" /></div>
             <div class="jr-card">
               <div class="jr-card-head"><span>error_trace · diff</span><span class="jr-card-pill">tests pass</span></div>
               <div class="jr-card-body"><span class="del">- status = child.ok()?;</span><span class="add">+ classify_http_error(status, body)</span></div>
@@ -188,7 +188,7 @@
           </div>
 
           <div class="jr-beat" data-beat="4" data-is="off">
-            <div class="jr-beat-bot"><img src="./assets/crew/writer.webp" alt="" width="189" height="281" loading="lazy" /></div>
+            <div class="jr-beat-bot"><img src="./assets/crew/writer.webp" alt="" width="189" height="281" decoding="async" /></div>
             <div class="jr-card">
               <div class="jr-card-head"><span>folio · db_studio</span><span class="jr-card-pill purple">ready</span></div>
               <div class="jr-card-body">✓ Report drafted from 4,120 CSV rows<span class="add">+ SQLite dry-run passed</span></div>
@@ -196,7 +196,7 @@
           </div>
 
           <div class="jr-beat" data-beat="5" data-is="off">
-            <div class="jr-beat-bot"><img src="./assets/crew/hero-bot.webp" alt="" width="601" height="520" loading="lazy" /></div>
+            <div class="jr-beat-bot"><img src="./assets/crew/hero-bot.webp" alt="" width="601" height="520" decoding="async" /></div>
             <div class="jr-card">
               <div class="jr-card-head"><span>Glide · voice</span><span class="jr-card-pill blue">listening</span></div>
               <div class="jr-card-body">“Run the tests and show me the diff.”<div class="voice-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -204,7 +204,7 @@
           </div>
 
           <div class="jr-beat" data-beat="6" data-is="off">
-            <div class="jr-beat-bot"><img src="./assets/crew/keeper.webp" alt="" width="171" height="242" loading="lazy" /></div>
+            <div class="jr-beat-bot"><img src="./assets/crew/keeper.webp" alt="" width="171" height="242" decoding="async" /></div>
             <div class="jr-card">
               <div class="jr-card-head"><span>Tides · schedule</span><span class="jr-card-pill">07:00 daily</span></div>
               <div class="jr-card-body">✓ Morning audit &amp; test run<span class="add">+ Rate-limit backoff active</span></div>
@@ -212,7 +212,7 @@
           </div>
 
           <div class="jr-beat" data-beat="7" data-is="off">
-            <div class="jr-beat-bot"><img src="./assets/crew/critic.webp" alt="" width="171" height="241" loading="lazy" /></div>
+            <div class="jr-beat-bot"><img src="./assets/crew/critic.webp" alt="" width="171" height="241" decoding="async" /></div>
             <div class="jr-card">
               <div class="jr-card-head"><span>Remote Server · :7331</span><span class="jr-card-pill purple">paired</span></div>
               <div class="jr-card-body">vectorai://pair connected<span class="add">+ Approved git commit from phone</span></div>
@@ -223,13 +223,13 @@
         <!-- Stop 8: Full 6-Helper Crew + VectorAI Boss Horizon Formation -->
         <div class="jr-crew" data-is="off">
           <div class="jr-crew-row">
-            <div class="crew-fig" style="--w:0.04s" title="Scout — Read-only researcher"><img src="./assets/crew/scout.webp" alt="Scout" width="172" height="242" loading="lazy" /><span class="crew-tag"><i style="background:#f97316"></i>Scout</span></div>
-            <div class="crew-fig" style="--w:0.10s" title="Maker — Multi-file builder"><img src="./assets/crew/maker.webp" alt="Maker" width="199" height="278" loading="lazy" /><span class="crew-tag"><i style="background:#2563eb"></i>Maker</span></div>
-            <div class="crew-fig" style="--w:0.16s" title="Critic — Read-only reviewer"><img src="./assets/crew/critic.webp" alt="Critic" width="171" height="241" loading="lazy" /><span class="crew-tag"><i style="background:#7c3aed"></i>Critic</span></div>
-            <div class="crew-fig boss" style="--w:0.02s" title="VectorAI — Shared Baton Lead"><img src="./assets/crew/hero-bot.webp" alt="VectorAI" width="601" height="520" loading="lazy" /><span class="crew-tag"><i style="background:#b5e36b"></i>VectorAI</span></div>
-            <div class="crew-fig" style="--w:0.20s" title="Tester — Verification runner"><img src="./assets/crew/tester.webp" alt="Tester" width="210" height="288" loading="lazy" /><span class="crew-tag"><i style="background:#16a34a"></i>Tester</span></div>
-            <div class="crew-fig" style="--w:0.25s" title="Writer — Docs & notes"><img src="./assets/crew/writer.webp" alt="Writer" width="189" height="281" loading="lazy" /><span class="crew-tag"><i style="background:#ec4899"></i>Writer</span></div>
-            <div class="crew-fig" style="--w:0.30s" title="Keeper — Memory & scope"><img src="./assets/crew/keeper.webp" alt="Keeper" width="171" height="242" loading="lazy" /><span class="crew-tag"><i style="background:#0d9488"></i>Keeper</span></div>
+            <div class="crew-fig" style="--w:0.04s" title="Scout — Read-only researcher"><img src="./assets/crew/scout.webp" alt="Scout" width="172" height="242" decoding="async" /><span class="crew-tag"><i style="background:#f97316"></i>Scout</span></div>
+            <div class="crew-fig" style="--w:0.10s" title="Maker — Multi-file builder"><img src="./assets/crew/maker.webp" alt="Maker" width="199" height="278" decoding="async" /><span class="crew-tag"><i style="background:#2563eb"></i>Maker</span></div>
+            <div class="crew-fig" style="--w:0.16s" title="Critic — Read-only reviewer"><img src="./assets/crew/critic.webp" alt="Critic" width="171" height="241" decoding="async" /><span class="crew-tag"><i style="background:#7c3aed"></i>Critic</span></div>
+            <div class="crew-fig boss" style="--w:0.02s" title="VectorAI — Shared Baton Lead"><img src="./assets/crew/hero-bot.webp" alt="VectorAI" width="601" height="520" decoding="async" /><span class="crew-tag"><i style="background:#b5e36b"></i>VectorAI</span></div>
+            <div class="crew-fig" style="--w:0.20s" title="Tester — Verification runner"><img src="./assets/crew/tester.webp" alt="Tester" width="210" height="288" decoding="async" /><span class="crew-tag"><i style="background:#16a34a"></i>Tester</span></div>
+            <div class="crew-fig" style="--w:0.25s" title="Writer — Docs & notes"><img src="./assets/crew/writer.webp" alt="Writer" width="189" height="281" decoding="async" /><span class="crew-tag"><i style="background:#ec4899"></i>Writer</span></div>
+            <div class="crew-fig" style="--w:0.30s" title="Keeper — Memory & scope"><img src="./assets/crew/keeper.webp" alt="Keeper" width="171" height="242" decoding="async" /><span class="crew-tag"><i style="background:#0d9488"></i>Keeper</span></div>
           </div>
         </div>
 
