@@ -186,6 +186,20 @@ Vectorai/
 
 <br />
 
+## Contributing
+
+Contributions are welcome — from bug fixes and tests to docs, translations, and new AI providers.
+
+| How to help | Start here |
+| --- | --- |
+| **Report a bug or request a feature / provider** | Open a template in [GitHub Issues](https://github.com/BKiran27/Vectorai/issues/new/choose) |
+| **Pick a priority area** | See open goals in [ROADMAP.md](ROADMAP.md) (cost preview, Crew budgets, signed builds, offline models, Tides, tests) |
+| **Send a pull request** | Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, code rules, and the PR checklist |
+| **Improve the website, wiki, or translations** | Edit `site/` (`docs/`, `download/`, or the 22-locale dictionary in `site/scripts/nav.js`) |
+| **Report a security issue** | Follow [SECURITY.md](SECURITY.md) instead of opening a public issue |
+
+---
+
 ## License & Attribution
 
 VectorAI is open-source software distributed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)**. See [LICENSE](LICENSE) and [LICENSES/AGPL-3.0-or-later.txt](LICENSES/AGPL-3.0-or-later.txt).

@@ -65,7 +65,7 @@ Open an issue with your OS, what you did, what you expected and what happened. S
 
 ## License
 
-The license is to be decided. Until then, send changes only if you are fine with that being settled later.
+VectorAI is distributed under **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)**. See [LICENSE](LICENSE) and [LICENSES/AGPL-3.0-or-later.txt](LICENSES/AGPL-3.0-or-later.txt). By submitting a pull request, you agree that your contribution is licensed under the same terms.
 
 ## Before pushing
 
